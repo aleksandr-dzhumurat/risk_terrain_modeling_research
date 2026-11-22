@@ -1,0 +1,448 @@
+[
+  {
+    "figure_id": "N01",
+    "status": "READY",
+    "source_paths": [
+      "data/lima/h3/res8/stshn/report_stshn.md"
+    ],
+    "source_hashes": {
+      "data/lima/h3/res8/stshn/report_stshn.md": "5207c73d71c780f6514e3afa49c1056ce8b473ec5368acef5fe16b665613c5c7"
+    },
+    "model_ids": [
+      "ewm_30",
+      "a0_paper",
+      "a1_offset",
+      "a5_all_poi"
+    ],
+    "split": "legacy_test",
+    "filters": {
+      "days": [
+        265,
+        301
+      ],
+      "cells": 2120,
+      "head": "any"
+    },
+    "aggregation": "Separate isotonic calibration per seed, then mean PAI; EWM uses one map.",
+    "uncertainty_method": null,
+    "output_files": [
+      "figures/fig_N01.svg",
+      "figures/fig_N01.png",
+      "figures/fig_N01.webp"
+    ],
+    "warnings": [
+      "Historical table values, not recomputed from current arrays."
+    ],
+    "caption_en": "Point estimates of PAI@5% on the full test.",
+    "alt_text_en": "EWM-30 — 8,248; sketch — 8,170; A1 — 8,130; A5 — 8,080."
+  },
+  {
+    "figure_id": "N02",
+    "status": "READY",
+    "source_paths": [
+      "data/lima/h3/res8/stshn/report_tensor.json",
+      "crime_h3/stshn/dataset.py"
+    ],
+    "source_hashes": {
+      "data/lima/h3/res8/stshn/report_tensor.json": "e939f1cad79fabc2ea43c98a569429ca82a6326c7ffbaa23908016f3afa16526",
+      "crime_h3/stshn/dataset.py": "9030abca148bfd1417605ec810d303128756b91d67d91150b41cc572f09805dc"
+    },
+    "model_ids": [],
+    "split": "protocol",
+    "filters": {},
+    "aggregation": "Diagram based on source code and historical report.",
+    "uncertainty_method": null,
+    "output_files": [
+      "figures/fig_N02.svg",
+      "figures/fig_N02.png",
+      "figures/fig_N02.webp"
+    ],
+    "warnings": [],
+    "caption_en": "Inputs and targets are separated in time.",
+    "alt_text_en": "The window before D is the input; values at D are used only for targets and evaluation."
+  },
+  {
+    "figure_id": "N03",
+    "status": "READY",
+    "source_paths": [
+      "crime_h3/stshn/model.py",
+      "crime_h3/config.yaml"
+    ],
+    "source_hashes": {
+      "crime_h3/stshn/model.py": "56ee17913bf3359ce6d03d2db47433ccf62ee9f085d4ef7330ab0fa02447f5ce",
+      "crime_h3/config.yaml": "7a5984ae44f4bc931932c173b44454e0b293af63d359e3b01fc4cddb5f3c9623"
+    },
+    "model_ids": [
+      "a0_paper"
+    ],
+    "split": "protocol",
+    "filters": {},
+    "aggregation": "Diagram based on source code and historical report.",
+    "uncertainty_method": null,
+    "output_files": [
+      "figures/fig_N03.svg",
+      "figures/fig_N03.png",
+      "figures/fig_N03.webp"
+    ],
+    "warnings": [],
+    "caption_en": "Actual operation order in the sketch.",
+    "alt_text_en": "The hypergraph follows the spatial stack and precedes the temporal stack."
+  },
+  {
+    "figure_id": "N04",
+    "status": "READY",
+    "source_paths": [
+      "crime_h3/stshn/model.py"
+    ],
+    "source_hashes": {
+      "crime_h3/stshn/model.py": "56ee17913bf3359ce6d03d2db47433ccf62ee9f085d4ef7330ab0fa02447f5ce"
+    },
+    "model_ids": [
+      "a0_paper"
+    ],
+    "split": "protocol",
+    "filters": {},
+    "aggregation": "Diagram of norm_edges and hyper operations.",
+    "uncertainty_method": null,
+    "output_files": [
+      "figures/fig_N04.svg",
+      "figures/fig_N04.png",
+      "figures/fig_N04.webp"
+    ],
+    "warnings": [
+      "Not a learned topology."
+    ],
+    "caption_en": "Conceptual diagram, not a map of Lima.",
+    "alt_text_en": "Pairwise edges on the left; one hyperedge connects three cells on the right."
+  },
+  {
+    "figure_id": "N05",
+    "status": "READY",
+    "source_paths": [
+      "data/lima/h3/res8/stshn/report_stshn.md",
+      "crime_h3/stshn/model.py",
+      "crime_h3/stshn/train.py",
+      "crime_h3/config.yaml"
+    ],
+    "source_hashes": {
+      "data/lima/h3/res8/stshn/report_stshn.md": "5207c73d71c780f6514e3afa49c1056ce8b473ec5368acef5fe16b665613c5c7",
+      "crime_h3/stshn/model.py": "56ee17913bf3359ce6d03d2db47433ccf62ee9f085d4ef7330ab0fa02447f5ce",
+      "crime_h3/stshn/train.py": "8b8202af394ac00ad586e8dcef335cb8d60fdb2990b57f7a7f651923bae74a63",
+      "crime_h3/config.yaml": "7a5984ae44f4bc931932c173b44454e0b293af63d359e3b01fc4cddb5f3c9623"
+    },
+    "model_ids": [
+      "a0_paper",
+      "a0_authors"
+    ],
+    "split": "legacy_test",
+    "filters": {
+      "days": [
+        265,
+        301
+      ],
+      "cells": 2120,
+      "head": "any"
+    },
+    "aggregation": "Diagram based on source code and historical report.",
+    "uncertainty_method": null,
+    "output_files": [
+      "figures/fig_N05.svg",
+      "figures/fig_N05.png",
+      "figures/fig_N05.webp"
+    ],
+    "warnings": [],
+    "caption_en": "Original, sketch, and port, in that order.",
+    "alt_text_en": "The port transfers operations but uses the local loader and has no confirmed final comparable test score."
+  },
+  {
+    "figure_id": "N06",
+    "status": "READY",
+    "source_paths": [
+      "data/lima/h3/res8/stshn/days.parquet",
+      "crime_h3/common.py",
+      "crime_h3/config.yaml"
+    ],
+    "source_hashes": {
+      "data/lima/h3/res8/stshn/days.parquet": "bc25db568ac769354885235f7dc537ae6ebe64e9ae9ed74e890b04381ce3e2f3",
+      "crime_h3/common.py": "de022076474800dba5fd18f0a9c2c0c1b9a3cd22223f5ee0fbb018f2f7877466",
+      "crime_h3/config.yaml": "7a5984ae44f4bc931932c173b44454e0b293af63d359e3b01fc4cddb5f3c9623"
+    },
+    "model_ids": [
+      "a0_paper"
+    ],
+    "split": "train_val_test",
+    "filters": {},
+    "aggregation": "Day splits with indices mapped to dates.",
+    "uncertainty_method": null,
+    "output_files": [
+      "figures/fig_N06.svg",
+      "figures/fig_N06.png",
+      "figures/fig_N06.webp"
+    ],
+    "warnings": [],
+    "caption_en": "Two seven-day target gaps, not gaps in input history.",
+    "alt_text_en": "Train Jan 31–Jul 31, validation Aug 8–Sep 15, test Sep 23–Oct 29; the first test window ends before its target."
+  },
+  {
+    "figure_id": "N07",
+    "status": "READY",
+    "source_paths": [
+      "data/lima/h3/res8/tb/stshn_a0_paper_0/events.out.tfevents.1794864796.computeinstance-e00x9y080bh6sfj6qc.6569.0",
+      "data/lima/h3/res8/stshn/stshn_a0_paper_0.pt",
+      "crime_h3/stshn/train.py"
+    ],
+    "source_hashes": {
+      "data/lima/h3/res8/tb/stshn_a0_paper_0/events.out.tfevents.1794864796.computeinstance-e00x9y080bh6sfj6qc.6569.0": "7c5e8b8a76fcf2342558f74bf2d3cd3e603d7ee6d7f63f5bf4577b12b0931eb1",
+      "data/lima/h3/res8/stshn/stshn_a0_paper_0.pt": "b1f045b2612b20b39ab9f4b0cdf163cf91c188ed5188ba2500e73080325f30cf",
+      "crime_h3/stshn/train.py": "8b8202af394ac00ad586e8dcef335cb8d60fdb2990b57f7a7f651923bae74a63"
+    },
+    "model_ids": [
+      "a0_paper"
+    ],
+    "split": "train_val",
+    "filters": {
+      "seed": 0,
+      "epoch_count": 24
+    },
+    "aggregation": "loss/train and val/pai5 directly from TensorBoard; maximum checked against the checkpoint.",
+    "uncertainty_method": null,
+    "output_files": [
+      "figures/fig_N07.svg",
+      "figures/fig_N07.png",
+      "figures/fig_N07.webp"
+    ],
+    "warnings": [
+      "Do not mix with another log sharing the same variant/seed."
+    ],
+    "caption_en": "24 epochs from one log; the dashed line marks the best validation epoch.",
+    "alt_text_en": "Training loss and validation PAI for seed 0; best PAI at epoch 18."
+  },
+  {
+    "figure_id": "N08",
+    "status": "BLOCKED",
+    "source_paths": [
+      "data/lima/h3/res8/stshn/report_stshn.md",
+      "results/stshn_v2/evaluation_audit.json",
+      "data/lima/h3/res8/stshn/pred_test_a0_paper_0.npy",
+      "data/lima/h3/res8/stshn/pred_test_a0_paper_1.npy",
+      "data/lima/h3/res8/stshn/pred_test_a0_paper_2.npy",
+      "data/lima/h3/res8/stshn/pred_test_ewm_30.npy",
+      "data/lima/h3/res8/stshn/X_counts.npy",
+      "crime_h3/evaluate.py"
+    ],
+    "source_hashes": {
+      "data/lima/h3/res8/stshn/report_stshn.md": "5207c73d71c780f6514e3afa49c1056ce8b473ec5368acef5fe16b665613c5c7",
+      "results/stshn_v2/evaluation_audit.json": "6819fd3e8eb29528c27d855d27ebd8cd6986247f1c177bc1c06498e75b25158f",
+      "data/lima/h3/res8/stshn/pred_test_a0_paper_0.npy": "5a2494c1e7655b378ead67f907800143f70f4987303090eeddb28c3bf9f201f8",
+      "data/lima/h3/res8/stshn/pred_test_a0_paper_1.npy": "289e08578722c1fabaa754990e91d4211b9adaa673cd826e2faab7f8e5ade4fd",
+      "data/lima/h3/res8/stshn/pred_test_a0_paper_2.npy": "52b8340fbec4f839a630a98d6b0b4fd5bc88f01a4ff9cca1a41eb01e32563f4e",
+      "data/lima/h3/res8/stshn/pred_test_ewm_30.npy": "4e4ba00439e3228a601e71febcd710438a5ab08da04e13362e1acfab4e1acfd9",
+      "data/lima/h3/res8/stshn/X_counts.npy": "aeeb87c94cbefceee39d7aed032869b1961fb36bee9672be4fa10d50a8089515",
+      "crime_h3/evaluate.py": "9d1de3e331b30810eaecf7c4dc0941e4e9581a91147c50e56928fbf0f20c851b"
+    },
+    "model_ids": [
+      "ewm_30",
+      "a0_paper"
+    ],
+    "split": "legacy_test",
+    "filters": {
+      "days": [
+        265,
+        301
+      ],
+      "cells": 2120,
+      "head": "any"
+    },
+    "aggregation": "Mean raw score over three seeds versus saved EWM.",
+    "uncertainty_method": "10,000 paired repeats over individual days.",
+    "output_files": [],
+    "warnings": [
+      "Current files yield {'diff': -0.042115114629268646, 'lo': -0.16027681529521942, 'hi': 0.06826777756214142}; historical audit: {'diff': -0.0234, 'lo': -0.1383, 'hi': 0.087}."
+    ],
+    "caption_en": "Historical daily paired comparison: not published.",
+    "alt_text_en": "No chart: current arrays do not reproduce the historical comparison."
+  },
+  {
+    "figure_id": "N09",
+    "status": "READY",
+    "source_paths": [
+      "data/lima/h3/res8/stshn/report_stshn.md",
+      "crime_h3/stshn/ablate.py"
+    ],
+    "source_hashes": {
+      "data/lima/h3/res8/stshn/report_stshn.md": "5207c73d71c780f6514e3afa49c1056ce8b473ec5368acef5fe16b665613c5c7",
+      "crime_h3/stshn/ablate.py": "7401058ef00564b26ac30a4515b9690d98622dd1d19931ee920914456e332a0c"
+    },
+    "model_ids": [],
+    "split": "legacy_test_diagnostic",
+    "filters": {
+      "days": [
+        265,
+        301
+      ],
+      "cells": 2120,
+      "head": "any"
+    },
+    "aggregation": "Historical absolute PAI and paired differences for one checkpoint.",
+    "uncertainty_method": null,
+    "output_files": [
+      "figures/fig_N09.svg",
+      "figures/fig_N09.png",
+      "figures/fig_N09.webp"
+    ],
+    "warnings": [
+      "The historical checkpoint's exact variant and seed are unconfirmed."
+    ],
+    "caption_en": "Absolute PAI and Δ = clean − perturbed; weights were not retrained.",
+    "alt_text_en": "Clean: 8.189; shuffled days: 8.184; self-loops: 8.124; Ψ = 0: 8.217; zero input: 7.988; other window: 7.674; other offset: 3.453."
+  },
+  {
+    "figure_id": "N10",
+    "status": "BLOCKED",
+    "source_paths": [
+      "data/lima/h3/res8/stshn/report_stshn.md",
+      "crime_h3/stshn/ablate.py"
+    ],
+    "source_hashes": {
+      "data/lima/h3/res8/stshn/report_stshn.md": "5207c73d71c780f6514e3afa49c1056ce8b473ec5368acef5fe16b665613c5c7",
+      "crime_h3/stshn/ablate.py": "7401058ef00564b26ac30a4515b9690d98622dd1d19931ee920914456e332a0c"
+    },
+    "model_ids": [],
+    "split": "legacy_test_diagnostic",
+    "filters": {
+      "days": [
+        265,
+        301
+      ],
+      "cells": 2120,
+      "head": "any"
+    },
+    "aggregation": "Would require paired predictions by day and cell.",
+    "uncertainty_method": null,
+    "output_files": [],
+    "warnings": [
+      "No confirmed per-cell predictions after interventions."
+    ],
+    "caption_en": "Ranking stability: not published.",
+    "alt_text_en": "No chart: historical PAI values do not determine ranked-list overlap."
+  },
+  {
+    "figure_id": "N11",
+    "status": "READY",
+    "source_paths": [
+      "data/lima/h3/res8/stshn/report_stshn.md",
+      "data/lima/h3/res8/cells.parquet",
+      "data/lima/h3/res8/stshn/metrics_baselines_day.json",
+      "crime_h3/stshn/dataset.py",
+      "crime_h3/config.yaml"
+    ],
+    "source_hashes": {
+      "data/lima/h3/res8/stshn/report_stshn.md": "5207c73d71c780f6514e3afa49c1056ce8b473ec5368acef5fe16b665613c5c7",
+      "data/lima/h3/res8/cells.parquet": "7f4ef83ddf368f5de10d09f2d72a8329d64536adf918ed02f1a1be40c444a0bf",
+      "data/lima/h3/res8/stshn/metrics_baselines_day.json": "4070a923cbddab26d2d158651f857babdd00797e2dad201215d9a4b890019001",
+      "crime_h3/stshn/dataset.py": "9030abca148bfd1417605ec810d303128756b91d67d91150b41cc572f09805dc",
+      "crime_h3/config.yaml": "7a5984ae44f4bc931932c173b44454e0b293af63d359e3b01fc4cddb5f3c9623"
+    },
+    "model_ids": [
+      "a1_offset_holdout",
+      "a2_poi_node_holdout",
+      "a5_all_poi_holdout",
+      "gbm_static_hidden_cells"
+    ],
+    "split": "legacy_hidden",
+    "filters": {
+      "days": [
+        265,
+        301
+      ],
+      "cells": 511,
+      "parent_resolution": 6,
+      "seed_mask": 0
+    },
+    "aggregation": "Mean PAI over three seeds from the report; GBM is one estimate.",
+    "uncertainty_method": null,
+    "output_files": [
+      "figures/fig_N11.svg",
+      "figures/fig_N11.png",
+      "figures/fig_N11.webp"
+    ],
+    "warnings": [],
+    "caption_en": "Mask without event points; evaluation on hidden cells, not the full test.",
+    "alt_text_en": "511 cells highlighted; A1: 4.05, A2: 7.11, A5: 7.26, Static GBM: 6.91."
+  },
+  {
+    "figure_id": "N12",
+    "status": "READY",
+    "source_paths": [
+      "data/lima/h3/res8/stshn/report_stshn.md",
+      "crime_h3/stshn/ablate.py"
+    ],
+    "source_hashes": {
+      "data/lima/h3/res8/stshn/report_stshn.md": "5207c73d71c780f6514e3afa49c1056ce8b473ec5368acef5fe16b665613c5c7",
+      "crime_h3/stshn/ablate.py": "7401058ef00564b26ac30a4515b9690d98622dd1d19931ee920914456e332a0c"
+    },
+    "model_ids": [],
+    "split": "legacy_test",
+    "filters": {
+      "days": [
+        265,
+        301
+      ],
+      "cells": 2120,
+      "head": "any"
+    },
+    "aggregation": "Diagram based on source code and historical report.",
+    "uncertainty_method": null,
+    "output_files": [
+      "figures/fig_N12.svg",
+      "figures/fig_N12.png",
+      "figures/fig_N12.webp"
+    ],
+    "warnings": [
+      "Diagnostic checkpoint identity is unconfirmed."
+    ],
+    "caption_en": "Evidence matrix; sign is clean − perturbed.",
+    "alt_text_en": "The largest PAI drops follow offset and window substitution; three near-control estimates do not establish equivalence."
+  },
+  {
+    "figure_id": "N13",
+    "status": "READY",
+    "source_paths": [
+      "data/lima/h3/res8/stshn/report_stshn.md",
+      "results/stshn_v2/evaluation_audit.json",
+      "crime_h3/evaluate.py",
+      "crime_h3/stshn/v2/audit.py"
+    ],
+    "source_hashes": {
+      "data/lima/h3/res8/stshn/report_stshn.md": "5207c73d71c780f6514e3afa49c1056ce8b473ec5368acef5fe16b665613c5c7",
+      "results/stshn_v2/evaluation_audit.json": "6819fd3e8eb29528c27d855d27ebd8cd6986247f1c177bc1c06498e75b25158f",
+      "crime_h3/evaluate.py": "9d1de3e331b30810eaecf7c4dc0941e4e9581a91147c50e56928fbf0f20c851b",
+      "crime_h3/stshn/v2/audit.py": "d7346bd281269cd8fe120022aaec99f6a59515db48b6bf4618f88a9dffb4ea71"
+    },
+    "model_ids": [
+      "ewm_30",
+      "a0_paper"
+    ],
+    "split": "legacy_test",
+    "filters": {
+      "days": [
+        265,
+        301
+      ],
+      "cells": 2120,
+      "head": "any"
+    },
+    "aggregation": "Summary of the saved audit, not reconstructed daily data.",
+    "uncertainty_method": "Paired bootstrap over individual days, 10,000 repeats.",
+    "output_files": [
+      "figures/fig_N13.svg",
+      "figures/fig_N13.png",
+      "figures/fig_N13.webp"
+    ],
+    "warnings": [
+      "Current archive does not reproduce the historical value; see N08."
+    ],
+    "caption_en": "The estimates answer different questions; the interval applies only to the paired estimate.",
+    "alt_text_en": "Table difference −0.078 and paired difference −0.0234 use different calculation orders."
+  }
+]

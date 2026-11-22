@@ -1,0 +1,71 @@
+# Crime probability per H3 cell × time slot (docs/crime_h3_gnn_plan.md), adapted to SIDPOL Lima.
+city: lima
+h3_res: 9
+# SIDPOL only knows the event *date* + turno_hecho (madrugada 0-6, mañana 6-12, tarde 12-18, noche 18-24),
+# so the finest honest event-time slot is 6 h. fecha_hora_registro is the report time (differs from the
+# event date in 54% of rows) and must not be used as event time.
+slot_hours: 6
+tz: America/Lima
+
+# Silver only has event dates 2026-01-01..2026-10-31. The last days are under-reported (median report lag
+# 1 day, p90 6 days), so the panel stops at data_end.
+data_start: "2026-01-01"
+data_end: "2026-10-29"
+warmup_days: 30          # training targets start after this, so rolling features have history
+train_end: "2026-07-31"
+gap_days: 7              # between train/val and val/test (plan §9.1)
+val_end: "2026-09-15"
+# test = val_end + gap .. data_end
+
+history_days: 7          # GNN history window (7 days × 4 slots = 28 steps)
+horizon_slots: 4         # GNN predicts the next day
+poi_radii_k: [0, 1, 2]   # k-ring aggregation of POIs
+
+boundary_name: Lima      # OSM boundary=administrative, admin_level 6 (Lima province = silver scope)
+boundary_admin_level: "6"
+
+gbm_neg_rate: 0.03       # negatives kept for LightGBM (positives all), re-weighted by 1/rate
+centrality_sources: 500  # sampled sources for approximate betweenness
+sim_knn: 10
+spatial_holdout_res: 6   # parent cells held out entirely for the spatial-transfer check
+spatial_holdout_frac: 0.2
+seed: 0
+
+# ST-GNN (step 8)
+gnn_d: 64
+gnn_lr: 0.001
+gnn_batch: 4             # snapshots per step (stacked as one disjoint graph)
+gnn_epochs: 12
+gnn_windows_per_epoch: 128
+gnn_patience: 3
+gnn_device: cpu         # MPS hangs on GATv2 (torch 2.15 / PyG 2.8); CPU ≈ 1.2 s per snapshot step
+
+# ST-SHN (docs/st_shn_implementation_plan.md §8). Runs at h3_res 7 (debug) / 8 (main); no PyG layers,
+# so stshn_device may be "auto" (probes MPS) — plan §6.
+stshn_exclude_categories: [violencia_familiar]
+stshn_window_days: 28    # input window T
+stshn_input_lag_days: 0  # 1 = window ends at D-2 (report-lag honesty check, plan §3.5, ablation A10)
+stshn_d: 16
+stshn_heads: 4
+stshn_spatial_layers: 2
+stshn_temporal_layers: 7
+stshn_hyperedges: 128
+stshn_poi_node: false    # POI entry points (plan §4); the variant grid in stshn/train.py overrides these
+stshn_poi_sim: false
+stshn_poi_hyper: none    # none / init / frozen
+stshn_offset: false
+stshn_offset_alpha: 30
+stshn_epochs: 40
+stshn_patience: 6
+stshn_ckpt_every_steps: 2000  # mid-run checkpoint (stshn_*_latest.pt) every N optimizer steps + epoch ends;
+                             # SIGTERM (spot eviction) flushes it; resume continues the run (plan §13.2)
+stshn_lr: 0.001
+stshn_lr_decay: 0.96
+stshn_weight_decay: 0.0001
+stshn_pos_weight_cap: 50
+stshn_dropout: 0.1
+stshn_holdout_frac: 0.2  # share of res-6 parents with hidden history (plan §7.4)
+stshn_seeds: [0, 1, 2]
+stshn_variants: [a0_paper, a1_offset]   # which of A0..A10 the `stshn` stage trains (plan §7.3);
+                                        # POI/holdout runs 2026-11-14 used an extended list on the VM
+stshn_device: cpu        # override via STSHN_DEVICE

@@ -1,0 +1,379 @@
+track,family,seconds,source,device
+Lima v2,v2_abl_stgcn_loops,10.05576113799907,results/stshn_v2/experiments/v2_abl_stgcn_loops/seed_0/metrics.json,not recorded in metric
+Lima v2,v2_abl_stgcn_rand,10.223513831999298,results/stshn_v2/experiments/v2_abl_stgcn_rand/seed_0/metrics.json,not recorded in metric
+Lima v2,v2_abl_stshn_nocross,92.05481739300012,results/stshn_v2/experiments/v2_abl_stshn_nocross/seed_0/metrics.json,not recorded in metric
+Lima v2,v2_abl_tcn_noprior,7.268374339000729,results/stshn_v2/experiments/v2_abl_tcn_noprior/seed_0/metrics.json,not recorded in metric
+Lima v2,v2_abl_tcn_shuffle,11.893565251000837,results/stshn_v2/experiments/v2_abl_tcn_shuffle/seed_0/metrics.json,not recorded in metric
+Lima v2,v2_b1_lightgbm_temporal,0.6449200860006385,results/stshn_v2/experiments/v2_b1_lightgbm_temporal/seed_0/metrics.json,not recorded in metric
+Lima v2,v2_b1_lightgbm_temporal,0.6496263650005858,results/stshn_v2/experiments/v2_b1_lightgbm_temporal/seed_1/metrics.json,not recorded in metric
+Lima v2,v2_b1_lightgbm_temporal,0.8736906289996114,results/stshn_v2/experiments/v2_b1_lightgbm_temporal/seed_2/metrics.json,not recorded in metric
+Lima v2,v2_b2_lightgbm_spatial,0.8843774149972887,results/stshn_v2/experiments/v2_b2_lightgbm_spatial/seed_0/metrics.json,not recorded in metric
+Lima v2,v2_b2_lightgbm_spatial,0.9526159399974858,results/stshn_v2/experiments/v2_b2_lightgbm_spatial/seed_1/metrics.json,not recorded in metric
+Lima v2,v2_b2_lightgbm_spatial,1.048386741997092,results/stshn_v2/experiments/v2_b2_lightgbm_spatial/seed_2/metrics.json,not recorded in metric
+Lima v2,v2_b3_lightgbm_residual,0.8698919110029237,results/stshn_v2/experiments/v2_b3_lightgbm_residual/seed_0/metrics.json,not recorded in metric
+Lima v2,v2_b3_lightgbm_residual,1.3545979320006154,results/stshn_v2/experiments/v2_b3_lightgbm_residual/seed_1/metrics.json,not recorded in metric
+Lima v2,v2_b3_lightgbm_residual,0.8673945970003842,results/stshn_v2/experiments/v2_b3_lightgbm_residual/seed_2/metrics.json,not recorded in metric
+Lima v2,v2_c1_poi,2.367948298997362,results/stshn_v2/experiments/v2_c1_poi/seed_0/metrics.json,not recorded in metric
+Lima v2,v2_c1_poi,3.777320075001626,results/stshn_v2/experiments/v2_c1_poi/seed_1/metrics.json,not recorded in metric
+Lima v2,v2_c1_poi,4.093742117998772,results/stshn_v2/experiments/v2_c1_poi/seed_2/metrics.json,not recorded in metric
+Lima v2,v2_c2_poi_urban,2.7198457549966406,results/stshn_v2/experiments/v2_c2_poi_urban/seed_0/metrics.json,not recorded in metric
+Lima v2,v2_c2_poi_urban,2.3267783840019547,results/stshn_v2/experiments/v2_c2_poi_urban/seed_1/metrics.json,not recorded in metric
+Lima v2,v2_c2_poi_urban,2.6586674679965654,results/stshn_v2/experiments/v2_c2_poi_urban/seed_2/metrics.json,not recorded in metric
+Lima v2,v2_c3_dual,3.812387169997237,results/stshn_v2/experiments/v2_c3_dual/seed_0/metrics.json,not recorded in metric
+Lima v2,v2_c3_dual,4.293188718998863,results/stshn_v2/experiments/v2_c3_dual/seed_1/metrics.json,not recorded in metric
+Lima v2,v2_c3_dual,3.7304826070030686,results/stshn_v2/experiments/v2_c3_dual/seed_2/metrics.json,not recorded in metric
+Lima v2,v2_c4_gated,4.423313741001039,results/stshn_v2/experiments/v2_c4_gated/seed_0/metrics.json,not recorded in metric
+Lima v2,v2_c4_gated,4.093880976997752,results/stshn_v2/experiments/v2_c4_gated/seed_1/metrics.json,not recorded in metric
+Lima v2,v2_c4_gated,5.29382146900025,results/stshn_v2/experiments/v2_c4_gated/seed_2/metrics.json,not recorded in metric
+Lima v2,v2_c5_ssl,11.665424191000056,results/stshn_v2/experiments/v2_c5_ssl/seed_0/metrics.json,not recorded in metric
+Lima v2,v2_c5_ssl,4.059763504999864,results/stshn_v2/experiments/v2_c5_ssl/seed_1/metrics.json,not recorded in metric
+Lima v2,v2_c5_ssl,4.583239947998663,results/stshn_v2/experiments/v2_c5_ssl/seed_2/metrics.json,not recorded in metric
+Lima v2,v2_g1_road,10.330820305000088,results/stshn_v2/experiments/v2_g1_road/seed_0/metrics.json,not recorded in metric
+Lima v2,v2_g1_road,9.314896748997853,results/stshn_v2/experiments/v2_g1_road/seed_1/metrics.json,not recorded in metric
+Lima v2,v2_g1_road,7.6149264789964946,results/stshn_v2/experiments/v2_g1_road/seed_2/metrics.json,not recorded in metric
+Lima v2,v2_g2_adaptive,10.729336625998258,results/stshn_v2/experiments/v2_g2_adaptive/seed_0/metrics.json,not recorded in metric
+Lima v2,v2_g2_adaptive,9.656939321001119,results/stshn_v2/experiments/v2_g2_adaptive/seed_1/metrics.json,not recorded in metric
+Lima v2,v2_g2_adaptive,12.837029581001843,results/stshn_v2/experiments/v2_g2_adaptive/seed_2/metrics.json,not recorded in metric
+Lima v2,v2_g3_multiview,11.678760407998197,results/stshn_v2/experiments/v2_g3_multiview/seed_0/metrics.json,not recorded in metric
+Lima v2,v2_g3_multiview,16.316480383000453,results/stshn_v2/experiments/v2_g3_multiview/seed_1/metrics.json,not recorded in metric
+Lima v2,v2_g3_multiview,9.180772181000066,results/stshn_v2/experiments/v2_g3_multiview/seed_2/metrics.json,not recorded in metric
+Lima v2,v2_r1_offset_only,1.6469275580002432,results/stshn_v2/experiments/v2_r1_offset_only/seed_0/metrics.json,not recorded in metric
+Lima v2,v2_r1_offset_only,1.4823921990009694,results/stshn_v2/experiments/v2_r1_offset_only/seed_1/metrics.json,not recorded in metric
+Lima v2,v2_r1_offset_only,1.4901563700004772,results/stshn_v2/experiments/v2_r1_offset_only/seed_2/metrics.json,not recorded in metric
+Lima v2,v2_r2_mlp,5.282675117001418,results/stshn_v2/experiments/v2_r2_mlp/seed_0/metrics.json,not recorded in metric
+Lima v2,v2_r2_mlp,4.862904669998898,results/stshn_v2/experiments/v2_r2_mlp/seed_1/metrics.json,not recorded in metric
+Lima v2,v2_r2_mlp,4.992955945001086,results/stshn_v2/experiments/v2_r2_mlp/seed_2/metrics.json,not recorded in metric
+Lima v2,v2_r3_tcn,8.104493756998636,results/stshn_v2/experiments/v2_r3_tcn/seed_0/metrics.json,not recorded in metric
+Lima v2,v2_r3_tcn,6.6430324020002445,results/stshn_v2/experiments/v2_r3_tcn/seed_1/metrics.json,not recorded in metric
+Lima v2,v2_r3_tcn,10.942785017999995,results/stshn_v2/experiments/v2_r3_tcn/seed_2/metrics.json,not recorded in metric
+Lima v2,v2_r4_stgcn,9.701420433000749,results/stshn_v2/experiments/v2_r4_stgcn/seed_0/metrics.json,not recorded in metric
+Lima v2,v2_r4_stgcn,8.995818807999967,results/stshn_v2/experiments/v2_r4_stgcn/seed_1/metrics.json,not recorded in metric
+Lima v2,v2_r4_stgcn,8.063552085000993,results/stshn_v2/experiments/v2_r4_stgcn/seed_2/metrics.json,not recorded in metric
+Lima v2,v2_r5_stshn,901.293224686,results/stshn_v2/experiments/v2_r5_stshn/seed_0/metrics.json,not recorded in metric
+Lima v2,v2_r5_stshn,2246.843756884,results/stshn_v2/experiments/v2_r5_stshn/seed_1/metrics.json,not recorded in metric
+Lima v2,v2_r5_stshn,2024.6043158350003,results/stshn_v2/experiments/v2_r5_stshn/seed_2/metrics.json,not recorded in metric
+Lima Phase 2,v3_g1,9.620078381001804,results/phase2/runs/v3_g1/geo_1/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_g1,16.342929541999183,results/phase2/runs/v3_g1/geo_2/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_g1,9.688911746998201,results/phase2/runs/v3_g1/geo_3/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_g1,21.608106959996803,results/phase2/runs/v3_g1/geo_4/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_g1,9.500454829001683,results/phase2/runs/v3_g1/geo_5/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_g1,13.410435140001937,results/phase2/runs/v3_g1/orig/abl_feature_similarity_shuffled/metrics.json,not recorded in metric
+Lima Phase 2,v3_g1,10.584832343996823,results/phase2/runs/v3_g1/orig/abl_homophily_off/metrics.json,not recorded in metric
+Lima Phase 2,v3_g1,9.125312623000355,results/phase2/runs/v3_g1/orig/abl_self_loops_only/metrics.json,not recorded in metric
+Lima Phase 2,v3_g1,16.252431495002384,results/phase2/runs/v3_g1/orig/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_g1,13.40476403700086,results/phase2/runs/v3_g1/orig/seed_1/metrics.json,not recorded in metric
+Lima Phase 2,v3_g1,12.196473906999017,results/phase2/runs/v3_g1/orig/seed_2/metrics.json,not recorded in metric
+Lima Phase 2,v3_g1,8.081185122002353,results/phase2/runs/v3_g1/roll_1/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_g1,6.821215358999325,results/phase2/runs/v3_g1/roll_2/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_g1,8.537767597998027,results/phase2/runs/v3_g1/roll_3/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_g2,12.692737074001343,results/phase2/runs/v3_g2/geo_1/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_g2,13.794584100000066,results/phase2/runs/v3_g2/geo_2/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_g2,19.25073601299664,results/phase2/runs/v3_g2/geo_3/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_g2,20.376277968000068,results/phase2/runs/v3_g2/geo_4/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_g2,12.580954537999787,results/phase2/runs/v3_g2/geo_5/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_g2,10.224815915000363,results/phase2/runs/v3_g2/orig/abl_gcn_equal_weights/metrics.json,not recorded in metric
+Lima Phase 2,v3_g2,22.089913594998507,results/phase2/runs/v3_g2/orig/abl_heads_1/metrics.json,not recorded in metric
+Lima Phase 2,v3_g2,13.62380447599935,results/phase2/runs/v3_g2/orig/abl_random_neighbors/metrics.json,not recorded in metric
+Lima Phase 2,v3_g2,13.641990841999359,results/phase2/runs/v3_g2/orig/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_g2,12.677562275999662,results/phase2/runs/v3_g2/orig/seed_1/metrics.json,not recorded in metric
+Lima Phase 2,v3_g2,20.365656252000917,results/phase2/runs/v3_g2/orig/seed_2/metrics.json,not recorded in metric
+Lima Phase 2,v3_g2,13.631887367999298,results/phase2/runs/v3_g2/roll_1/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_g2,6.517820649998612,results/phase2/runs/v3_g2/roll_2/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_g2,4.555578119001439,results/phase2/runs/v3_g2/roll_3/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_h1,5.947210741000163,results/phase2/runs/v3_h1/geo_1/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_h1,10.660631626000395,results/phase2/runs/v3_h1/geo_2/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_h1,7.712160364000738,results/phase2/runs/v3_h1/geo_3/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_h1,8.55403903000115,results/phase2/runs/v3_h1/geo_4/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_h1,7.851150937000057,results/phase2/runs/v3_h1/geo_5/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_h1,7.754237907000061,results/phase2/runs/v3_h1/orig/abl_no_hypergraph/metrics.json,not recorded in metric
+Lima Phase 2,v3_h1,6.581047973999375,results/phase2/runs/v3_h1/orig/abl_no_ssl/metrics.json,not recorded in metric
+Lima Phase 2,v3_h1,10.526809770999535,results/phase2/runs/v3_h1/orig/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_h1,7.169631098000536,results/phase2/runs/v3_h1/orig/seed_1/metrics.json,not recorded in metric
+Lima Phase 2,v3_h1,5.8890834679987165,results/phase2/runs/v3_h1/orig/seed_2/metrics.json,not recorded in metric
+Lima Phase 2,v3_h1,5.012796973998775,results/phase2/runs/v3_h1/roll_1/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_h1,5.696259513999394,results/phase2/runs/v3_h1/roll_2/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_h1,7.363212381998892,results/phase2/runs/v3_h1/roll_3/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_p1,0.0,results/phase2/runs/v3_p1/geo_1/deterministic/metrics.json,not recorded in metric
+Lima Phase 2,v3_p1,0.0,results/phase2/runs/v3_p1/geo_2/deterministic/metrics.json,not recorded in metric
+Lima Phase 2,v3_p1,0.0,results/phase2/runs/v3_p1/geo_3/deterministic/metrics.json,not recorded in metric
+Lima Phase 2,v3_p1,0.0,results/phase2/runs/v3_p1/geo_4/deterministic/metrics.json,not recorded in metric
+Lima Phase 2,v3_p1,0.0,results/phase2/runs/v3_p1/geo_5/deterministic/metrics.json,not recorded in metric
+Lima Phase 2,v3_p1,0.0,results/phase2/runs/v3_p1/orig/deterministic/metrics.json,not recorded in metric
+Lima Phase 2,v3_p1,0.0,results/phase2/runs/v3_p1/roll_1/deterministic/metrics.json,not recorded in metric
+Lima Phase 2,v3_p1,0.0,results/phase2/runs/v3_p1/roll_2/deterministic/metrics.json,not recorded in metric
+Lima Phase 2,v3_p1,0.0,results/phase2/runs/v3_p1/roll_3/deterministic/metrics.json,not recorded in metric
+Lima Phase 2,v3_p2,0.0,results/phase2/runs/v3_p2/geo_1/deterministic/metrics.json,not recorded in metric
+Lima Phase 2,v3_p2,0.0,results/phase2/runs/v3_p2/geo_2/deterministic/metrics.json,not recorded in metric
+Lima Phase 2,v3_p2,0.0,results/phase2/runs/v3_p2/geo_3/deterministic/metrics.json,not recorded in metric
+Lima Phase 2,v3_p2,0.0,results/phase2/runs/v3_p2/geo_4/deterministic/metrics.json,not recorded in metric
+Lima Phase 2,v3_p2,0.0,results/phase2/runs/v3_p2/geo_5/deterministic/metrics.json,not recorded in metric
+Lima Phase 2,v3_p2,0.0,results/phase2/runs/v3_p2/orig/deterministic/metrics.json,not recorded in metric
+Lima Phase 2,v3_p2,0.0,results/phase2/runs/v3_p2/roll_1/deterministic/metrics.json,not recorded in metric
+Lima Phase 2,v3_p2,0.0,results/phase2/runs/v3_p2/roll_2/deterministic/metrics.json,not recorded in metric
+Lima Phase 2,v3_p2,0.0,results/phase2/runs/v3_p2/roll_3/deterministic/metrics.json,not recorded in metric
+Lima Phase 2,v3_p3,3.2659862719992816,results/phase2/runs/v3_p3/geo_1/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_p3,5.037087713000801,results/phase2/runs/v3_p3/geo_2/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_p3,6.464766115001112,results/phase2/runs/v3_p3/geo_3/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_p3,5.698050398998021,results/phase2/runs/v3_p3/geo_4/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_p3,4.085114462999627,results/phase2/runs/v3_p3/geo_5/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_p3,5.483929965997959,results/phase2/runs/v3_p3/orig/abl_no_ssrs/metrics.json,not recorded in metric
+Lima Phase 2,v3_p3,9.422870758997306,results/phase2/runs/v3_p3/orig/abl_only_ssrs/metrics.json,not recorded in metric
+Lima Phase 2,v3_p3,5.031587034998665,results/phase2/runs/v3_p3/orig/abl_shuffled_ssrs/metrics.json,not recorded in metric
+Lima Phase 2,v3_p3,5.718434632999561,results/phase2/runs/v3_p3/orig/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_p3,6.320148939998035,results/phase2/runs/v3_p3/orig/seed_1/metrics.json,not recorded in metric
+Lima Phase 2,v3_p3,2.5181480219980585,results/phase2/runs/v3_p3/orig/seed_2/metrics.json,not recorded in metric
+Lima Phase 2,v3_p3,4.66762196900163,results/phase2/runs/v3_p3/roll_1/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_p3,2.330360025000118,results/phase2/runs/v3_p3/roll_2/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_p3,2.312219431001722,results/phase2/runs/v3_p3/roll_3/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u1,4.447490253001888,results/phase2/runs/v3_u1/geo_1/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u1,3.7578650420000486,results/phase2/runs/v3_u1/geo_2/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u1,7.760330952998629,results/phase2/runs/v3_u1/geo_3/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u1,4.136911631998373,results/phase2/runs/v3_u1/geo_4/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u1,3.3071188919966517,results/phase2/runs/v3_u1/geo_5/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u1,5.10412460400039,results/phase2/runs/v3_u1/orig/abl_hard_gate/metrics.json,not recorded in metric
+Lima Phase 2,v3_u1,3.3994617629978165,results/phase2/runs/v3_u1/orig/abl_ssrs_off/metrics.json,not recorded in metric
+Lima Phase 2,v3_u1,5.504497621997871,results/phase2/runs/v3_u1/orig/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u1,5.803359141998953,results/phase2/runs/v3_u1/orig/seed_1/metrics.json,not recorded in metric
+Lima Phase 2,v3_u1,5.355556940998213,results/phase2/runs/v3_u1/orig/seed_2/metrics.json,not recorded in metric
+Lima Phase 2,v3_u1,5.678409116000694,results/phase2/runs/v3_u1/roll_1/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u1,4.496088827003405,results/phase2/runs/v3_u1/roll_2/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u1,4.436043829999107,results/phase2/runs/v3_u1/roll_3/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u2,22.073607430000266,results/phase2/runs/v3_u2/geo_1/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u2,19.51564444000178,results/phase2/runs/v3_u2/geo_2/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u2,22.138232936998975,results/phase2/runs/v3_u2/geo_3/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u2,27.408029469999747,results/phase2/runs/v3_u2/geo_4/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u2,24.691276749999815,results/phase2/runs/v3_u2/geo_5/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u2,32.19211493699913,results/phase2/runs/v3_u2/orig/abl_morphology_only/metrics.json,not recorded in metric
+Lima Phase 2,v3_u2,48.42054053999891,results/phase2/runs/v3_u2/orig/abl_poi_off/metrics.json,not recorded in metric
+Lima Phase 2,v3_u2,29.601850058999844,results/phase2/runs/v3_u2/orig/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u2,22.08693543299887,results/phase2/runs/v3_u2/orig/seed_1/metrics.json,not recorded in metric
+Lima Phase 2,v3_u2,27.976846342997305,results/phase2/runs/v3_u2/orig/seed_2/metrics.json,not recorded in metric
+Lima Phase 2,v3_u2,17.594616873000632,results/phase2/runs/v3_u2/roll_1/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u2,14.384643195000535,results/phase2/runs/v3_u2/roll_2/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u2,11.934148861000722,results/phase2/runs/v3_u2/roll_3/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u3,6.797243523000361,results/phase2/runs/v3_u3/geo_1/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u3,5.245184700997925,results/phase2/runs/v3_u3/geo_2/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u3,6.775378222999279,results/phase2/runs/v3_u3/geo_3/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u3,6.1633811660030915,results/phase2/runs/v3_u3/geo_4/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u3,6.805552214998897,results/phase2/runs/v3_u3/geo_5/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u3,6.200984183997207,results/phase2/runs/v3_u3/orig/abl_concat_no_contrastive/metrics.json,not recorded in metric
+Lima Phase 2,v3_u3,5.23867554899698,results/phase2/runs/v3_u3/orig/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u3,7.2254915140001685,results/phase2/runs/v3_u3/orig/seed_1/metrics.json,not recorded in metric
+Lima Phase 2,v3_u3,7.77157721399999,results/phase2/runs/v3_u3/orig/seed_2/metrics.json,not recorded in metric
+Lima Phase 2,v3_u3,6.3081381320007495,results/phase2/runs/v3_u3/roll_1/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u3,7.517570152998815,results/phase2/runs/v3_u3/roll_2/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u3,6.823625880999316,results/phase2/runs/v3_u3/roll_3/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u4,9.497768207998888,results/phase2/runs/v3_u4/geo_1/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u4,5.980237665000459,results/phase2/runs/v3_u4/geo_2/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u4,4.080767494000611,results/phase2/runs/v3_u4/geo_3/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u4,11.417353192002338,results/phase2/runs/v3_u4/geo_4/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u4,3.493540141000267,results/phase2/runs/v3_u4/geo_5/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u4,6.986526092001441,results/phase2/runs/v3_u4/orig/abl_adjacency_only/metrics.json,not recorded in metric
+Lima Phase 2,v3_u4,3.4995899990026373,results/phase2/runs/v3_u4/orig/abl_contrastive_off/metrics.json,not recorded in metric
+Lima Phase 2,v3_u4,3.508064896999713,results/phase2/runs/v3_u4/orig/abl_function_only/metrics.json,not recorded in metric
+Lima Phase 2,v3_u4,8.48463725900001,results/phase2/runs/v3_u4/orig/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u4,10.917714933002571,results/phase2/runs/v3_u4/orig/seed_1/metrics.json,not recorded in metric
+Lima Phase 2,v3_u4,14.954492788998323,results/phase2/runs/v3_u4/orig/seed_2/metrics.json,not recorded in metric
+Lima Phase 2,v3_u4,4.787985866001691,results/phase2/runs/v3_u4/roll_1/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u4,4.450506859997404,results/phase2/runs/v3_u4/roll_2/seed_0/metrics.json,not recorded in metric
+Lima Phase 2,v3_u4,3.650142242000584,results/phase2/runs/v3_u4/roll_3/seed_0/metrics.json,not recorded in metric
+Chicago H3,geo_h3_categories,33.07515104699996,data/chicago/results/geo_h3_categories/20261118T073601642667Z/chi_h3_gru_total/training.json,cuda
+Chicago H3,geo_h3_categories,368.20345254900167,data/chicago/results/geo_h3_categories/20261118T073601642667Z/chi_h3_mc_gru/training.json,cuda
+Chicago H3,geo_h3_categories,298.5013892220013,data/chicago/results/geo_h3_categories/20261118T073601642667Z/chi_h3_mc_gru_total_history/training.json,cuda
+Chicago H3,geo_h3_category_graph,360.5264164109976,data/chicago/results/geo_h3_category_graph/20261118T075324989336Z/chi_h3_mc_gru_h3/training.json,cuda
+Chicago H3,geo_h3_category_graph,359.341539689005,data/chicago/results/geo_h3_category_graph/20261118T075324989336Z/chi_h3_mc_gru_rewired/training.json,cuda
+Chicago H3,geo_h3_category_graph,374.5962966920051,data/chicago/results/geo_h3_category_graph/20261118T075324989336Z/chi_h3_mc_gru_self/training.json,cuda
+Chicago H3,geo_h3_category_seeds,372.4336648949975,data/chicago/results/geo_h3_category_seeds/20261118T082233827729Z/chi_h3_mc_gru_category_history_seed1/training.json,cuda
+Chicago H3,geo_h3_category_seeds,375.12582709301205,data/chicago/results/geo_h3_category_seeds/20261118T082233827729Z/chi_h3_mc_gru_category_history_seed2/training.json,cuda
+Chicago H3,geo_h3_category_seeds,319.24581367299834,data/chicago/results/geo_h3_category_seeds/20261118T082233827729Z/chi_h3_mc_gru_total_history_seed1/training.json,cuda
+Chicago H3,geo_h3_category_seeds,208.24641745399276,data/chicago/results/geo_h3_category_seeds/20261118T082233827729Z/chi_h3_mc_gru_total_history_seed2/training.json,cuda
+Chicago H3,geo_h3_event_attention,22.819746567998664,data/chicago/results/geo_h3_event_attention/20261118T142414061880Z/attention_seed0/training.json,cuda
+Chicago H3,geo_h3_event_attention,24.176917268996476,data/chicago/results/geo_h3_event_attention/20261118T142414061880Z/attention_seed1/training.json,cuda
+Chicago H3,geo_h3_event_attention,22.70381170899782,data/chicago/results/geo_h3_event_attention/20261118T142414061880Z/attention_seed2/training.json,cuda
+Chicago H3,geo_h3_event_attention,22.312834679993102,data/chicago/results/geo_h3_event_attention/20261118T142414061880Z/lag_seed0/training.json,cuda
+Chicago H3,geo_h3_event_attention,23.611701438989257,data/chicago/results/geo_h3_event_attention/20261118T142414061880Z/lag_seed1/training.json,cuda
+Chicago H3,geo_h3_event_attention,22.282250237010885,data/chicago/results/geo_h3_event_attention/20261118T142414061880Z/lag_seed2/training.json,cuda
+Chicago H3,geo_h3_event_attention,22.015251934994012,data/chicago/results/geo_h3_event_attention/20261118T142414061880Z/last_seed0/training.json,cuda
+Chicago H3,geo_h3_event_attention,22.31695145399135,data/chicago/results/geo_h3_event_attention/20261118T142414061880Z/last_seed1/training.json,cuda
+Chicago H3,geo_h3_event_attention,22.147731643999577,data/chicago/results/geo_h3_event_attention/20261118T142414061880Z/last_seed2/training.json,cuda
+Chicago H3,geo_h3_event_attention,7.692249946005177,data/chicago/results/geo_h3_event_attention/20261118T142414061880Z/mlp_seed0/training.json,cuda
+Chicago H3,geo_h3_event_attention,5.86441290199582,data/chicago/results/geo_h3_event_attention/20261118T142414061880Z/mlp_seed1/training.json,cuda
+Chicago H3,geo_h3_event_attention,6.160976679995656,data/chicago/results/geo_h3_event_attention/20261118T142414061880Z/mlp_seed2/training.json,cuda
+Chicago H3,geo_h3_h1,40.284600496001076,data/chicago/results/geo_h3_h1/20261118T065533244249Z/chi_h3_crimeforecaster_h3/training.json,cuda
+Chicago H3,geo_h3_h1,36.12410451400501,data/chicago/results/geo_h3_h1/20261118T065533244249Z/chi_h3_crimeforecaster_rewired/training.json,cuda
+Chicago H3,geo_h3_h1,39.456541934996494,data/chicago/results/geo_h3_h1/20261118T065533244249Z/chi_h3_crimeforecaster_self/training.json,cuda
+Chicago H3,geo_h3_h1,28.13157150799816,data/chicago/results/geo_h3_h1/20261118T065533244249Z/chi_h3_gwnet_fixed_h3/training.json,cuda
+Chicago H3,geo_h3_h1,13.261473395992653,data/chicago/results/geo_h3_h1/20261118T065533244249Z/chi_h3_gwnet_fixed_rewired/training.json,cuda
+Chicago H3,geo_h3_h1,11.004518809000729,data/chicago/results/geo_h3_h1/20261118T065533244249Z/chi_h3_gwnet_fixed_self/training.json,cuda
+Chicago H3,geo_h3_h1,14.027857923996635,data/chicago/results/geo_h3_h1/20261118T065533244249Z/chi_h3_stgcn_h3/training.json,cuda
+Chicago H3,geo_h3_h1,13.308680932008428,data/chicago/results/geo_h3_h1/20261118T065533244249Z/chi_h3_stgcn_rewired/training.json,cuda
+Chicago H3,geo_h3_h1,12.942111372001818,data/chicago/results/geo_h3_h1/20261118T065533244249Z/chi_h3_stgcn_self/training.json,cuda
+Chicago H3,geo_h3_h1b,15.073290240005008,data/chicago/results/geo_h3_h1b/20261118T070618688247Z/chi_h3_gwnet_adaptive_h3/training.json,cuda
+Chicago H3,geo_h3_h1b,13.046467534004478,data/chicago/results/geo_h3_h1b/20261118T070618688247Z/chi_h3_gwnet_adaptive_learned/training.json,cuda
+Chicago H3,geo_h3_h1b,20.339934072995675,data/chicago/results/geo_h3_h1b/20261118T070618688247Z/chi_h3_gwnet_adaptive_self/training.json,cuda
+Chicago H3,geo_h3_h1b,16.557680844998686,data/chicago/results/geo_h3_h1b/20261118T070618688247Z/chi_h3_mtgnn_h3/training.json,cuda
+Chicago H3,geo_h3_h1b,20.302999343999545,data/chicago/results/geo_h3_h1b/20261118T070618688247Z/chi_h3_mtgnn_learned/training.json,cuda
+Chicago H3,geo_h3_h1b,16.41038299900538,data/chicago/results/geo_h3_h1b/20261118T070618688247Z/chi_h3_mtgnn_self/training.json,cuda
+Chicago H3,geo_h3_h2,31.940709136004443,data/chicago/results/geo_h3_h2/20261118T071458600634Z/chi_h3_gru_no_poi/training.json,cuda
+Chicago H3,geo_h3_h2,44.58137409000483,data/chicago/results/geo_h3_h2/20261118T071458600634Z/chi_h3_gru_poi/training.json,cuda
+Chicago H3,geo_h3_h2b,41.42328845099837,data/chicago/results/geo_h3_h2b/20261118T072300778043Z/chi_h3_gru_hafusion/training.json,cuda
+Chicago H3,geo_h3_h2b,31.936007836004137,data/chicago/results/geo_h3_h2b/20261118T072300778043Z/chi_h3_gru_shuffled_context/training.json,cuda
+Chicago H3,geo_h3_h2b,44.85489964300359,data/chicago/results/geo_h3_h2b/20261118T072300778043Z/chi_h3_gru_zero_context/training.json,cuda
+Chicago H3,geo_h3_h2c,33.84240427199984,data/chicago/results/geo_h3_h2c/20261118T085708181457Z/chi_h3_area_od_c0/training.json,cuda
+Chicago H3,geo_h3_h2c,35.26814483200724,data/chicago/results/geo_h3_h2c/20261118T085708181457Z/chi_h3_area_od_c1/training.json,cuda
+Chicago H3,geo_h3_h2c,111.3892021280044,data/chicago/results/geo_h3_h2c/20261118T085708181457Z/chi_h3_area_od_c2/training.json,cuda
+Chicago H3,geo_h3_h2c,31.874382095003966,data/chicago/results/geo_h3_h2c/20261118T085708181457Z/chi_h3_area_od_c5/training.json,cuda
+Chicago H3,geo_h3_h2c_taxi,33.62165673400159,data/chicago/results/geo_h3_h2c_taxi/20261118T124241470522Z/t0_seed0/training.json,cuda
+Chicago H3,geo_h3_h2c_taxi,34.81581844399625,data/chicago/results/geo_h3_h2c_taxi/20261118T124241470522Z/t1_seed0/training.json,cuda
+Chicago H3,geo_h3_h2c_taxi,74.9489864030038,data/chicago/results/geo_h3_h2c_taxi/20261118T124241470522Z/t1_seed1/training.json,cuda
+Chicago H3,geo_h3_h2c_taxi,31.941625143997953,data/chicago/results/geo_h3_h2c_taxi/20261118T124241470522Z/t1_seed2/training.json,cuda
+Chicago H3,geo_h3_h2c_taxi,30.23251039000752,data/chicago/results/geo_h3_h2c_taxi/20261118T124241470522Z/t2_seed0/training.json,cuda
+Chicago H3,geo_h3_h2c_taxi,132.39083482100978,data/chicago/results/geo_h3_h2c_taxi/20261118T124241470522Z/t3_seed0/training.json,cuda
+Chicago H3,geo_h3_h2c_taxi,33.60484921200259,data/chicago/results/geo_h3_h2c_taxi/20261118T124241470522Z/t3_seed1/training.json,cuda
+Chicago H3,geo_h3_h2c_taxi,58.798306607990526,data/chicago/results/geo_h3_h2c_taxi/20261118T124241470522Z/t3_seed2/training.json,cuda
+Chicago H3,geo_h3_h2c_taxi_od,42.09888479000074,data/chicago/results/geo_h3_h2c_taxi_od/20261118T131007145784Z/forward_seed0/training.json,cuda
+Chicago H3,geo_h3_h2c_taxi_od,32.47144739599025,data/chicago/results/geo_h3_h2c_taxi_od/20261118T131007145784Z/no_od_seed0/training.json,cuda
+Chicago H3,geo_h3_h2c_taxi_od,41.04698144699796,data/chicago/results/geo_h3_h2c_taxi_od/20261118T131007145784Z/reverse_seed0/training.json,cuda
+Chicago H3,geo_h3_h2c_taxi_od,41.63278052500391,data/chicago/results/geo_h3_h2c_taxi_od/20261118T131007145784Z/symmetric_seed0/training.json,cuda
+Chicago H3,geo_h3_h2c_taxi_od_attention,33.06125253200298,data/chicago/results/geo_h3_h2c_taxi_od_attention/20261118T133539865400Z/a_edge_seed0/training.json,cuda
+Chicago H3,geo_h3_h2c_taxi_od_attention,32.45970281600603,data/chicago/results/geo_h3_h2c_taxi_od_attention/20261118T133539865400Z/a_fixed_seed0/training.json,cuda
+Chicago H3,geo_h3_h2c_taxi_od_attention,31.449196546003805,data/chicago/results/geo_h3_h2c_taxi_od_attention/20261118T133539865400Z/a_state_seed0/training.json,cuda
+Chicago H3,geo_h3_h2c_taxi_od_attention,83.58930303700618,data/chicago/results/geo_h3_h2c_taxi_od_attention/20261118T133539865400Z/no_od_seed0/training.json,cuda
+Chicago H3,geo_h3_h2c_taxi_od_dual,31.669595182000194,data/chicago/results/geo_h3_h2c_taxi_od_dual/20261118T131725716541Z/dual_seed0/training.json,cuda
+Chicago H3,geo_h3_h2c_taxi_od_dual,66.83689889399102,data/chicago/results/geo_h3_h2c_taxi_od_dual/20261118T131725716541Z/inbound_seed0/training.json,cuda
+Chicago H3,geo_h3_h2c_taxi_od_dual,86.07821038100519,data/chicago/results/geo_h3_h2c_taxi_od_dual/20261118T131725716541Z/no_od_seed0/training.json,cuda
+Chicago H3,geo_h3_h2c_taxi_od_dual,56.78631997499906,data/chicago/results/geo_h3_h2c_taxi_od_dual/20261118T131725716541Z/outbound_seed0/training.json,cuda
+Chicago H3,geo_h3_h2c_taxi_od_temporal,67.1682449689979,data/chicago/results/geo_h3_h2c_taxi_od_temporal/20261118T133031464328Z/no_od_seed0/training.json,cuda
+Chicago H3,geo_h3_h2c_taxi_od_temporal,30.370193152994034,data/chicago/results/geo_h3_h2c_taxi_od_temporal/20261118T133031464328Z/t_decay_seed0/training.json,cuda
+Chicago H3,geo_h3_h2c_taxi_od_temporal,31.88353050200385,data/chicago/results/geo_h3_h2c_taxi_od_temporal/20261118T133031464328Z/t_flat_seed0/training.json,cuda
+Chicago H3,geo_h3_h2c_taxi_od_temporal,82.11598432798928,data/chicago/results/geo_h3_h2c_taxi_od_temporal/20261118T133031464328Z/t_gru_seed0/training.json,cuda
+Chicago H3,geo_h3_h2c_taxi_od_temporal,81.68131253900356,data/chicago/results/geo_h3_h2c_taxi_od_temporal/20261118T133031464328Z/t_shuffle_seed0/training.json,cuda
+Chicago H3,geo_h3_history_capacity,73.78075268799148,data/chicago/results/geo_h3_history_capacity/20261118T134749299552Z/ewm_residual_seed0/training.json,cuda
+Chicago H3,geo_h3_history_capacity,73.33525234600529,data/chicago/results/geo_h3_history_capacity/20261118T134749299552Z/ewm_residual_seed1/training.json,cuda
+Chicago H3,geo_h3_history_capacity,73.15272701100912,data/chicago/results/geo_h3_history_capacity/20261118T134749299552Z/ewm_residual_seed2/training.json,cuda
+Chicago H3,geo_h3_history_capacity,107.08072990301298,data/chicago/results/geo_h3_history_capacity/20261118T134749299552Z/l112_h32_seed0/training.json,cuda
+Chicago H3,geo_h3_history_capacity,153.92712730000494,data/chicago/results/geo_h3_history_capacity/20261118T134749299552Z/l112_h32_seed1/training.json,cuda
+Chicago H3,geo_h3_history_capacity,98.78578974799893,data/chicago/results/geo_h3_history_capacity/20261118T134749299552Z/l112_h32_seed2/training.json,cuda
+Chicago H3,geo_h3_history_capacity,215.47493967300397,data/chicago/results/geo_h3_history_capacity/20261118T134749299552Z/l112_h64_seed0/training.json,cuda
+Chicago H3,geo_h3_history_capacity,71.02518210498965,data/chicago/results/geo_h3_history_capacity/20261118T134749299552Z/l28_h32_seed0/training.json,cuda
+Chicago H3,geo_h3_history_capacity,42.73372471999028,data/chicago/results/geo_h3_history_capacity/20261118T134749299552Z/l28_h32_seed1/training.json,cuda
+Chicago H3,geo_h3_history_capacity,29.804571444998146,data/chicago/results/geo_h3_history_capacity/20261118T134749299552Z/l28_h32_seed2/training.json,cuda
+Chicago H3,geo_h3_history_capacity,67.74159037999925,data/chicago/results/geo_h3_history_capacity/20261118T134749299552Z/l28_h64_seed0/training.json,cuda
+Chicago H3,geo_h3_residual_history,69.879243613992,data/chicago/results/geo_h3_residual_history/20261118T143703180541Z/l112_seed0/training.json,cuda
+Chicago H3,geo_h3_residual_history,22.817565571007435,data/chicago/results/geo_h3_residual_history/20261118T143703180541Z/l28_seed0/training.json,cuda
+Chicago H3,geo_h3_residual_history,37.135920533008175,data/chicago/results/geo_h3_residual_history/20261118T143703180541Z/l56_seed0/training.json,cuda
+Chicago H3,geo_h3_residual_history,36.2860534049978,data/chicago/results/geo_h3_residual_history/20261118T143703180541Z/weekly_seed0/training.json,cuda
+Chicago areas,gru_L28,6.0,remote_logs/chicago_20261118_taxi_r1/A_gru.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/gru_L28/20261118T101328042502Z,remote VM; utilization not measured
+Chicago areas,tcn_L28,8.0,remote_logs/chicago_20261118_taxi_r1/A_tcn.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/tcn_L28/20261118T101335953783Z,remote VM; utilization not measured
+Chicago areas,gru_L28_holdout_followup,6.0,remote_logs/chicago_20261118_taxi_r1/BC_holdout.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/gru_L28_holdout_followup/20261118T101840791203Z,remote VM; utilization not measured
+Chicago areas,chi_mcgru_holdout_followup,7.0,remote_logs/chicago_20261118_taxi_r1/BC_holdout.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_mcgru_holdout_followup/20261118T101848605975Z,remote VM; utilization not measured
+Chicago areas,chi_hagen_holdout_followup,30.0,remote_logs/chicago_20261118_taxi_r1/BC_holdout.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_hagen_holdout_followup/20261118T101856972205Z,remote VM; utilization not measured
+Chicago areas,chi_gwnet_adp_lr1e3_screen,5.0,remote_logs/chicago_20261118_taxi_r1/BC_holdout.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_gwnet_adp_lr1e3_screen/20261118T101928385959Z,remote VM; utilization not measured
+Chicago areas,chi_gwnet_adp_lr3e4_screen,6.0,remote_logs/chicago_20261118_taxi_r1/BC_holdout.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_gwnet_adp_lr3e4_screen/20261118T101935319985Z,remote VM; utilization not measured
+Chicago areas,chi_dcrnn_adj_final,27.0,remote_logs/chicago_20261118_taxi_r1/B_finals_historical_configs.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_dcrnn_adj_final/20261118T101613660644Z,remote VM; utilization not measured
+Chicago areas,chi_gwnet_adp_only_final,12.0,remote_logs/chicago_20261118_taxi_r1/B_finals_historical_configs.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_gwnet_adp_only_final/20261118T101642861461Z,remote VM; utilization not measured
+Chicago areas,chi_stgcn_adj_final,7.0,remote_logs/chicago_20261118_taxi_r1/B_finals_historical_configs.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_stgcn_adj_final/20261118T101656580749Z,remote VM; utilization not measured
+Chicago areas,chi_mtgnn_nomixhop_final,10.0,remote_logs/chicago_20261118_taxi_r1/B_finals_historical_configs.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_mtgnn_nomixhop_final/20261118T101705520930Z,remote VM; utilization not measured
+Chicago areas,chi_cf_distance_final,42.0,remote_logs/chicago_20261118_taxi_r1/B_finals_historical_configs.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_cf_distance_final/20261118T101717288618Z,remote VM; utilization not measured
+Chicago areas,chi_gwnet_adj_adp_corrected,5.0,remote_logs/chicago_20261118_taxi_r1/B_gwnet_corrected.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_gwnet_adj_adp_corrected/20261118T101802960180Z,remote VM; utilization not measured
+Chicago areas,chi_gwnet_adp_only_corrected,6.0,remote_logs/chicago_20261118_taxi_r1/B_gwnet_corrected.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_gwnet_adp_only_corrected/20261118T101809776459Z,remote VM; utilization not measured
+Chicago areas,chi_gwnet_od_adp_corrected,6.0,remote_logs/chicago_20261118_taxi_r1/B_gwnet_corrected.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_gwnet_od_adp_corrected/20261118T101817346231Z,remote VM; utilization not measured
+Chicago areas,chi_gwnet_adp_lr1e3_corrected,5.0,remote_logs/chicago_20261118_taxi_r1/B_gwnet_corrected.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_gwnet_adp_lr1e3_corrected/20261118T101824765691Z,remote VM; utilization not measured
+Chicago areas,chi_gwnet_adp_lr3e4_corrected,6.0,remote_logs/chicago_20261118_taxi_r1/B_gwnet_corrected.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_gwnet_adp_lr3e4_corrected/20261118T101831811392Z,remote VM; utilization not measured
+Chicago areas,chi_dcrnn_adj,11.0,remote_logs/chicago_20261118_taxi_r1/B_screen.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_dcrnn_adj/20261118T101346028057Z,remote VM; utilization not measured
+Chicago areas,chi_dcrnn_od_bidir,14.0,remote_logs/chicago_20261118_taxi_r1/B_screen.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_dcrnn_od_bidir/20261118T101358900678Z,remote VM; utilization not measured
+Chicago areas,chi_dcrnn_od_fwd,11.0,remote_logs/chicago_20261118_taxi_r1/B_screen.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_dcrnn_od_fwd/20261118T101415052227Z,remote VM; utilization not measured
+Chicago areas,chi_gwnet_adj_adp,5.0,remote_logs/chicago_20261118_taxi_r1/B_screen.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_gwnet_adj_adp/20261118T101427384661Z,remote VM; utilization not measured
+Chicago areas,chi_gwnet_adp_only,6.0,remote_logs/chicago_20261118_taxi_r1/B_screen.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_gwnet_adp_only/20261118T101434313060Z,remote VM; utilization not measured
+Chicago areas,chi_gwnet_od_adp,6.0,remote_logs/chicago_20261118_taxi_r1/B_screen.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_gwnet_od_adp/20261118T101442053468Z,remote VM; utilization not measured
+Chicago areas,chi_stgcn_adj,4.0,remote_logs/chicago_20261118_taxi_r1/B_screen.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_stgcn_adj/20261118T101449343576Z,remote VM; utilization not measured
+Chicago areas,chi_stgcn_selfloops,4.0,remote_logs/chicago_20261118_taxi_r1/B_screen.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_stgcn_selfloops/20261118T101454996531Z,remote VM; utilization not measured
+Chicago areas,chi_stgcn_permuted,4.0,remote_logs/chicago_20261118_taxi_r1/B_screen.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_stgcn_permuted/20261118T101500482097Z,remote VM; utilization not measured
+Chicago areas,chi_mtgnn_learned,6.0,remote_logs/chicago_20261118_taxi_r1/B_screen.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_mtgnn_learned/20261118T101506155359Z,remote VM; utilization not measured
+Chicago areas,chi_mtgnn_od_observed,5.0,remote_logs/chicago_20261118_taxi_r1/B_screen.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_mtgnn_od_observed/20261118T101514201923Z,remote VM; utilization not measured
+Chicago areas,chi_mtgnn_nomixhop,5.0,remote_logs/chicago_20261118_taxi_r1/B_screen.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_mtgnn_nomixhop/20261118T101520954160Z,remote VM; utilization not measured
+Chicago areas,chi_cf_distance,20.0,remote_logs/chicago_20261118_taxi_r1/B_screen.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_cf_distance/20261118T101527475986Z,remote VM; utilization not measured
+Chicago areas,chi_cf_adj,10.0,remote_logs/chicago_20261118_taxi_r1/B_screen.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_cf_adj/20261118T101549198331Z,remote VM; utilization not measured
+Chicago areas,chi_cf_temporal,10.0,remote_logs/chicago_20261118_taxi_r1/B_screen.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_cf_temporal/20261118T101601425604Z,remote VM; utilization not measured
+Chicago areas,chi_deepcrime_crime_only,75.0,remote_logs/chicago_20261118_taxi_r1/C_deepcrime.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_deepcrime_crime_only/20261118T103727587552Z,remote VM; utilization not measured
+Chicago areas,chi_deepcrime_no_attention,73.0,remote_logs/chicago_20261118_taxi_r1/C_deepcrime.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_deepcrime_no_attention/20261118T103844171921Z,remote VM; utilization not measured
+Chicago areas,chi_deepcrime_no_coupling,53.0,remote_logs/chicago_20261118_taxi_r1/C_deepcrime.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_deepcrime_no_coupling/20261118T103959084996Z,remote VM; utilization not measured
+Chicago areas,chi_hagen_full_final,50.0,remote_logs/chicago_20261118_taxi_r1/C_finals.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_hagen_full_final/20261118T102039841159Z,remote VM; utilization not measured
+Chicago areas,chi_hagen_fixed_final,29.0,remote_logs/chicago_20261118_taxi_r1/C_finals.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_hagen_fixed_final/20261118T102131767595Z,remote VM; utilization not measured
+Chicago areas,chi_hagen_interact_final,28.0,remote_logs/chicago_20261118_taxi_r1/C_hagen_interaction.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_hagen_interact_final/20261118T102232231133Z,remote VM; utilization not measured
+Chicago areas,chi_hagen_plain_final,28.0,remote_logs/chicago_20261118_taxi_r1/C_hagen_plain.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_hagen_plain_final/20261118T102202286812Z,remote VM; utilization not measured
+Chicago areas,chi_ht_final,32.0,remote_logs/chicago_20261118_taxi_r1/C_hetero_temporal.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_ht_final/20261118T103652404306Z,remote VM; utilization not measured
+Chicago areas,chi_mcgru,3.0,remote_logs/chicago_20261118_taxi_r1/C_screen.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_mcgru/20261118T101942833947Z,remote VM; utilization not measured
+Chicago areas,chi_hagen_full,17.0,remote_logs/chicago_20261118_taxi_r1/C_screen.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_hagen_full/20261118T101948077383Z,remote VM; utilization not measured
+Chicago areas,chi_hagen_no_homophily,18.0,remote_logs/chicago_20261118_taxi_r1/C_screen.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_hagen_no_homophily/20261118T102007257893Z,remote VM; utilization not measured
+Chicago areas,chi_hagen_fixed_graph,11.0,remote_logs/chicago_20261118_taxi_r1/C_screen.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_hagen_fixed_graph/20261118T102026886100Z,remote VM; utilization not measured
+Chicago areas,chi_static_categories,5.0,remote_logs/chicago_20261118_taxi_r1/C_static.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_static_categories/20261118T102302125088Z,remote VM; utilization not measured
+Chicago areas,chi_sthsl_full,5.0,remote_logs/chicago_20261118_taxi_r1/C_sthsl_mist.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_sthsl_full/20261118T103613954132Z,remote VM; utilization not measured
+Chicago areas,chi_sthsl_nossl,5.0,remote_logs/chicago_20261118_taxi_r1/C_sthsl_mist.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_sthsl_nossl/20261118T103621238472Z,remote VM; utilization not measured
+Chicago areas,chi_sthsl_nohyper,5.0,remote_logs/chicago_20261118_taxi_r1/C_sthsl_mist.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_sthsl_nohyper/20261118T103627916290Z,remote VM; utilization not measured
+Chicago areas,chi_mist_full,7.0,remote_logs/chicago_20261118_taxi_r1/C_sthsl_mist.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_mist_full/20261118T103634556299Z,remote VM; utilization not measured
+Chicago areas,chi_mist_noatt,7.0,remote_logs/chicago_20261118_taxi_r1/C_sthsl_mist.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_mist_noatt/20261118T103643682690Z,remote VM; utilization not measured
+Chicago areas,chi_stshn_paper,570.0,remote_logs/chicago_20261118_taxi_r1/C_stshn.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_stshn_paper/20261118T102308738520Z,remote VM; utilization not measured
+Chicago areas,chi_stshn_nocross,18.0,remote_logs/chicago_20261118_taxi_r1/C_stshn.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_stshn_nocross/20261118T103240693934Z,remote VM; utilization not measured
+Chicago areas,chi_stshn_nohyper,192.0,remote_logs/chicago_20261118_taxi_r1/C_stshn.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_stshn_nohyper/20261118T103300149749Z,remote VM; utilization not measured
+Chicago areas,chi_region_context_control_none,5.0,remote_logs/chicago_20261118_taxi_r1/D_aggregate.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_region_context_control_none/20261118T104127579300Z,remote VM; utilization not measured
+Chicago areas,chi_autost_day_learned,6.0,remote_logs/chicago_20261118_taxi_r1/D_aggregate.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_autost_day_learned/20261118T104134291907Z,remote VM; utilization not measured
+Chicago areas,chi_autost_day_fixed,5.0,remote_logs/chicago_20261118_taxi_r1/D_aggregate.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_autost_day_fixed/20261118T104141718350Z,remote VM; utilization not measured
+Chicago areas,chi_autost_day_no_contrast,5.0,remote_logs/chicago_20261118_taxi_r1/D_aggregate.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_autost_day_no_contrast/20261118T104148159332Z,remote VM; utilization not measured
+Chicago areas,chi_autost_day_random,4.0,remote_logs/chicago_20261118_taxi_r1/D_aggregate.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_autost_day_random/20261118T104155366848Z,remote VM; utilization not measured
+Chicago areas,chi_autost_day_no_poi,5.0,remote_logs/chicago_20261118_taxi_r1/D_aggregate.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_autost_day_no_poi/20261118T104200698456Z,remote VM; utilization not measured
+Chicago areas,chi_autost_day_no_mobility,4.0,remote_logs/chicago_20261118_taxi_r1/D_aggregate.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_autost_day_no_mobility/20261118T104207644117Z,remote VM; utilization not measured
+Chicago areas,chi_graphst_day_full,5.0,remote_logs/chicago_20261118_taxi_r1/D_aggregate.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_graphst_day_full/20261118T104213912119Z,remote VM; utilization not measured
+Chicago areas,chi_graphst_day_no_adv,5.0,remote_logs/chicago_20261118_taxi_r1/D_aggregate.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_graphst_day_no_adv/20261118T104220930236Z,remote VM; utilization not measured
+Chicago areas,chi_graphst_day_no_cross,5.0,remote_logs/chicago_20261118_taxi_r1/D_aggregate.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_graphst_day_no_cross/20261118T104227934084Z,remote VM; utilization not measured
+Chicago areas,chi_graphst_day_random,4.0,remote_logs/chicago_20261118_taxi_r1/D_aggregate.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_graphst_day_random/20261118T104234671360Z,remote VM; utilization not measured
+Chicago areas,chi_graphst_day_no_poi,5.0,remote_logs/chicago_20261118_taxi_r1/D_aggregate.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_graphst_day_no_poi/20261118T104240102100Z,remote VM; utilization not measured
+Chicago areas,chi_graphst_day_no_mobility,4.0,remote_logs/chicago_20261118_taxi_r1/D_aggregate.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_graphst_day_no_mobility/20261118T104246895194Z,remote VM; utilization not measured
+Chicago areas,chi_cookie_pm_shared_unique,4.0,remote_logs/chicago_20261118_taxi_r1/D_aggregate.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_cookie_pm_shared_unique/20261118T104252931044Z,remote VM; utilization not measured
+Chicago areas,chi_cookie_pm_shared,4.0,remote_logs/chicago_20261118_taxi_r1/D_aggregate.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_cookie_pm_shared/20261118T104258786773Z,remote VM; utilization not measured
+Chicago areas,chi_cookie_pm_unique,5.0,remote_logs/chicago_20261118_taxi_r1/D_aggregate.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_cookie_pm_unique/20261118T104304789023Z,remote VM; utilization not measured
+Chicago areas,chi_cookie_pm_concat,4.0,remote_logs/chicago_20261118_taxi_r1/D_aggregate.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_cookie_pm_concat/20261118T104311711300Z,remote VM; utilization not measured
+Chicago areas,chi_cookie_pm_poi,3.0,remote_logs/chicago_20261118_taxi_r1/D_aggregate.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_cookie_pm_poi/20261118T104317092186Z,remote VM; utilization not measured
+Chicago areas,chi_cookie_pm_mobility,4.0,remote_logs/chicago_20261118_taxi_r1/D_aggregate.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_cookie_pm_mobility/20261118T104322158073Z,remote VM; utilization not measured
+Chicago areas,chi_cookie_pm_random,3.0,remote_logs/chicago_20261118_taxi_r1/D_aggregate.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_cookie_pm_random/20261118T104327502026Z,remote VM; utilization not measured
+Chicago areas,chi_hafusion_mp_poi,4.0,remote_logs/chicago_20261118_taxi_r1/D_hafusion.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_hafusion_mp_poi/20261118T104103009048Z,remote VM; utilization not measured
+Chicago areas,chi_hafusion_mp_mobility,4.0,remote_logs/chicago_20261118_taxi_r1/D_hafusion.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_hafusion_mp_mobility/20261118T104108406053Z,remote VM; utilization not measured
+Chicago areas,chi_hafusion_mp_concat,4.0,remote_logs/chicago_20261118_taxi_r1/D_hafusion.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_hafusion_mp_concat/20261118T104113897100Z,remote VM; utilization not measured
+Chicago areas,chi_hafusion_mp_attention,5.0,remote_logs/chicago_20261118_taxi_r1/D_hafusion.log :: /home/ubuntu/project/reruns/chicago_20261118_taxi_r1/data/chicago/results/chicago_research/chi_hafusion_mp_attention/20261118T104119590848Z,remote VM; utilization not measured
+Chicago areas,chi_gwnet_adj_adp_corrected,5.0,remote_logs/stage_b_gwnet_corrected_20261117T223934Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_gwnet_adj_adp_corrected/20261117T223937443852Z,remote VM; utilization not measured
+Chicago areas,chi_gwnet_adp_only_corrected,5.0,remote_logs/stage_b_gwnet_corrected_20261117T223934Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_gwnet_adp_only_corrected/20261117T223944356499Z,remote VM; utilization not measured
+Chicago areas,chi_gwnet_od_adp_corrected,5.0,remote_logs/stage_b_gwnet_corrected_20261117T223934Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_gwnet_od_adp_corrected/20261117T223951053095Z,remote VM; utilization not measured
+Chicago areas,chi_gwnet_adp_lr1e3_corrected,5.0,remote_logs/stage_b_gwnet_corrected_20261117T223934Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_gwnet_adp_lr1e3_corrected/20261117T223957956933Z,remote VM; utilization not measured
+Chicago areas,chi_gwnet_adp_lr3e4_corrected,6.0,remote_logs/stage_b_gwnet_corrected_20261117T223934Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_gwnet_adp_lr3e4_corrected/20261117T224004705679Z,remote VM; utilization not measured
+Chicago areas,gru_L28_holdout_followup,6.0,remote_logs/stage_bc_followup_20261117T223118Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/gru_L28_holdout_followup/20261117T223120864495Z,remote VM; utilization not measured
+Chicago areas,chi_mcgru_holdout_followup,10.0,remote_logs/stage_bc_followup_20261117T223118Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_mcgru_holdout_followup/20261117T223128766959Z,remote VM; utilization not measured
+Chicago areas,chi_hagen_holdout_followup,28.0,remote_logs/stage_bc_followup_20261117T223118Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_hagen_holdout_followup/20261117T223140535898Z,remote VM; utilization not measured
+Chicago areas,chi_gwnet_adp_lr1e3_screen,5.0,remote_logs/stage_bc_followup_20261117T223118Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_gwnet_adp_lr1e3_screen/20261117T223210703268Z,remote VM; utilization not measured
+Chicago areas,chi_gwnet_adp_lr3e4_screen,6.0,remote_logs/stage_bc_followup_20261117T223118Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_gwnet_adp_lr3e4_screen/20261117T223217819462Z,remote VM; utilization not measured
+Chicago areas,chi_deepcrime_crime_only,74.0,remote_logs/stage_c_deepcrime_screening_20261117T224229Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_deepcrime_crime_only/20261117T224231937789Z,remote VM; utilization not measured
+Chicago areas,chi_deepcrime_no_attention,73.0,remote_logs/stage_c_deepcrime_screening_20261117T224229Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_deepcrime_no_attention/20261117T224347996905Z,remote VM; utilization not measured
+Chicago areas,chi_deepcrime_no_coupling,53.0,remote_logs/stage_c_deepcrime_screening_20261117T224229Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_deepcrime_no_coupling/20261117T224502418052Z,remote VM; utilization not measured
+Chicago areas,chi_region_context_control_none,5.0,remote_logs/stage_d_aggregate_h100_20261118T062619Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_region_context_control_none/20261118T062622176803Z,remote VM; utilization not measured
+Chicago areas,chi_autost_day_learned,6.0,remote_logs/stage_d_aggregate_h100_20261118T062619Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_autost_day_learned/20261118T062628937249Z,remote VM; utilization not measured
+Chicago areas,chi_autost_day_fixed,4.0,remote_logs/stage_d_aggregate_h100_20261118T062619Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_autost_day_fixed/20261118T062636417874Z,remote VM; utilization not measured
+Chicago areas,chi_autost_day_no_contrast,5.0,remote_logs/stage_d_aggregate_h100_20261118T062619Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_autost_day_no_contrast/20261118T062642505904Z,remote VM; utilization not measured
+Chicago areas,chi_autost_day_random,4.0,remote_logs/stage_d_aggregate_h100_20261118T062619Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_autost_day_random/20261118T062649605431Z,remote VM; utilization not measured
+Chicago areas,chi_autost_day_no_poi,5.0,remote_logs/stage_d_aggregate_h100_20261118T062619Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_autost_day_no_poi/20261118T062654988480Z,remote VM; utilization not measured
+Chicago areas,chi_autost_day_no_mobility,4.0,remote_logs/stage_d_aggregate_h100_20261118T062619Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_autost_day_no_mobility/20261118T062701958419Z,remote VM; utilization not measured
+Chicago areas,chi_graphst_day_full,5.0,remote_logs/stage_d_aggregate_h100_20261118T062619Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_graphst_day_full/20261118T062708160010Z,remote VM; utilization not measured
+Chicago areas,chi_graphst_day_no_adv,5.0,remote_logs/stage_d_aggregate_h100_20261118T062619Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_graphst_day_no_adv/20261118T062715025751Z,remote VM; utilization not measured
+Chicago areas,chi_graphst_day_no_cross,5.0,remote_logs/stage_d_aggregate_h100_20261118T062619Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_graphst_day_no_cross/20261118T062721978105Z,remote VM; utilization not measured
+Chicago areas,chi_graphst_day_random,3.0,remote_logs/stage_d_aggregate_h100_20261118T062619Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_graphst_day_random/20261118T062728607983Z,remote VM; utilization not measured
+Chicago areas,chi_graphst_day_no_poi,5.0,remote_logs/stage_d_aggregate_h100_20261118T062619Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_graphst_day_no_poi/20261118T062734036610Z,remote VM; utilization not measured
+Chicago areas,chi_graphst_day_no_mobility,4.0,remote_logs/stage_d_aggregate_h100_20261118T062619Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_graphst_day_no_mobility/20261118T062740933605Z,remote VM; utilization not measured
+Chicago areas,chi_cookie_pm_shared_unique,4.0,remote_logs/stage_d_aggregate_h100_20261118T062619Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_cookie_pm_shared_unique/20261118T062747091813Z,remote VM; utilization not measured
+Chicago areas,chi_cookie_pm_shared,4.0,remote_logs/stage_d_aggregate_h100_20261118T062619Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_cookie_pm_shared/20261118T062753024837Z,remote VM; utilization not measured
+Chicago areas,chi_cookie_pm_unique,5.0,remote_logs/stage_d_aggregate_h100_20261118T062619Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_cookie_pm_unique/20261118T062759074861Z,remote VM; utilization not measured
+Chicago areas,chi_cookie_pm_concat,4.0,remote_logs/stage_d_aggregate_h100_20261118T062619Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_cookie_pm_concat/20261118T062805978616Z,remote VM; utilization not measured
+Chicago areas,chi_cookie_pm_poi,3.0,remote_logs/stage_d_aggregate_h100_20261118T062619Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_cookie_pm_poi/20261118T062811329339Z,remote VM; utilization not measured
+Chicago areas,chi_cookie_pm_mobility,4.0,remote_logs/stage_d_aggregate_h100_20261118T062619Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_cookie_pm_mobility/20261118T062816559187Z,remote VM; utilization not measured
+Chicago areas,chi_cookie_pm_random,3.0,remote_logs/stage_d_aggregate_h100_20261118T062619Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_cookie_pm_random/20261118T062821924657Z,remote VM; utilization not measured
+Chicago areas,chi_hafusion_mp_poi,4.0,remote_logs/stage_d_hafusion_mp_20261118T061012Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_hafusion_mp_poi/20261118T061015849945Z,remote VM; utilization not measured
+Chicago areas,chi_hafusion_mp_mobility,4.0,remote_logs/stage_d_hafusion_mp_20261118T061012Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_hafusion_mp_mobility/20261118T061021389794Z,remote VM; utilization not measured
+Chicago areas,chi_hafusion_mp_concat,4.0,remote_logs/stage_d_hafusion_mp_20261118T061012Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_hafusion_mp_concat/20261118T061027058757Z,remote VM; utilization not measured
+Chicago areas,chi_hafusion_mp_attention,5.0,remote_logs/stage_d_hafusion_mp_20261118T061012Z.log :: /home/ubuntu/project/data/chicago/results/chicago_research/chi_hafusion_mp_attention/20261118T061032724532Z,remote VM; utilization not measured

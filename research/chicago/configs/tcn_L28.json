@@ -1,0 +1,1 @@
+{"model": "tcn", "window": 28, "protocol": "full", "seeds": [0, 1, 2], "epochs": 100, "patience": 15, "batch_days": 32, "lr": 0.003, "weight_decay": 0.001, "hidden": 32, "grad_clip": 5.0}

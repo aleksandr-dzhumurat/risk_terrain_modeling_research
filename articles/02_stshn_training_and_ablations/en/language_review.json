@@ -1,0 +1,11 @@
+{
+  "scope": "General English vocabulary and sentence structure; technical terms retained",
+  "level_target": "B2 general vocabulary; technical terms may exceed B2",
+  "phrase_patterns_updated": 127,
+  "replacements": 128,
+  "technical_blocks_inline_code_link_targets_unchanged": true,
+  "all_numeric_tokens_unchanged": true,
+  "table_row_count_unchanged": true,
+  "mermaid_diagrams": 16,
+  "habr_images": 27
+}

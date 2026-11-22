@@ -1,0 +1,118 @@
+{
+  "scope": "Simplified original-paper block flows, not exact implementations",
+  "created": "2026-11-20",
+  "diagrams": [
+    {
+      "model": "DCRNN",
+      "source": "docs/md/Li_et_al_2018_DCRNN_Diffusion_Convolutional_Recurrent_Neural_Network.md",
+      "source_sha256": "2245600cd7b9646c570575f7b946269b9c8093dfe734e919f080d878840f29ed",
+      "sections": "§2: diffusion convolution, sequence-to-sequence forecasting",
+      "adaptation": "В нашем районном адаптере — next-day count и общая голова; авторский многошаговый декодер со scheduled sampling не воспроизводится.",
+      "mermaid": "flowchart LR\n    X[\"История сигналов узлов\"] --> E[\"Encoder: стек DCGRU\"]\n    A[\"Направленный граф\"] --> D[\"Двунаправленная diffusion convolution\"]\n    D --> E\n    D --> R[\"Decoder: DCGRU\"]\n    E -->|\"последние состояния\"| R\n    R --> Y[\"Последовательность будущих сигналов\"]\n    S[\"Scheduled sampling при обучении\"] -.-> R"
+    },
+    {
+      "model": "STGCN",
+      "source": "docs/md/Yu_Yin_Zhu_2018_STGCN_Spatio-Temporal_Graph_Convolutional_Networks.md",
+      "source_sha256": "45ab0b98bf6224400dfba982e40394be5f03e150aef532cb1dc030a342c1b5e4",
+      "sections": "§3: temporal gated convolution, graph convolution, ST-convolutional block",
+      "adaptation": "У нас проверяются H3/районная опора, self-only и переставленные связи; выход адаптирован к следующему дню, а не исходной traffic-задаче.",
+      "mermaid": "flowchart LR\n    X[\"История узлов\"] --> T1[\"Временная свёртка + GLU\"]\n    T1 --> G[\"Спектральная graph convolution\"]\n    A[\"Заданный граф\"] --> G\n    G --> T2[\"Временная свёртка + GLU\"]\n    T2 --> B[\"Следующий ST-блок\"]\n    B --> O[\"Выходной блок\"] --> Y[\"Прогноз\"]"
+    },
+    {
+      "model": "Graph WaveNet",
+      "source": "docs/md/Wu_et_al_2019_Graph_WaveNet_for_Deep_Spatial-Temporal_Graph_Modeling.md",
+      "source_sha256": "2422ba98390179c4de34ad2383ec8ac362707d397ef1cf65498fcb0920edb09c",
+      "sections": "§3: adaptive dependency matrix, spatial-temporal layers",
+      "adaptation": "В наших экспериментах меняются fixed/adaptive опоры и count-голова. Старый ошибочный оператор исключён из результатов; схема показывает замысел статьи, а не ту ошибочную свёртку.",
+      "mermaid": "flowchart LR\n    X[\"История узлов\"] --> P[\"Входная проекция\"]\n    P --> T[\"Gated dilated causal convolution\"]\n    T --> G[\"Graph convolution\"]\n    F[\"Заданные опоры\"] --> G\n    E[\"Обучаемые node embeddings\"] --> A[\"Адаптивная матрица связей\"] --> G\n    G --> B[\"Следующие блоки: residual-пути\"]\n    T --> S[\"Skip-агрегация\"]\n    B --> S --> H[\"Выходные проекции\"] --> Y[\"Прогноз\"]"
+    },
+    {
+      "model": "MTGNN",
+      "source": "docs/md/Wu_et_al_2020_MTGNN_Connecting_the_Dots_Multivariate_Time_Series_Forecasting_with_GNN.md",
+      "source_sha256": "8231b7a20de5f085696981e6f878e030e055779dd0582f64c11a27958596db5b",
+      "sections": "§3: graph learning, mix-hop propagation, dilated inception",
+      "adaptation": "В выбранном районном финале mix-hop отключён. Такой результат нельзя интерпретировать как подтверждение пользы изображённого графового блока.",
+      "mermaid": "flowchart LR\n    N[\"Node embeddings / атрибуты\"] --> A[\"Graph learning: направленные top-k связи\"]\n    X[\"Многомерная история\"] --> P[\"Входная проекция\"]\n    P --> T[\"Gated dilated inception\"]\n    T --> G[\"Mix-hop propagation\"]\n    A --> G\n    G --> B[\"Следующие temporal + graph блоки\"]\n    T --> S[\"Skip-пути\"]\n    B --> S --> O[\"Выходной модуль\"] --> Y[\"Прогноз\"]"
+    },
+    {
+      "model": "CrimeForecaster",
+      "source": "docs/md/Sun_et_al_2020_CrimeForecaster_Crime_Prediction_by_Exploiting_Geographical_Neighborhoods.md",
+      "source_sha256": "9aeac315fef13435a6212cc58e1f7d8f3d7216c5de783e634af189342e23a8b7",
+      "sections": "Метод: geographical neighborhoods, DCGRU encoder–decoder",
+      "adaptation": "В нашем next-day адаптере сохранена идея diffusion/GRU; авторский encoder–decoder целиком не является общим runner-контрактом.",
+      "mermaid": "flowchart LR\n    GEO[\"География регионов\"] --> A[\"Веса географических соседств\"]\n    X[\"Crime history\"] --> E[\"Encoder: stacked DCGRU\"]\n    A --> E\n    E -->|\"состояния регионов\"| D[\"Рекуррентный decoder\"]\n    A --> D\n    D --> Y[\"Прогноз crime по регионам\"]"
+    },
+    {
+      "model": "HAGEN",
+      "source": "docs/md/HAGEN_Homophily_Aware_Graph_Convolutional_Recurrent_Network_for_Crime_Forecasting.md",
+      "source_sha256": "b80740508d1ce586692541086d92e80636d3e3d415ae6cdb316beb20d3242178",
+      "sections": "Метод: homophily-aware graph learning, diffusion convolution, GRU, MLP decoder",
+      "adaptation": "Наша multiplicative context×category голова — адаптация, не авторский блок. В сильном варианте используется fixed граф; эффект головы проверяется отдельно от graph learning.",
+      "mermaid": "flowchart LR\n    N[\"Представления регионов\"] --> L[\"Homophily-aware graph learning\"]\n    H[\"Homophily constraint\"] -.-> L\n    L --> A[\"Обученная матрица весов\"]\n    X[\"Crime history\"] --> R[\"DCGRU: diffusion convolution внутри GRU\"]\n    A --> R\n    R --> M[\"MLP decoder\"] --> Y[\"Прогноз\"]"
+    },
+    {
+      "model": "ST-SHN",
+      "source": "docs/md/Xia_et_al_2021_ST-SHN_Spatial-Temporal_Sequential_Hypergraph_Network_for_Crime_Prediction.md",
+      "source_sha256": "71ef1736207ffdaf9ca213223f0696d1e2a5239a874d95e32a36bf02049c1236",
+      "sections": "Метод: multi-channel routing, spatial hypergraph propagation, temporal relation learning",
+      "adaptation": "Схема относится к авторскому потоку блоков. У Lima sketch гиперграф стоит после пространственного стека, Ψ неотрицательна и нормирована, временные residual/редукции отличаются; см. приложение A.",
+      "mermaid": "flowchart LR\n    X[\"История: время × регион × категория\"] --> E[\"Категориальные embeddings\"]\n    E --> S[\"Пространственный multi-channel routing\"]\n    A[\"Географическое соседство\"] --> S\n    S --> H[\"Гиперграф внутри пространственного слоя\"]\n    PSI[\"Обучаемая матрица Ψ\"] --> H\n    H --> L[\"Агрегация пространственных слоёв\"]\n    L --> T[\"Последовательные временные routing-обновления\"]\n    A --> T\n    T --> P[\"Агрегация временных представлений\"]\n    P --> Y[\"Категориальные предсказания\"]"
+    },
+    {
+      "model": "ST-HSL",
+      "source": "docs/md/Li_et_al_2022_ST-HSL_Spatial-Temporal_Hypergraph_Self-Supervised_Learning_for_Crime_Prediction.md",
+      "source_sha256": "0afbca02e81dc1d12b366f206b5b42e2420069a16d91a1e43cb588fe8245fcec",
+      "sections": "§III.B–E: multi-view spatial-temporal convolution, hypergraph, dual-stage self-supervision",
+      "adaptation": "Наш районный local encoder — GRU вместо авторского свёрточного multi-view encoder; SSL упрощён до DGI-style задачи. Это существенные отклонения, а не точный порт.",
+      "mermaid": "flowchart LR\n    X[\"Crime tensor\"] --> E[\"Embeddings типов\"]\n    E --> S[\"Type-aware spatial convolution\"]\n    S --> T[\"Temporal convolution\"]\n    T --> L[\"Локальные представления\"]\n    L --> H[\"Обучаемый глобальный гиперграф\"]\n    H --> G[\"Глобальные представления\"]\n    L --> P[\"Прогнозный модуль\"]\n    G --> P --> Y[\"Crime prediction\"]\n    L -.-> SSL[\"Двухступенчатая self-supervision\"]\n    G -.-> SSL"
+    },
+    {
+      "model": "MiST",
+      "source": "docs/md/MiST-A_Multiview_and_Multimodal_Spatial-Temporal_Learning_Framework_for_Citywide_Abnormal_Event_Forecasting.md",
+      "source_sha256": "496d1e7feb51cebe468ccff4b751c3e5a3169a7ec7084acb9b7ff42868b3b1c9",
+      "sections": "§3.1–3.4: context-aware recurrence, multimodal fusion, conclusive recurrent network",
+      "adaptation": "В нашей районной реализации recurrent-блоки используют GRU, а не авторские LSTM. Входы и count-цель также ограничены доступными данными.",
+      "mermaid": "flowchart LR\n    X[\"История регионов и категорий\"] --> R[\"Context-aware recurrent encoding: LSTM\"]\n    R --> V[\"Пространственные, временные и категориальные представления\"]\n    V --> F[\"Attention-based multimodal pattern fusion\"]\n    F --> C[\"Conclusive recurrent network\"]\n    C --> M[\"Fully connected predictor\"] --> Y[\"Будущие abnormal events\"]"
+    },
+    {
+      "model": "DeepCrime",
+      "source": "docs/md/Huang_et_al_2018_DeepCrime_Attentive_Hierarchical_Recurrent_Networks_for_Crime_Prediction.md",
+      "source_sha256": "84309bb20a2b9eaab15d4afad28de634ae1fcd213f5ff446f634fb84dd3c6c5b",
+      "sections": "§2.2, §3.1–3.4: region-category encoder, hierarchical recurrence, attention, MLP",
+      "adaptation": "Наш crime-only вариант не получает 311/urban anomaly последовательность и не воспроизводит весь набор внешних источников авторов; выход — next-day counts.",
+      "mermaid": "flowchart LR\n    P[\"POI\"] -.-> E[\"Region / category embeddings и category weights\"]\n    C[\"Crime sequence\"] --> RC[\"Crime GRU\"]\n    A[\"Urban anomaly sequence\"] --> RA[\"Anomaly GRU\"]\n    E --> RC\n    E --> RA\n    RC --> R[\"GRU взаимосвязей двух последовательностей\"]\n    RA --> R\n    R --> T[\"Temporal attention\"]\n    E --> M[\"MLP occurrence predictor\"]\n    T --> M --> Y[\"Вероятности по регионам и категориям\"]"
+    },
+    {
+      "model": "HAFusion",
+      "source": "docs/md/Sun_et_al_2024_HAFusion_Urban_Region_Representation_Learning_with_Attentive_Fusion.md",
+      "source_sha256": "9217cd56a15314c0270bef18b9529fe7ecbd320378c160eb181d8258b1de81e7",
+      "sections": "§IV.A–B, §V: HALearning, ViewFusion, RegionFusion",
+      "adaptation": "Мы используем доступные POI/OD views и замороженный контекст с downstream GRU. GRU — наш прогнозатор, не обязательная часть авторского HAFusion.",
+      "mermaid": "flowchart LR\n    X[\"Матрицы признаков нескольких views\"] --> H[\"HALearning: intra-view + inter-view feature learning\"]\n    H --> Z[\"View-specific region embeddings\"]\n    Z --> V[\"DAFusion: ViewFusion\"]\n    V --> R[\"DAFusion: RegionFusion\"]\n    R --> E[\"Итоговые region embeddings\"]\n    E --> D[\"Downstream task predictor\"]"
+    },
+    {
+      "model": "AutoST",
+      "source": "docs/md/Zhang_et_al_2023_AutoST_Automated_Spatio-Temporal_Graph_Contrastive_Learning.md",
+      "source_sha256": "c256f69789159a71dea2294b0a0f45aab1eca3c8d65bb1d3ba5f3c956433538d",
+      "sections": "Метод: heterogeneous region graph, parameterized view generator, contrastive learning",
+      "adaptation": "Наш day-адаптер ограничен имеющимися POI/mobility и использует общий downstream GRU; fixed/learned/no-contrast — отдельные абляции. Схема не утверждает полное воспроизведение автора.",
+      "mermaid": "flowchart LR\n    X[\"POI + mobility + geography\"] --> G[\"Гетерогенный граф регионов\"]\n    G --> A[\"Параметризованный генератор graph views\"]\n    A --> V1[\"Augmented view 1\"]\n    A --> V2[\"Augmented view 2\"]\n    V1 --> E1[\"GNN encoder\"]\n    V2 --> E2[\"GNN encoder с общими весами\"]\n    E1 -.-> L[\"Contrastive objective\"]\n    E2 -.-> L\n    E1 --> Z[\"Region representations\"] --> D[\"Downstream task\"]"
+    },
+    {
+      "model": "GraphST",
+      "source": "docs/md/Spatial_Temporal_Graph_Learning_with_Adversarial_Contrastive_Adaptation.md",
+      "source_sha256": "5928d857a5d8e1bfc2c29c3fb6a9c0a4f7f621e25f6952d1283479781d556357",
+      "sections": "Метод: adversarial graph augmentation, hard samples, cross-view contrastive learning",
+      "adaptation": "Наша дневная адаптация использует frozen context + общий GRU. full/no-adv/no-cross являются проверками выбранных механизмов в этом ограниченном адаптере.",
+      "mermaid": "flowchart LR\n    X[\"Несколько region-relation views\"] --> G[\"Графы регионов\"]\n    G --> A[\"Adversarial contrastive adaptation\"]\n    A --> V[\"Graph augmentations и hard samples\"]\n    V --> E[\"Graph encoders\"]\n    E -.-> L1[\"Adversarial / contrastive training\"]\n    E -.-> L2[\"Cross-view contrastive objective\"]\n    E --> Z[\"Region representations\"] --> D[\"Downstream task\"]"
+    },
+    {
+      "model": "CooKIE",
+      "source": "docs/md/Namgung_et_al_2025_Less_is_More_Multimodal_Region_Representation_via_Pairwise_Inter-view_Learning.md",
+      "source_sha256": "14e86ea253ffdaf5a3475e88ca92eb99c3d2e3a8185ef3d90bc3494dd2f97de5",
+      "sections": "§2: modality encoders, intra-view pretraining, pairwise inter-view information factorization",
+      "adaptation": "В нашей pairwise-модели используются доступные POI/mobility views и общий downstream GRU. Не следует считать её точной реализацией всех авторских MI-оценок и модальностей.",
+      "mermaid": "flowchart LR\n    X[\"Модальности городских данных\"] --> E[\"Отдельный encoder каждой модальности\"]\n    E --> I[\"Intra-view pretraining: различимость регионов\"]\n    I --> P[\"Pairwise inter-view learning\"]\n    P --> S[\"Shared information\"]\n    P --> U[\"Modality-unique information\"]\n    S --> Z[\"Итоговые region representations\"]\n    U --> Z\n    Z --> D[\"Downstream prediction\"]"
+    }
+  ]
+}

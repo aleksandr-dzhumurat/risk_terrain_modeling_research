@@ -1,0 +1,27 @@
+.aider*
+.env
+.env.*
+!.env.example
+opencode.jsonc
+
+# Local datasets, experiment outputs, and generated maps
+data/
+/results/
+/remote_logs/
+/tb/
+/map.html
+/map.png
+/map_policia.html
+/map_policia.png
+*.log
+
+# Local reference checkouts (keep the reference manifest)
+/references/*/
+
+# Local environments, caches, and editor history
+.venv/
+__pycache__/
+.history/
+.DS_Store
+references
+docs/md/

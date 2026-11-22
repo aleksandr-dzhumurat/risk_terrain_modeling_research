@@ -1,0 +1,52 @@
+{
+  "scope": "Partial wall-clock epoch timers from one archived CUDA log; not total GPU-hours or billed uptime",
+  "source": "remote_logs/crime_h3.run.log",
+  "source_sha256": "1a98b57ac1a605145b94efc3f58cef1a9a5cf85e055c887869ce02582db6d587",
+  "epochs": 446,
+  "seconds": 33954,
+  "hours": 9.431666666666667,
+  "excluded": "Other logs/runs, setup, data transfer, inference outside epoch timers, idle time and missing/failed work",
+  "accounting": "No addition of duplicate snapshots, alias metrics or unverified VM lifetime spans",
+  "by_variant": {
+    "a1_offset_holdout": {
+      "epochs": 42,
+      "seconds": 2605
+    },
+    "a2_poi_node": {
+      "epochs": 42,
+      "seconds": 2600
+    },
+    "a2_poi_node_holdout": {
+      "epochs": 57,
+      "seconds": 3532
+    },
+    "a3_poi_sim": {
+      "epochs": 46,
+      "seconds": 4394
+    },
+    "a3_poi_sim_holdout": {
+      "epochs": 53,
+      "seconds": 5085
+    },
+    "a4_poi_hyper": {
+      "epochs": 45,
+      "seconds": 2790
+    },
+    "a4_poi_hyper_frozen": {
+      "epochs": 42,
+      "seconds": 2604
+    },
+    "a4_poi_hyper_holdout": {
+      "epochs": 31,
+      "seconds": 1922
+    },
+    "a5_all_poi": {
+      "epochs": 34,
+      "seconds": 3238
+    },
+    "a5_all_poi_holdout": {
+      "epochs": 54,
+      "seconds": 5184
+    }
+  }
+}

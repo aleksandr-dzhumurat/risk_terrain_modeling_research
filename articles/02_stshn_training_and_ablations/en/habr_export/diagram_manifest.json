@@ -1,0 +1,98 @@
+[
+  {
+    "file": "architecture_01_v2.png",
+    "nodes": 6,
+    "edges": 7,
+    "source": "flowchart LR\n    H[\"Event history\"] --> T[\"Temporal control\"]\n    T --> G[\"Add spatial exchange\"]\n    T --> C[\"Add category history\"]\n    T --> X[\"Add POI / mobility\"]\n    G --> Q[\"Matched control, quality, and selection dynamics\"]\n    C --> Q\n    X --> Q"
+  },
+  {
+    "file": "architecture_02_v2.png",
+    "nodes": 8,
+    "edges": 7,
+    "source": "flowchart LR\n    T[\"Train: daily windows and targets\"] --> W[\"Fit weights\"]\n    W --> C[\"Select checkpoint\"]\n    V[\"Validation: raw PAI\"] --> C\n    C --> I[\"Maps from selected checkpoint\"]\n    I --> A[\"Fit isotonic calibration on validation\"]\n    A --> E[\"Evaluate calibrated maps on test\"]\n    Y[\"Test targets\"] --> E"
+  },
+  {
+    "file": "architecture_03_v2.png",
+    "nodes": 7,
+    "edges": 7,
+    "source": "flowchart LR\n    X[\"Node signal history\"] --> E[\"Encoder: stacked DCGRU\"]\n    A[\"Directed graph\"] --> D[\"Bidirectional diffusion convolution\"]\n    D --> E\n    D --> R[\"Decoder: DCGRU\"]\n    E -->|\"final states\"| R\n    R --> Y[\"Future signal sequence\"]\n    S[\"Scheduled sampling during training\"] -.-> R\n    classDef default fill:#f2f7f3,stroke:#287f79,color:#253d42,stroke-width:1.4px;"
+  },
+  {
+    "file": "architecture_04_v2.png",
+    "nodes": 8,
+    "edges": 7,
+    "source": "flowchart LR\n    X[\"Node history\"] --> T1[\"Temporal convolution + GLU\"]\n    T1 --> G[\"Spectral graph convolution\"]\n    A[\"Predefined graph\"] --> G\n    G --> T2[\"Temporal convolution + GLU\"]\n    T2 --> B[\"Next ST block\"]\n    B --> O[\"Output block\"] --> Y[\"Forecast\"]\n    classDef default fill:#f2f7f3,stroke:#287f79,color:#253d42,stroke-width:1.4px;"
+  },
+  {
+    "file": "architecture_05_v2.png",
+    "nodes": 11,
+    "edges": 11,
+    "source": "flowchart LR\n    X[\"Node history\"] --> P[\"Input projection\"]\n    P --> T[\"Gated dilated causal convolution\"]\n    T --> G[\"Graph convolution\"]\n    F[\"Predefined supports\"] --> G\n    E[\"Learned node embeddings\"] --> A[\"Adaptive adjacency matrix\"] --> G\n    G --> B[\"Following blocks: residual paths\"]\n    T --> S[\"Skip aggregation\"]\n    B --> S --> H[\"Output projections\"] --> Y[\"Forecast\"]\n    classDef default fill:#f2f7f3,stroke:#287f79,color:#253d42,stroke-width:1.4px;"
+  },
+  {
+    "file": "architecture_06_v2.png",
+    "nodes": 10,
+    "edges": 10,
+    "source": "flowchart LR\n    N[\"Node embeddings / attributes\"] --> A[\"Graph learning: directed top-k links\"]\n    X[\"Multivariate history\"] --> P[\"Input projection\"]\n    P --> T[\"Gated dilated inception\"]\n    T --> G[\"Mix-hop propagation\"]\n    A --> G\n    G --> B[\"Following temporal + graph blocks\"]\n    T --> S[\"Skip paths\"]\n    B --> S --> O[\"Output module\"] --> Y[\"Forecast\"]\n    classDef default fill:#f2f7f3,stroke:#287f79,color:#253d42,stroke-width:1.4px;"
+  },
+  {
+    "file": "architecture_07_v2.png",
+    "nodes": 6,
+    "edges": 6,
+    "source": "flowchart LR\n    GEO[\"Regional geography\"] --> A[\"Geographic neighborhood weights\"]\n    X[\"Crime history\"] --> E[\"Encoder: stacked DCGRU\"]\n    A --> E\n    E -->|\"regional states\"| D[\"Recurrent decoder\"]\n    A --> D\n    D --> Y[\"Regional crime forecast\"]\n    classDef default fill:#f2f7f3,stroke:#287f79,color:#253d42,stroke-width:1.4px;"
+  },
+  {
+    "file": "architecture_08_v2.png",
+    "nodes": 8,
+    "edges": 7,
+    "source": "flowchart LR\n    N[\"Regional representations\"] --> L[\"Homophily-aware graph learning\"]\n    H[\"Homophily constraint\"] -.-> L\n    L --> A[\"Learned weight matrix\"]\n    X[\"Crime history\"] --> R[\"DCGRU: diffusion convolution inside GRU\"]\n    A --> R\n    R --> M[\"MLP decoder\"] --> Y[\"Forecast\"]\n    classDef default fill:#f2f7f3,stroke:#287f79,color:#253d42,stroke-width:1.4px;"
+  },
+  {
+    "file": "architecture_09_v2.png",
+    "nodes": 10,
+    "edges": 10,
+    "source": "flowchart LR\n    X[\"History: time × region × category\"] --> E[\"Category embeddings\"]\n    E --> S[\"Spatial multi-channel routing\"]\n    A[\"Geographic adjacency\"] --> S\n    S --> H[\"Hypergraph inside spatial layer\"]\n    PSI[\"Learned matrix Ψ\"] --> H\n    H --> L[\"Spatial-layer aggregation\"]\n    L --> T[\"Sequential temporal routing updates\"]\n    A --> T\n    T --> P[\"Temporal-representation aggregation\"]\n    P --> Y[\"Category predictions\"]\n    classDef default fill:#f2f7f3,stroke:#287f79,color:#253d42,stroke-width:1.4px;"
+  },
+  {
+    "file": "architecture_10_v2.png",
+    "nodes": 10,
+    "edges": 11,
+    "source": "flowchart LR\n    X[\"Crime tensor\"] --> E[\"Type embeddings\"]\n    E --> S[\"Type-aware spatial convolution\"]\n    S --> T[\"Temporal convolution\"]\n    T --> L[\"Local representations\"]\n    L --> H[\"Learned global hypergraph\"]\n    H --> G[\"Global representations\"]\n    L --> P[\"Prediction module\"]\n    G --> P --> Y[\"Crime prediction\"]\n    L -.-> SSL[\"Dual-stage self-supervision\"]\n    G -.-> SSL\n    classDef default fill:#f2f7f3,stroke:#287f79,color:#253d42,stroke-width:1.4px;"
+  },
+  {
+    "file": "architecture_11_v2.png",
+    "nodes": 7,
+    "edges": 6,
+    "source": "flowchart LR\n    X[\"Region and category history\"] --> R[\"Context-aware recurrent encoding: LSTM\"]\n    R --> V[\"Spatial, temporal, and category representations\"]\n    V --> F[\"Attention-based multimodal pattern fusion\"]\n    F --> C[\"Conclusive recurrent network\"]\n    C --> M[\"Fully connected predictor\"] --> Y[\"Future abnormal events\"]\n    classDef default fill:#f2f7f3,stroke:#287f79,color:#253d42,stroke-width:1.4px;"
+  },
+  {
+    "file": "architecture_12_v2.png",
+    "nodes": 10,
+    "edges": 11,
+    "source": "flowchart LR\n    P[\"POI\"] -.-> E[\"Region / category embeddings and category weights\"]\n    C[\"Crime sequence\"] --> RC[\"Crime GRU\"]\n    A[\"Urban anomaly sequence\"] --> RA[\"Anomaly GRU\"]\n    E --> RC\n    E --> RA\n    RC --> R[\"GRU linking the two sequences\"]\n    RA --> R\n    R --> T[\"Temporal attention\"]\n    E --> M[\"MLP occurrence predictor\"]\n    T --> M --> Y[\"Probabilities by region and category\"]\n    classDef default fill:#f2f7f3,stroke:#287f79,color:#253d42,stroke-width:1.4px;"
+  },
+  {
+    "file": "architecture_13_v2.png",
+    "nodes": 7,
+    "edges": 6,
+    "source": "flowchart LR\n    X[\"Feature matrices for multiple views\"] --> H[\"HALearning: intra-view + inter-view feature learning\"]\n    H --> Z[\"View-specific region embeddings\"]\n    Z --> V[\"DAFusion: ViewFusion\"]\n    V --> R[\"DAFusion: RegionFusion\"]\n    R --> E[\"Final region embeddings\"]\n    E --> D[\"Downstream task predictor\"]\n    classDef default fill:#f2f7f3,stroke:#287f79,color:#253d42,stroke-width:1.4px;"
+  },
+  {
+    "file": "architecture_14_v2.png",
+    "nodes": 10,
+    "edges": 10,
+    "source": "flowchart LR\n    X[\"POI + mobility + geography\"] --> G[\"Heterogeneous region graph\"]\n    G --> A[\"Parameterized graph-view generator\"]\n    A --> V1[\"Augmented view 1\"]\n    A --> V2[\"Augmented view 2\"]\n    V1 --> E1[\"GNN encoder\"]\n    V2 --> E2[\"GNN encoder with shared weights\"]\n    E1 -.-> L[\"Contrastive objective\"]\n    E2 -.-> L\n    E1 --> Z[\"Region representations\"] --> D[\"Downstream task\"]\n    classDef default fill:#f2f7f3,stroke:#287f79,color:#253d42,stroke-width:1.4px;"
+  },
+  {
+    "file": "architecture_15_v2.png",
+    "nodes": 9,
+    "edges": 8,
+    "source": "flowchart LR\n    X[\"Multiple region-relation views\"] --> G[\"Region graphs\"]\n    G --> A[\"Adversarial contrastive adaptation\"]\n    A --> V[\"Graph augmentations and hard samples\"]\n    V --> E[\"Graph encoders\"]\n    E -.-> L1[\"Adversarial / contrastive training\"]\n    E -.-> L2[\"Cross-view contrastive objective\"]\n    E --> Z[\"Region representations\"] --> D[\"Downstream task\"]\n    classDef default fill:#f2f7f3,stroke:#287f79,color:#253d42,stroke-width:1.4px;"
+  },
+  {
+    "file": "architecture_16_v2.png",
+    "nodes": 8,
+    "edges": 8,
+    "source": "flowchart LR\n    X[\"Urban data modalities\"] --> E[\"Separate encoder per modality\"]\n    E --> I[\"Intra-view pretraining: region discrimination\"]\n    I --> P[\"Pairwise inter-view learning\"]\n    P --> S[\"Shared information\"]\n    P --> U[\"Modality-unique information\"]\n    S --> Z[\"Final region representations\"]\n    U --> Z\n    Z --> D[\"Downstream prediction\"]\n    classDef default fill:#f2f7f3,stroke:#287f79,color:#253d42,stroke-width:1.4px;"
+  }
+]

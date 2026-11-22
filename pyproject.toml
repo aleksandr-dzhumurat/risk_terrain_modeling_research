@@ -1,0 +1,27 @@
+[project]
+name = "crime-data-order"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "contextily>=1.7.1",
+    "folium>=0.20.0",
+    "h3>=4.5.0",
+    "lightgbm>=4.7.0",
+    "matplotlib>=3.11.2",
+    "networkx>=3.7",
+    "polars>=2.1.0",
+    "pyarrow>=23.0.0",
+    "pyproj>=3.8.0",
+    "pyrosm>=0.29.0",
+    "python-dotenv>=1.2.4",
+    "python-igraph>=1.0.0",
+    "pyyaml>=6.0.3",
+    "requests>=2.34.2",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.18.1",
+    "seaborn>=0.13.2",
+    "shapely>=2.2.0",
+    "tensorboard>=2.21.0",
+    "torch>=2.15.0",
+    "torch-geometric>=2.8.1",
+]

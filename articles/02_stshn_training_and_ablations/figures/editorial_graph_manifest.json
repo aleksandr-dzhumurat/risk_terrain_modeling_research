@@ -1,0 +1,35 @@
+{
+  "created": "2026-11-20",
+  "scope": "Conceptual editorial images, not empirical figures; original N-series untouched",
+  "assets": [
+    {
+      "name": "graph_city_hero_editorial_v1",
+      "method": "built-in image_gen",
+      "prompt": "Create a refined landscape editorial illustration for a serious Russian-language long-form research article on graph neural networks for forecasting urban events. Wide 16:9 composition, premium scientific magazine art direction, warm ivory paper background, crisp architectural isometric miniature city merging into a hexagonal spatial tessellation. Small abstract buildings, parks and roads in pale graphite. Above and within the hexagonal cells a carefully composed sparse network of teal spherical nodes and thin curved charcoal/teal connections, a few coral-orange nodes highlighting alternative information paths, and a subtle larger translucent teal grouping linking several local nodes like a hypergraph. Clear focal hierarchy, generous negative space, elegant restrained palette, matte 3D forms combined with precise technical linework, excellent readability at article width. Visually sophisticated, not a generic glowing AI brain. No text, no labels, no numbers, no logos, no people, no police imagery, no weapons, no heatmap pretending to be measured data, no actual geographic outlines. Conceptual urban network illustration only. Save the generated image so it can be copied into the project.",
+      "reproduce": null,
+      "files": {
+        "graph_city_hero_editorial_v1.png": "7e3c9cb20155f8a8227e85a55d96b14513010d0434f0a5f3f0763fa8afabf003"
+      }
+    },
+    {
+      "name": "graph_types_editorial_v1",
+      "method": "matplotlib conceptual diagram",
+      "prompt": null,
+      "reproduce": "uv run python articles/02_stshn_training_and_ablations/build_graph_illustrations.py",
+      "files": {
+        "graph_types_editorial_v1.png": "3ae71c55ce3e0920fbf0dc72978d991e843db69b58041be93b2acd85a6a55993",
+        "graph_types_editorial_v1.svg": "34f3359cb89a30e700547d887f400a4e0a99b21426a80aecf30c7dd5e0c7ced5"
+      }
+    },
+    {
+      "name": "graph_hierarchy_editorial_v1",
+      "method": "matplotlib conceptual diagram",
+      "prompt": null,
+      "reproduce": "uv run python articles/02_stshn_training_and_ablations/build_graph_illustrations.py",
+      "files": {
+        "graph_hierarchy_editorial_v1.svg": "f53d29ce80ee7ad32c1d22a0feb3f42776b055a7b37f2a824496e38b7c084d82",
+        "graph_hierarchy_editorial_v1.png": "ca4609384cd0b4a955a3af4ce686a7b0ff3d6eb980155bcd704d5845e81b4c00"
+      }
+    }
+  ]
+}

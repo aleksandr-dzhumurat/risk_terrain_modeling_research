@@ -1,0 +1,448 @@
+[
+  {
+    "figure_id": "N01",
+    "status": "READY",
+    "source_paths": [
+      "data/lima/h3/res8/stshn/report_stshn.md"
+    ],
+    "source_hashes": {
+      "data/lima/h3/res8/stshn/report_stshn.md": "5207c73d71c780f6514e3afa49c1056ce8b473ec5368acef5fe16b665613c5c7"
+    },
+    "model_ids": [
+      "ewm_30",
+      "a0_paper",
+      "a1_offset",
+      "a5_all_poi"
+    ],
+    "split": "legacy_test",
+    "filters": {
+      "days": [
+        265,
+        301
+      ],
+      "cells": 2120,
+      "head": "any"
+    },
+    "aggregation": "Отдельная изотоника по сидам, затем среднее PAI; EWM — одна карта.",
+    "uncertainty_method": null,
+    "output_files": [
+      "figures/fig_N01.svg",
+      "figures/fig_N01.png",
+      "figures/fig_N01.webp"
+    ],
+    "warnings": [
+      "Исторические табличные значения, не пересчёт из текущих массивов."
+    ],
+    "caption_ru": "Точечные оценки PAI@5% на общем тесте.",
+    "alt_text_ru": "EWM-30 — 8,248; sketch — 8,170; A1 — 8,130; A5 — 8,080."
+  },
+  {
+    "figure_id": "N02",
+    "status": "READY",
+    "source_paths": [
+      "data/lima/h3/res8/stshn/report_tensor.json",
+      "crime_h3/stshn/dataset.py"
+    ],
+    "source_hashes": {
+      "data/lima/h3/res8/stshn/report_tensor.json": "e939f1cad79fabc2ea43c98a569429ca82a6326c7ffbaa23908016f3afa16526",
+      "crime_h3/stshn/dataset.py": "9030abca148bfd1417605ec810d303128756b91d67d91150b41cc572f09805dc"
+    },
+    "model_ids": [],
+    "split": "protocol",
+    "filters": {},
+    "aggregation": "Схема по исходникам и историческому отчёту.",
+    "uncertainty_method": null,
+    "output_files": [
+      "figures/fig_N02.svg",
+      "figures/fig_N02.png",
+      "figures/fig_N02.webp"
+    ],
+    "warnings": [],
+    "caption_ru": "Вход и цели разделены по времени.",
+    "alt_text_ru": "Окно до D поступает на вход, значения D используются только для цели и оценки."
+  },
+  {
+    "figure_id": "N03",
+    "status": "READY",
+    "source_paths": [
+      "crime_h3/stshn/model.py",
+      "crime_h3/config.yaml"
+    ],
+    "source_hashes": {
+      "crime_h3/stshn/model.py": "56ee17913bf3359ce6d03d2db47433ccf62ee9f085d4ef7330ab0fa02447f5ce",
+      "crime_h3/config.yaml": "7a5984ae44f4bc931932c173b44454e0b293af63d359e3b01fc4cddb5f3c9623"
+    },
+    "model_ids": [
+      "a0_paper"
+    ],
+    "split": "protocol",
+    "filters": {},
+    "aggregation": "Схема по исходникам и историческому отчёту.",
+    "uncertainty_method": null,
+    "output_files": [
+      "figures/fig_N03.svg",
+      "figures/fig_N03.png",
+      "figures/fig_N03.webp"
+    ],
+    "warnings": [],
+    "caption_ru": "Реальный порядок операций в sketch.",
+    "alt_text_ru": "Гиперграф стоит после пространственного стека и до временного."
+  },
+  {
+    "figure_id": "N04",
+    "status": "READY",
+    "source_paths": [
+      "crime_h3/stshn/model.py"
+    ],
+    "source_hashes": {
+      "crime_h3/stshn/model.py": "56ee17913bf3359ce6d03d2db47433ccf62ee9f085d4ef7330ab0fa02447f5ce"
+    },
+    "model_ids": [
+      "a0_paper"
+    ],
+    "split": "protocol",
+    "filters": {},
+    "aggregation": "Схема операций norm_edges и hyper.",
+    "uncertainty_method": null,
+    "output_files": [
+      "figures/fig_N04.svg",
+      "figures/fig_N04.png",
+      "figures/fig_N04.webp"
+    ],
+    "warnings": [
+      "Не выученная топология."
+    ],
+    "caption_ru": "Концептуальная схема, не карта Лимы.",
+    "alt_text_ru": "Слева попарные рёбра; справа одно гиперребро связывает три ячейки."
+  },
+  {
+    "figure_id": "N05",
+    "status": "READY",
+    "source_paths": [
+      "data/lima/h3/res8/stshn/report_stshn.md",
+      "crime_h3/stshn/model.py",
+      "crime_h3/stshn/train.py",
+      "crime_h3/config.yaml"
+    ],
+    "source_hashes": {
+      "data/lima/h3/res8/stshn/report_stshn.md": "5207c73d71c780f6514e3afa49c1056ce8b473ec5368acef5fe16b665613c5c7",
+      "crime_h3/stshn/model.py": "56ee17913bf3359ce6d03d2db47433ccf62ee9f085d4ef7330ab0fa02447f5ce",
+      "crime_h3/stshn/train.py": "8b8202af394ac00ad586e8dcef335cb8d60fdb2990b57f7a7f651923bae74a63",
+      "crime_h3/config.yaml": "7a5984ae44f4bc931932c173b44454e0b293af63d359e3b01fc4cddb5f3c9623"
+    },
+    "model_ids": [
+      "a0_paper",
+      "a0_authors"
+    ],
+    "split": "legacy_test",
+    "filters": {
+      "days": [
+        265,
+        301
+      ],
+      "cells": 2120,
+      "head": "any"
+    },
+    "aggregation": "Схема по исходникам и историческому отчёту.",
+    "uncertainty_method": null,
+    "output_files": [
+      "figures/fig_N05.svg",
+      "figures/fig_N05.png",
+      "figures/fig_N05.webp"
+    ],
+    "warnings": [],
+    "caption_ru": "Сопоставление оригинала, sketch и порта, в этом порядке.",
+    "alt_text_ru": "Порт переносит операции, но использует локальный loader и не имеет подтверждённого итогового test score."
+  },
+  {
+    "figure_id": "N06",
+    "status": "READY",
+    "source_paths": [
+      "data/lima/h3/res8/stshn/days.parquet",
+      "crime_h3/common.py",
+      "crime_h3/config.yaml"
+    ],
+    "source_hashes": {
+      "data/lima/h3/res8/stshn/days.parquet": "bc25db568ac769354885235f7dc537ae6ebe64e9ae9ed74e890b04381ce3e2f3",
+      "crime_h3/common.py": "de022076474800dba5fd18f0a9c2c0c1b9a3cd22223f5ee0fbb018f2f7877466",
+      "crime_h3/config.yaml": "7a5984ae44f4bc931932c173b44454e0b293af63d359e3b01fc4cddb5f3c9623"
+    },
+    "model_ids": [
+      "a0_paper"
+    ],
+    "split": "train_val_test",
+    "filters": {},
+    "aggregation": "day_splits + отображение индексов в date.",
+    "uncertainty_method": null,
+    "output_files": [
+      "figures/fig_N06.svg",
+      "figures/fig_N06.png",
+      "figures/fig_N06.webp"
+    ],
+    "warnings": [],
+    "caption_ru": "Два семидневных gap для целей, не для входной истории.",
+    "alt_text_ru": "Train 31.01–31.07, validation 08.08–15.09, test 23.09–29.10; первое тестовое окно заканчивается до цели."
+  },
+  {
+    "figure_id": "N07",
+    "status": "READY",
+    "source_paths": [
+      "data/lima/h3/res8/tb/stshn_a0_paper_0/events.out.tfevents.1794864796.computeinstance-e00x9y080bh6sfj6qc.6569.0",
+      "data/lima/h3/res8/stshn/stshn_a0_paper_0.pt",
+      "crime_h3/stshn/train.py"
+    ],
+    "source_hashes": {
+      "data/lima/h3/res8/tb/stshn_a0_paper_0/events.out.tfevents.1794864796.computeinstance-e00x9y080bh6sfj6qc.6569.0": "7c5e8b8a76fcf2342558f74bf2d3cd3e603d7ee6d7f63f5bf4577b12b0931eb1",
+      "data/lima/h3/res8/stshn/stshn_a0_paper_0.pt": "b1f045b2612b20b39ab9f4b0cdf163cf91c188ed5188ba2500e73080325f30cf",
+      "crime_h3/stshn/train.py": "8b8202af394ac00ad586e8dcef335cb8d60fdb2990b57f7a7f651923bae74a63"
+    },
+    "model_ids": [
+      "a0_paper"
+    ],
+    "split": "train_val",
+    "filters": {
+      "seed": 0,
+      "epoch_count": 24
+    },
+    "aggregation": "loss/train и val/pai5 напрямую из TensorBoard; max сверён с checkpoint.",
+    "uncertainty_method": null,
+    "output_files": [
+      "figures/fig_N07.svg",
+      "figures/fig_N07.png",
+      "figures/fig_N07.webp"
+    ],
+    "warnings": [
+      "Не смешивать с другим логом под тем же variant/seed."
+    ],
+    "caption_ru": "24 эпохи из одного лога; пунктир — лучшая validation-эпоха.",
+    "alt_text_ru": "Train loss и validation PAI для seed 0; лучший PAI на 18-й эпохе."
+  },
+  {
+    "figure_id": "N08",
+    "status": "BLOCKED",
+    "source_paths": [
+      "data/lima/h3/res8/stshn/report_stshn.md",
+      "results/stshn_v2/evaluation_audit.json",
+      "data/lima/h3/res8/stshn/pred_test_a0_paper_0.npy",
+      "data/lima/h3/res8/stshn/pred_test_a0_paper_1.npy",
+      "data/lima/h3/res8/stshn/pred_test_a0_paper_2.npy",
+      "data/lima/h3/res8/stshn/pred_test_ewm_30.npy",
+      "data/lima/h3/res8/stshn/X_counts.npy",
+      "crime_h3/evaluate.py"
+    ],
+    "source_hashes": {
+      "data/lima/h3/res8/stshn/report_stshn.md": "5207c73d71c780f6514e3afa49c1056ce8b473ec5368acef5fe16b665613c5c7",
+      "results/stshn_v2/evaluation_audit.json": "6819fd3e8eb29528c27d855d27ebd8cd6986247f1c177bc1c06498e75b25158f",
+      "data/lima/h3/res8/stshn/pred_test_a0_paper_0.npy": "5a2494c1e7655b378ead67f907800143f70f4987303090eeddb28c3bf9f201f8",
+      "data/lima/h3/res8/stshn/pred_test_a0_paper_1.npy": "289e08578722c1fabaa754990e91d4211b9adaa673cd826e2faab7f8e5ade4fd",
+      "data/lima/h3/res8/stshn/pred_test_a0_paper_2.npy": "52b8340fbec4f839a630a98d6b0b4fd5bc88f01a4ff9cca1a41eb01e32563f4e",
+      "data/lima/h3/res8/stshn/pred_test_ewm_30.npy": "4e4ba00439e3228a601e71febcd710438a5ab08da04e13362e1acfab4e1acfd9",
+      "data/lima/h3/res8/stshn/X_counts.npy": "aeeb87c94cbefceee39d7aed032869b1961fb36bee9672be4fa10d50a8089515",
+      "crime_h3/evaluate.py": "9d1de3e331b30810eaecf7c4dc0941e4e9581a91147c50e56928fbf0f20c851b"
+    },
+    "model_ids": [
+      "ewm_30",
+      "a0_paper"
+    ],
+    "split": "legacy_test",
+    "filters": {
+      "days": [
+        265,
+        301
+      ],
+      "cells": 2120,
+      "head": "any"
+    },
+    "aggregation": "Сравнение среднего raw score трёх сидов и сохранённого EWM.",
+    "uncertainty_method": "10 000 парных повторов по дням.",
+    "output_files": [],
+    "warnings": [
+      "Текущие файлы дают {'diff': -0.042115114629268646, 'lo': -0.16027681529521942, 'hi': 0.06826777756214142}; исторический аудит: {'diff': -0.0234, 'lo': -0.1383, 'hi': 0.087}."
+    ],
+    "caption_ru": "Посуточное историческое парное сравнение: не опубликовано.",
+    "alt_text_ru": "Нет графика: текущие массивы не воспроизводят историческое сравнение."
+  },
+  {
+    "figure_id": "N09",
+    "status": "READY",
+    "source_paths": [
+      "data/lima/h3/res8/stshn/report_stshn.md",
+      "crime_h3/stshn/ablate.py"
+    ],
+    "source_hashes": {
+      "data/lima/h3/res8/stshn/report_stshn.md": "5207c73d71c780f6514e3afa49c1056ce8b473ec5368acef5fe16b665613c5c7",
+      "crime_h3/stshn/ablate.py": "7401058ef00564b26ac30a4515b9690d98622dd1d19931ee920914456e332a0c"
+    },
+    "model_ids": [],
+    "split": "legacy_test_diagnostic",
+    "filters": {
+      "days": [
+        265,
+        301
+      ],
+      "cells": 2120,
+      "head": "any"
+    },
+    "aggregation": "Исторические абсолютные PAI и парные Δ по одному чекпоинту.",
+    "uncertainty_method": null,
+    "output_files": [
+      "figures/fig_N09.svg",
+      "figures/fig_N09.png",
+      "figures/fig_N09.webp"
+    ],
+    "warnings": [
+      "Точные variant и seed исторического checkpoint не подтверждены."
+    ],
+    "caption_ru": "Абсолютный PAI и Δ = clean − после вмешательства; веса не переобучались.",
+    "alt_text_ru": "Clean: 8,189; порядок: 8,184; самосвязи: 8,124; Ψ = 0: 8,217; обнуление: 7,988; чужое окно: 7,674; чужой offset: 3,453."
+  },
+  {
+    "figure_id": "N10",
+    "status": "BLOCKED",
+    "source_paths": [
+      "data/lima/h3/res8/stshn/report_stshn.md",
+      "crime_h3/stshn/ablate.py"
+    ],
+    "source_hashes": {
+      "data/lima/h3/res8/stshn/report_stshn.md": "5207c73d71c780f6514e3afa49c1056ce8b473ec5368acef5fe16b665613c5c7",
+      "crime_h3/stshn/ablate.py": "7401058ef00564b26ac30a4515b9690d98622dd1d19931ee920914456e332a0c"
+    },
+    "model_ids": [],
+    "split": "legacy_test_diagnostic",
+    "filters": {
+      "days": [
+        265,
+        301
+      ],
+      "cells": 2120,
+      "head": "any"
+    },
+    "aggregation": "Потребовались бы парные прогнозы по дням и ячейкам.",
+    "uncertainty_method": null,
+    "output_files": [],
+    "warnings": [
+      "Нет подтверждённых per-cell прогнозов после вмешательств."
+    ],
+    "caption_ru": "Ранговая стабильность: не опубликована.",
+    "alt_text_ru": "Нет графика: исторические оценки PAI не определяют пересечение ранговых списков."
+  },
+  {
+    "figure_id": "N11",
+    "status": "READY",
+    "source_paths": [
+      "data/lima/h3/res8/stshn/report_stshn.md",
+      "data/lima/h3/res8/cells.parquet",
+      "data/lima/h3/res8/stshn/metrics_baselines_day.json",
+      "crime_h3/stshn/dataset.py",
+      "crime_h3/config.yaml"
+    ],
+    "source_hashes": {
+      "data/lima/h3/res8/stshn/report_stshn.md": "5207c73d71c780f6514e3afa49c1056ce8b473ec5368acef5fe16b665613c5c7",
+      "data/lima/h3/res8/cells.parquet": "7f4ef83ddf368f5de10d09f2d72a8329d64536adf918ed02f1a1be40c444a0bf",
+      "data/lima/h3/res8/stshn/metrics_baselines_day.json": "4070a923cbddab26d2d158651f857babdd00797e2dad201215d9a4b890019001",
+      "crime_h3/stshn/dataset.py": "9030abca148bfd1417605ec810d303128756b91d67d91150b41cc572f09805dc",
+      "crime_h3/config.yaml": "7a5984ae44f4bc931932c173b44454e0b293af63d359e3b01fc4cddb5f3c9623"
+    },
+    "model_ids": [
+      "a1_offset_holdout",
+      "a2_poi_node_holdout",
+      "a5_all_poi_holdout",
+      "gbm_static_hidden_cells"
+    ],
+    "split": "legacy_hidden",
+    "filters": {
+      "days": [
+        265,
+        301
+      ],
+      "cells": 511,
+      "parent_resolution": 6,
+      "seed_mask": 0
+    },
+    "aggregation": "Среднее трёх seed PAI из отчёта; GBM — одна оценка.",
+    "uncertainty_method": null,
+    "output_files": [
+      "figures/fig_N11.svg",
+      "figures/fig_N11.png",
+      "figures/fig_N11.webp"
+    ],
+    "warnings": [],
+    "caption_ru": "Маска без точек событий и оценки на скрытой части, не общий тест.",
+    "alt_text_ru": "Выделены 511 ячеек; A1 — 4,05, A2 — 7,11, A5 — 7,26, Static GBM — 6,91."
+  },
+  {
+    "figure_id": "N12",
+    "status": "READY",
+    "source_paths": [
+      "data/lima/h3/res8/stshn/report_stshn.md",
+      "crime_h3/stshn/ablate.py"
+    ],
+    "source_hashes": {
+      "data/lima/h3/res8/stshn/report_stshn.md": "5207c73d71c780f6514e3afa49c1056ce8b473ec5368acef5fe16b665613c5c7",
+      "crime_h3/stshn/ablate.py": "7401058ef00564b26ac30a4515b9690d98622dd1d19931ee920914456e332a0c"
+    },
+    "model_ids": [],
+    "split": "legacy_test",
+    "filters": {
+      "days": [
+        265,
+        301
+      ],
+      "cells": 2120,
+      "head": "any"
+    },
+    "aggregation": "Схема по исходникам и историческому отчёту.",
+    "uncertainty_method": null,
+    "output_files": [
+      "figures/fig_N12.svg",
+      "figures/fig_N12.png",
+      "figures/fig_N12.webp"
+    ],
+    "warnings": [
+      "Идентификатор диагностического checkpoint не подтверждён."
+    ],
+    "caption_ru": "Матрица свидетельств; знак clean − после вмешательства.",
+    "alt_text_ru": "Наибольшие падения PAI при подмене offset и окна; три близкие к контролю оценки не доказывают эквивалентность."
+  },
+  {
+    "figure_id": "N13",
+    "status": "READY",
+    "source_paths": [
+      "data/lima/h3/res8/stshn/report_stshn.md",
+      "results/stshn_v2/evaluation_audit.json",
+      "crime_h3/evaluate.py",
+      "crime_h3/stshn/v2/audit.py"
+    ],
+    "source_hashes": {
+      "data/lima/h3/res8/stshn/report_stshn.md": "5207c73d71c780f6514e3afa49c1056ce8b473ec5368acef5fe16b665613c5c7",
+      "results/stshn_v2/evaluation_audit.json": "6819fd3e8eb29528c27d855d27ebd8cd6986247f1c177bc1c06498e75b25158f",
+      "crime_h3/evaluate.py": "9d1de3e331b30810eaecf7c4dc0941e4e9581a91147c50e56928fbf0f20c851b",
+      "crime_h3/stshn/v2/audit.py": "d7346bd281269cd8fe120022aaec99f6a59515db48b6bf4618f88a9dffb4ea71"
+    },
+    "model_ids": [
+      "ewm_30",
+      "a0_paper"
+    ],
+    "split": "legacy_test",
+    "filters": {
+      "days": [
+        265,
+        301
+      ],
+      "cells": 2120,
+      "head": "any"
+    },
+    "aggregation": "Сводка сохранённого аудита, не восстановление посуточных данных.",
+    "uncertainty_method": "Парный bootstrap по отдельным дням, 10 000 повторов.",
+    "output_files": [
+      "figures/fig_N13.svg",
+      "figures/fig_N13.png",
+      "figures/fig_N13.webp"
+    ],
+    "warnings": [
+      "Текущий архив не воспроизводит историческое значение; см. N08."
+    ],
+    "caption_ru": "Две оценки отвечают на разные вопросы; интервал относится только к парной.",
+    "alt_text_ru": "Табличные минус 0,078 и парные минус 0,0234 получаются в разном порядке вычислений."
+  }
+]

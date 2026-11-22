@@ -1,0 +1,403 @@
+[
+ {
+  "id": "F01",
+  "title": "Hero-триптих: история 28 дней, прогноз EWM-30, факт дня D",
+  "input_paths": [
+   "data/h3/res8/stshn/X_counts.npy",
+   "data/h3/res8/stshn/days.parquet",
+   "data/h3/res8/cells.parquet",
+   "data/h3/res8/stshn/pred_test_ewm_30.npy"
+  ],
+  "data_hash": {
+   "data/h3/res8/stshn/X_counts.npy": "a8a15998da",
+   "data/h3/res8/stshn/days.parquet": "7d69376878",
+   "data/h3/res8/cells.parquet": "87965c2807",
+   "data/h3/res8/stshn/pred_test_ewm_30.npy": "6f557b5cde"
+  },
+  "generator": "articles/01_lima_boosting/make_figures.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T09:19:35+00:00",
+  "out_paths": [
+   "figures/fig_F01_hero.png",
+   "figures/fig_F01_hero.svg"
+  ],
+  "subset": "full_test",
+  "selected_date_rule": "test day with median daily event count, ties -> earliest",
+  "metric_definition": "p = calibrated EWM-30 probability of >=1 registered event per cell (any channel)",
+  "aggregation": "history panel: sum of counts over D-28..D-1; fact panel: counts at D"
+ },
+ {
+  "id": "F02",
+  "title": "География задачи: сетка H3 res 8 на подложке города и зум на ячейку",
+  "input_paths": [
+   "data/h3/res8/stshn/X_counts.npy",
+   "data/h3/res8/stshn/days.parquet",
+   "data/h3/res8/cells.parquet",
+   "data/h3/res8/boundary.geojson"
+  ],
+  "data_hash": {
+   "data/h3/res8/stshn/X_counts.npy": "a8a15998da",
+   "data/h3/res8/stshn/days.parquet": "7d69376878",
+   "data/h3/res8/cells.parquet": "87965c2807",
+   "data/h3/res8/boundary.geojson": "90e13e827c"
+  },
+  "generator": "articles/01_lima_boosting/make_figures.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T09:19:40+00:00",
+  "out_paths": [
+   "figures/fig_F02_grid.png",
+   "figures/fig_F02_grid.svg"
+  ],
+  "subset": "model grid",
+  "metric_definition": "grid geometry over light basemap (OSM-derived data)",
+  "aggregation": "cell polygons from h3.cell_to_boundary; focus = cell nearest to Plaza Mayor (-77.0428, -12.0464), deterministic",
+  "note": "Mapbox Streets v12 raster tiles (base + token from .env); zoom level 11 / 15; tiles are visual background only, no tile data enters the model; access token never logged"
+ },
+ {
+  "id": "F03",
+  "title": "Состав таргета: доли 5 каналов и месячная динамика",
+  "input_paths": [
+   "data/h3/res8/stshn/X_counts.npy",
+   "data/h3/res8/stshn/days.parquet",
+   "data/h3/res8/cells.parquet",
+   "data/h3/res8/stshn/categories.json"
+  ],
+  "data_hash": {
+   "data/h3/res8/stshn/X_counts.npy": "a8a15998da",
+   "data/h3/res8/stshn/days.parquet": "7d69376878",
+   "data/h3/res8/cells.parquet": "87965c2807",
+   "data/h3/res8/stshn/categories.json": "52d4380db5"
+  },
+  "generator": "articles/01_lima_boosting/make_figures.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T09:19:40+00:00",
+  "out_paths": [
+   "figures/fig_F03_channels.png",
+   "figures/fig_F03_channels.svg"
+  ],
+  "subset": "full period 2026-01-01..2026-10-29",
+  "metric_definition": "registered events per channel (violencia_familiar excluded upstream)",
+  "aggregation": "panel a: total over period; panel b: calendar-month sums"
+ },
+ {
+  "id": "F04",
+  "title": "Разреженность: распределение событий по ячейка-дням и кривая Лоренца",
+  "input_paths": [
+   "data/h3/res8/stshn/X_counts.npy",
+   "data/h3/res8/stshn/days.parquet",
+   "data/h3/res8/cells.parquet"
+  ],
+  "data_hash": {
+   "data/h3/res8/stshn/X_counts.npy": "a8a15998da",
+   "data/h3/res8/stshn/days.parquet": "7d69376878",
+   "data/h3/res8/cells.parquet": "87965c2807"
+  },
+  "generator": "articles/01_lima_boosting/make_figures.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T09:19:41+00:00",
+  "out_paths": [
+   "figures/fig_F04_sparsity.png",
+   "figures/fig_F04_sparsity.svg"
+  ],
+  "subset": "full period",
+  "metric_definition": "event count per cell-day (any channel)",
+  "aggregation": "panel a: histogram over cell-days; panel b: Lorenz of cell totals, Gini"
+ },
+ {
+  "id": "F05",
+  "title": "Устойчивость горячих точек: дневной объём и Jaccard top-5%",
+  "input_paths": [
+   "data/h3/res8/stshn/X_counts.npy",
+   "data/h3/res8/stshn/days.parquet",
+   "data/h3/res8/cells.parquet",
+   "data/h3/res8/stshn/pred_test_ewm_30.npy"
+  ],
+  "data_hash": {
+   "data/h3/res8/stshn/X_counts.npy": "a8a15998da",
+   "data/h3/res8/stshn/days.parquet": "7d69376878",
+   "data/h3/res8/cells.parquet": "87965c2807",
+   "data/h3/res8/stshn/pred_test_ewm_30.npy": "6f557b5cde"
+  },
+  "generator": "articles/01_lima_boosting/make_figures.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T09:19:41+00:00",
+  "out_paths": [
+   "figures/fig_F05_persistence.png",
+   "figures/fig_F05_persistence.svg"
+  ],
+  "subset": "observed: full period; EWM-30: full_test (supports differ, see caption)",
+  "metric_definition": "Jaccard of top-5% cell sets between consecutive days (evaluate.top_stability logic)",
+  "aggregation": "histogram of day-pair Jaccards; means as dashed lines"
+ },
+ {
+  "id": "F06",
+  "title": "Временная шкала train/val/test и окно 28→1",
+  "input_paths": [
+   "data/h3/res8/stshn/X_counts.npy",
+   "data/h3/res8/stshn/days.parquet",
+   "data/h3/res8/cells.parquet"
+  ],
+  "data_hash": {
+   "data/h3/res8/stshn/X_counts.npy": "a8a15998da",
+   "data/h3/res8/stshn/days.parquet": "7d69376878",
+   "data/h3/res8/cells.parquet": "87965c2807"
+  },
+  "generator": "articles/01_lima_boosting/make_figures.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T09:19:41+00:00",
+  "out_paths": [
+   "figures/fig_F06_timeline.png",
+   "figures/fig_F06_timeline.svg"
+  ],
+  "subset": "full period",
+  "metric_definition": "split boundaries",
+  "aggregation": "window bars: D-28..D-1 input, day D target; example days: train D=60, val D=219, test D=265"
+ },
+ {
+  "id": "F07",
+  "title": "Legacy-бейзлайны: PAI@5% с CI, hit@5%, PR-AUC",
+  "input_paths": [
+   "data/h3/res8/stshn/X_counts.npy",
+   "data/h3/res8/stshn/days.parquet",
+   "data/h3/res8/cells.parquet",
+   "data/h3/res8/stshn/metrics_baselines_day.json"
+  ],
+  "data_hash": {
+   "data/h3/res8/stshn/X_counts.npy": "a8a15998da",
+   "data/h3/res8/stshn/days.parquet": "7d69376878",
+   "data/h3/res8/cells.parquet": "87965c2807",
+   "data/h3/res8/stshn/metrics_baselines_day.json": "717c24c596"
+  },
+  "generator": "articles/01_lima_boosting/make_figures.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T09:19:41+00:00",
+  "out_paths": [
+   "figures/fig_F07_baselines.png",
+   "figures/fig_F07_baselines.svg"
+  ],
+  "subset": "full_test, legacy models only",
+  "metric_definition": "PAI@5%/hit@5%/PR-AUC from metrics_baselines_day.json",
+  "aggregation": "point estimates; PAI CI from pai_bootstrap (10k day-block resamples)"
+ },
+ {
+  "id": "F08",
+  "title": "Атлас городских признаков: prior, POI, здания, дороги",
+  "input_paths": [
+   "data/h3/res8/stshn/X_counts.npy",
+   "data/h3/res8/stshn/days.parquet",
+   "data/h3/res8/cells.parquet",
+   "data/h3/res8/static_features.parquet"
+  ],
+  "data_hash": {
+   "data/h3/res8/stshn/X_counts.npy": "a8a15998da",
+   "data/h3/res8/stshn/days.parquet": "7d69376878",
+   "data/h3/res8/cells.parquet": "87965c2807",
+   "data/h3/res8/static_features.parquet": "2b7f341e26"
+  },
+  "generator": "articles/01_lima_boosting/make_figures.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T09:19:42+00:00",
+  "out_paths": [
+   "figures/fig_F08_atlas.png",
+   "figures/fig_F08_atlas.svg"
+  ],
+  "subset": "model grid",
+  "metric_definition": "prior: mean of y_any over days 0..264; poi: sum of poi_* columns; bld_coverage, road_len from static_features.parquet",
+  "aggregation": "per-cell values, log10 scale for skewed counts",
+  "note": "OSM completeness varies across the city; features describe mapped infrastructure, not ground truth"
+ },
+ {
+  "id": "F11",
+  "title": "Кривая охвата территории и PAI@1/5/10%",
+  "input_paths": [
+   "data/h3/res8/stshn/X_counts.npy",
+   "data/h3/res8/stshn/days.parquet",
+   "data/h3/res8/cells.parquet",
+   "data/h3/res8/stshn/pred_test_ewm_30.npy",
+   "data/h3/res8/stshn/pred_test_gbm.npy",
+   "data/h3/res8/stshn/pred_test_fixed_map.npy",
+   "data/h3/res8/stshn/pred_test_hist_rate.npy"
+  ],
+  "data_hash": {
+   "data/h3/res8/stshn/X_counts.npy": "a8a15998da",
+   "data/h3/res8/stshn/days.parquet": "7d69376878",
+   "data/h3/res8/cells.parquet": "87965c2807",
+   "data/h3/res8/stshn/pred_test_ewm_30.npy": "6f557b5cde",
+   "data/h3/res8/stshn/pred_test_gbm.npy": "b2156962ed",
+   "data/h3/res8/stshn/pred_test_fixed_map.npy": "af564f7a93",
+   "data/h3/res8/stshn/pred_test_hist_rate.npy": "038aab84b4"
+  },
+  "generator": "articles/01_lima_boosting/make_figures.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T09:19:42+00:00",
+  "out_paths": [
+   "figures/fig_F11_capture.png",
+   "figures/fig_F11_capture.svg"
+  ],
+  "subset": "full_test",
+  "metric_definition": "capture = sum(hits)/sum(events) over test days at top-k%; PAI = capture / k (pooled, crime_h3/evaluate.py rules)",
+  "aggregation": "pooled over 37 test days; EWM-30 band = per-day min/max"
+ },
+ {
+  "id": "F12",
+  "title": "Парные разности PAI@5% против EWM-30 с 95% CI",
+  "input_paths": [
+   "data/h3/res8/stshn/X_counts.npy",
+   "data/h3/res8/stshn/days.parquet",
+   "data/h3/res8/cells.parquet",
+   "data/h3/res8/stshn/pred_test_ewm_30.npy",
+   "data/h3/res8/stshn/pred_test_ewm_7.npy",
+   "data/h3/res8/stshn/pred_test_fixed_map.npy",
+   "data/h3/res8/stshn/pred_test_upd_map.npy",
+   "data/h3/res8/stshn/pred_test_hist_rate.npy",
+   "data/h3/res8/stshn/pred_test_gbm.npy"
+  ],
+  "data_hash": {
+   "data/h3/res8/stshn/X_counts.npy": "a8a15998da",
+   "data/h3/res8/stshn/days.parquet": "7d69376878",
+   "data/h3/res8/cells.parquet": "87965c2807",
+   "data/h3/res8/stshn/pred_test_ewm_30.npy": "6f557b5cde",
+   "data/h3/res8/stshn/pred_test_ewm_7.npy": "eacaaaa52b",
+   "data/h3/res8/stshn/pred_test_fixed_map.npy": "af564f7a93",
+   "data/h3/res8/stshn/pred_test_upd_map.npy": "6847ec20fe",
+   "data/h3/res8/stshn/pred_test_hist_rate.npy": "038aab84b4",
+   "data/h3/res8/stshn/pred_test_gbm.npy": "b2156962ed"
+  },
+  "generator": "articles/01_lima_boosting/make_figures.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T09:19:42+00:00",
+  "out_paths": [
+   "figures/fig_F12_forest.png",
+   "figures/fig_F12_forest.svg"
+  ],
+  "subset": "full_test",
+  "metric_definition": "paired Δ PAI@5% = (hits_a - hits_b)/events/0.05, day-block bootstrap 10k, seed 0",
+  "aggregation": "computed here with evaluate.py logic over frozen baseline predictions"
+ },
+ {
+  "id": "F14",
+  "title": "Атлас ошибок EWM-30 (legacy): лучший и худший день test",
+  "input_paths": [
+   "data/h3/res8/stshn/X_counts.npy",
+   "data/h3/res8/stshn/days.parquet",
+   "data/h3/res8/cells.parquet",
+   "data/h3/res8/stshn/pred_test_ewm_30.npy"
+  ],
+  "data_hash": {
+   "data/h3/res8/stshn/X_counts.npy": "a8a15998da",
+   "data/h3/res8/stshn/days.parquet": "7d69376878",
+   "data/h3/res8/cells.parquet": "87965c2807",
+   "data/h3/res8/stshn/pred_test_ewm_30.npy": "6f557b5cde"
+  },
+  "generator": "articles/01_lima_boosting/make_figures.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T09:19:43+00:00",
+  "out_paths": [
+   "figures/fig_F14_error_atlas.png",
+   "figures/fig_F14_error_atlas.svg"
+  ],
+  "subset": "full_test, EWM-30 baseline only (v2 pending)",
+  "selected_date_rule": "max / min per-day PAI@5% of EWM-30 on test, ties -> earliest",
+  "metric_definition": "daily PAI@5%; map overlays top-5% cells vs observed cell counts",
+  "aggregation": "single days; rule fixed before inspecting maps"
+ },
+ {
+  "id": "F15",
+  "title": "Тизер статьи 2: граф соседства и скрытые ячейки",
+  "input_paths": [
+   "data/h3/res8/stshn/X_counts.npy",
+   "data/h3/res8/stshn/days.parquet",
+   "data/h3/res8/cells.parquet",
+   "data/h3/res8/A_adj.npz"
+  ],
+  "data_hash": {
+   "data/h3/res8/stshn/X_counts.npy": "a8a15998da",
+   "data/h3/res8/stshn/days.parquet": "7d69376878",
+   "data/h3/res8/cells.parquet": "87965c2807",
+   "data/h3/res8/A_adj.npz": "aef14623bc"
+  },
+  "generator": "articles/01_lima_boosting/make_figures.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T09:19:43+00:00",
+  "out_paths": [
+   "figures/fig_F15_teaser.png",
+   "figures/fig_F15_teaser.svg"
+  ],
+  "subset": "model grid",
+  "metric_definition": "A_adj adjacency (H3 neighbours); hidden = res-6 parents held out, seed 0, frac 0.2 (crime_h3/stshn/dataset.py logic)",
+  "aggregation": "schematic illustration of the setup"
+ },
+ {
+  "id": "F09",
+  "title": "no saved LightGBM boosters in v2 artifacts — SHAP needs model files",
+  "status": "pending",
+  "reason": "BLOCKED"
+ },
+ {
+  "id": "F10",
+  "title": "deferred — b3 residual is unstable (degenerate seed), its diff map would mislead; b2−b1 possible later",
+  "status": "pending",
+  "reason": "BLOCKED"
+ },
+ {
+  "id": "F13",
+  "title": "Матрица b1/b2/b3 против EWM-30: PAI, парные Δ с CI, PR-AUC, стоимость",
+  "input_paths": [
+   "results/stshn_v2/experiments/v2_b1_lightgbm_temporal/seed_0/metrics.json",
+   "results/stshn_v2/experiments/v2_b1_lightgbm_temporal/seed_1/metrics.json",
+   "results/stshn_v2/experiments/v2_b1_lightgbm_temporal/seed_2/metrics.json",
+   "results/stshn_v2/experiments/v2_b2_lightgbm_spatial/seed_0/metrics.json",
+   "results/stshn_v2/experiments/v2_b2_lightgbm_spatial/seed_1/metrics.json",
+   "results/stshn_v2/experiments/v2_b2_lightgbm_spatial/seed_2/metrics.json",
+   "results/stshn_v2/experiments/v2_b3_lightgbm_residual/seed_0/metrics.json",
+   "results/stshn_v2/experiments/v2_b3_lightgbm_residual/seed_1/metrics.json",
+   "results/stshn_v2/experiments/v2_b3_lightgbm_residual/seed_2/metrics.json",
+   "data/h3/res8/stshn/metrics_baselines_day.json"
+  ],
+  "data_hash": {
+   "results/stshn_v2/experiments/v2_b1_lightgbm_temporal/seed_0/metrics.json": "2f828731b2",
+   "results/stshn_v2/experiments/v2_b1_lightgbm_temporal/seed_1/metrics.json": "49f82d3eca",
+   "results/stshn_v2/experiments/v2_b1_lightgbm_temporal/seed_2/metrics.json": "523e2268de",
+   "results/stshn_v2/experiments/v2_b2_lightgbm_spatial/seed_0/metrics.json": "de6dd69b4f",
+   "results/stshn_v2/experiments/v2_b2_lightgbm_spatial/seed_1/metrics.json": "4e8ac0e9f4",
+   "results/stshn_v2/experiments/v2_b2_lightgbm_spatial/seed_2/metrics.json": "2b99678f66",
+   "results/stshn_v2/experiments/v2_b3_lightgbm_residual/seed_0/metrics.json": "09b251675d",
+   "results/stshn_v2/experiments/v2_b3_lightgbm_residual/seed_1/metrics.json": "adfe12775f",
+   "results/stshn_v2/experiments/v2_b3_lightgbm_residual/seed_2/metrics.json": "da24e1b18f",
+   "data/h3/res8/stshn/metrics_baselines_day.json": "717c24c596"
+  },
+  "generator": "articles/01_lima_boosting/make_figures.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T09:19:42+00:00",
+  "out_paths": [
+   "figures/fig_F13_v2_matrix.png",
+   "figures/fig_F13_v2_matrix.svg"
+  ],
+  "subset": "full_test; 3 seeds per experiment (0,1,2)",
+  "metric_definition": "PAI@5%, paired Δ vs EWM-30 with day-block bootstrap CI (10k, from artifacts), PR-AUC, training wall_seconds and best_iter",
+  "aggregation": "per-seed points; hollow circle = seed mean; wall_seconds per VM run (2026-11-15)",
+  "note": "b3 residual is unstable: seed 1 collapsed (PAI@5% 0.007, Brier 0.82) — shown, not hidden; its Brier range 0.47-0.82 vs EWM-30 0.055 (calibration destroyed by naive residual training)"
+ },
+ {
+  "id": "F16",
+  "title": "Анимация истории: день за днём и окно модели (доп. актив, вне исходного списка F01–F15)",
+  "input_paths": [
+   "data/h3/res8/stshn/X_counts.npy",
+   "data/h3/res8/stshn/days.parquet",
+   "data/h3/res8/cells.parquet",
+   "data/h3/res8/boundary.geojson"
+  ],
+  "generator": "articles/01_lima_boosting/make_animation.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T08:14:27+00:00",
+  "out_paths": [
+   "figures/fig_F16_history_anim.gif",
+   "figures/fig_F16_history_anim.mp4",
+   "figures/fig_F16_history_poster.png"
+  ],
+  "subset": "full period from day 27 (complete 28-day windows), 2026",
+  "metric_definition": "per-cell registered event counts (any channel); fixed color scales at 99.9th percentile",
+  "aggregation": "panel a: daily counts; panel b: trailing 28-day sum (model input)",
+  "note": "animation: no per-frame renormalisation; mp4 has audio-less h264; poster = middle frame static fallback"
+ }
+]

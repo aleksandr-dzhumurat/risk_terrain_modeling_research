@@ -1,0 +1,385 @@
+[
+ {
+  "id": "F01",
+  "title": "Hero triptych: 28-day history, EWM-30 forecast, observations on D",
+  "input_paths": [
+   "data/h3/res8/stshn/X_counts.npy",
+   "data/h3/res8/stshn/days.parquet",
+   "data/h3/res8/cells.parquet",
+   "data/h3/res8/stshn/pred_test_ewm_30.npy"
+  ],
+  "data_hash": {
+   "data/h3/res8/stshn/X_counts.npy": "a8a15998da",
+   "data/h3/res8/stshn/days.parquet": "7d69376878",
+   "data/h3/res8/cells.parquet": "87965c2807",
+   "data/h3/res8/stshn/pred_test_ewm_30.npy": "6f557b5cde"
+  },
+  "generator": "articles/01_lima_boosting_eng/make_figures.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T10:34:05+00:00",
+  "out_paths": [
+   "figures/fig_F01_hero.png",
+   "figures/fig_F01_hero.svg"
+  ],
+  "subset": "full_test",
+  "selected_date_rule": "test day with median daily event count, ties -> earliest",
+  "metric_definition": "p = calibrated EWM-30 probability of >=1 registered event per cell (any channel)",
+  "aggregation": "history panel: sum of counts over D-28..D-1; fact panel: counts at D"
+ },
+ {
+  "id": "F02",
+  "title": "Task geography: H3 res-8 grid over the city and a cell-level zoom",
+  "input_paths": [
+   "data/h3/res8/stshn/X_counts.npy",
+   "data/h3/res8/stshn/days.parquet",
+   "data/h3/res8/cells.parquet",
+   "data/h3/res8/boundary.geojson"
+  ],
+  "data_hash": {
+   "data/h3/res8/stshn/X_counts.npy": "a8a15998da",
+   "data/h3/res8/stshn/days.parquet": "7d69376878",
+   "data/h3/res8/cells.parquet": "87965c2807",
+   "data/h3/res8/boundary.geojson": "90e13e827c"
+  },
+  "generator": "articles/01_lima_boosting_eng/make_figures.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T10:40:26+00:00",
+  "out_paths": [
+   "figures/fig_F02_grid.png",
+   "figures/fig_F02_grid.svg"
+  ],
+  "subset": "model grid",
+  "metric_definition": "grid geometry over light basemap (OSM-derived data)",
+  "aggregation": "cell polygons from h3.cell_to_boundary; focus = cell nearest to Plaza Mayor (-77.0428, -12.0464), deterministic",
+  "note": "Original embedded basemap rasters reused for English localization; zoom level 11 / 15; tiles are visual background only, no tile data enters the model; access token never logged"
+ },
+ {
+  "id": "F03",
+  "title": "Target composition: five channel shares and monthly counts",
+  "input_paths": [
+   "data/h3/res8/stshn/X_counts.npy",
+   "data/h3/res8/stshn/days.parquet",
+   "data/h3/res8/cells.parquet",
+   "data/h3/res8/stshn/categories.json"
+  ],
+  "data_hash": {
+   "data/h3/res8/stshn/X_counts.npy": "a8a15998da",
+   "data/h3/res8/stshn/days.parquet": "7d69376878",
+   "data/h3/res8/cells.parquet": "87965c2807",
+   "data/h3/res8/stshn/categories.json": "52d4380db5"
+  },
+  "generator": "articles/01_lima_boosting_eng/make_figures.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T10:34:07+00:00",
+  "out_paths": [
+   "figures/fig_F03_channels.png",
+   "figures/fig_F03_channels.svg"
+  ],
+  "subset": "full period 2026-01-01..2026-10-29",
+  "metric_definition": "registered events per channel (violencia_familiar excluded upstream)",
+  "aggregation": "panel a: total over period; panel b: calendar-month sums"
+ },
+ {
+  "id": "F04",
+  "title": "Sparsity: cell-day incident distribution and Lorenz curve",
+  "input_paths": [
+   "data/h3/res8/stshn/X_counts.npy",
+   "data/h3/res8/stshn/days.parquet",
+   "data/h3/res8/cells.parquet"
+  ],
+  "data_hash": {
+   "data/h3/res8/stshn/X_counts.npy": "a8a15998da",
+   "data/h3/res8/stshn/days.parquet": "7d69376878",
+   "data/h3/res8/cells.parquet": "87965c2807"
+  },
+  "generator": "articles/01_lima_boosting_eng/make_figures.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T10:34:07+00:00",
+  "out_paths": [
+   "figures/fig_F04_sparsity.png",
+   "figures/fig_F04_sparsity.svg"
+  ],
+  "subset": "full period",
+  "metric_definition": "event count per cell-day (any channel)",
+  "aggregation": "panel a: histogram over cell-days; panel b: Lorenz of cell totals, Gini"
+ },
+ {
+  "id": "F05",
+  "title": "Hotspot stability: daily volume and top-5% Jaccard index",
+  "input_paths": [
+   "data/h3/res8/stshn/X_counts.npy",
+   "data/h3/res8/stshn/days.parquet",
+   "data/h3/res8/cells.parquet",
+   "data/h3/res8/stshn/pred_test_ewm_30.npy"
+  ],
+  "data_hash": {
+   "data/h3/res8/stshn/X_counts.npy": "a8a15998da",
+   "data/h3/res8/stshn/days.parquet": "7d69376878",
+   "data/h3/res8/cells.parquet": "87965c2807",
+   "data/h3/res8/stshn/pred_test_ewm_30.npy": "6f557b5cde"
+  },
+  "generator": "articles/01_lima_boosting_eng/make_figures.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T10:34:08+00:00",
+  "out_paths": [
+   "figures/fig_F05_persistence.png",
+   "figures/fig_F05_persistence.svg"
+  ],
+  "subset": "observed: full period; EWM-30: full_test (supports differ, see caption)",
+  "metric_definition": "Jaccard of top-5% cell sets between consecutive days (evaluate.top_stability logic)",
+  "aggregation": "histogram of day-pair Jaccards; means as dashed lines"
+ },
+ {
+  "id": "F06",
+  "title": "Train/validation/test timeline and 28→1 window",
+  "input_paths": [
+   "data/h3/res8/stshn/X_counts.npy",
+   "data/h3/res8/stshn/days.parquet",
+   "data/h3/res8/cells.parquet"
+  ],
+  "data_hash": {
+   "data/h3/res8/stshn/X_counts.npy": "a8a15998da",
+   "data/h3/res8/stshn/days.parquet": "7d69376878",
+   "data/h3/res8/cells.parquet": "87965c2807"
+  },
+  "generator": "articles/01_lima_boosting_eng/make_figures.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T10:40:26+00:00",
+  "out_paths": [
+   "figures/fig_F06_timeline.png",
+   "figures/fig_F06_timeline.svg"
+  ],
+  "subset": "full period",
+  "metric_definition": "split boundaries",
+  "aggregation": "window bars: D-28..D-1 input, day D target; example days: train D=60, val D=219, test D=265"
+ },
+ {
+  "id": "F07",
+  "title": "Legacy baselines: PAI@5% with CIs, hit@5%, PR-AUC",
+  "input_paths": [
+   "data/h3/res8/stshn/X_counts.npy",
+   "data/h3/res8/stshn/days.parquet",
+   "data/h3/res8/cells.parquet",
+   "data/h3/res8/stshn/metrics_baselines_day.json"
+  ],
+  "data_hash": {
+   "data/h3/res8/stshn/X_counts.npy": "a8a15998da",
+   "data/h3/res8/stshn/days.parquet": "7d69376878",
+   "data/h3/res8/cells.parquet": "87965c2807",
+   "data/h3/res8/stshn/metrics_baselines_day.json": "717c24c596"
+  },
+  "generator": "articles/01_lima_boosting_eng/make_figures.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T10:34:09+00:00",
+  "out_paths": [
+   "figures/fig_F07_baselines.png",
+   "figures/fig_F07_baselines.svg"
+  ],
+  "subset": "full_test, legacy models only",
+  "metric_definition": "PAI@5%/hit@5%/PR-AUC from metrics_baselines_day.json",
+  "aggregation": "point estimates; PAI CI from pai_bootstrap (10k day-block resamples)"
+ },
+ {
+  "id": "F08",
+  "title": "Urban feature atlas: prior, POIs, buildings, roads",
+  "input_paths": [
+   "data/h3/res8/stshn/X_counts.npy",
+   "data/h3/res8/stshn/days.parquet",
+   "data/h3/res8/cells.parquet",
+   "data/h3/res8/static_features.parquet"
+  ],
+  "data_hash": {
+   "data/h3/res8/stshn/X_counts.npy": "a8a15998da",
+   "data/h3/res8/stshn/days.parquet": "7d69376878",
+   "data/h3/res8/cells.parquet": "87965c2807",
+   "data/h3/res8/static_features.parquet": "2b7f341e26"
+  },
+  "generator": "articles/01_lima_boosting_eng/make_figures.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T10:34:10+00:00",
+  "out_paths": [
+   "figures/fig_F08_atlas.png",
+   "figures/fig_F08_atlas.svg"
+  ],
+  "subset": "model grid",
+  "metric_definition": "prior: mean of y_any over days 0..264; poi: sum of poi_* columns; bld_coverage, road_len from static_features.parquet",
+  "aggregation": "per-cell values, log10 scale for skewed counts",
+  "note": "OSM completeness varies across the city; features describe mapped infrastructure, not ground truth"
+ },
+ {
+  "id": "F11",
+  "title": "Territory capture curve and PAI@1/5/10%",
+  "input_paths": [
+   "data/h3/res8/stshn/X_counts.npy",
+   "data/h3/res8/stshn/days.parquet",
+   "data/h3/res8/cells.parquet",
+   "data/h3/res8/stshn/pred_test_ewm_30.npy",
+   "data/h3/res8/stshn/pred_test_gbm.npy",
+   "data/h3/res8/stshn/pred_test_fixed_map.npy",
+   "data/h3/res8/stshn/pred_test_hist_rate.npy"
+  ],
+  "data_hash": {
+   "data/h3/res8/stshn/X_counts.npy": "a8a15998da",
+   "data/h3/res8/stshn/days.parquet": "7d69376878",
+   "data/h3/res8/cells.parquet": "87965c2807",
+   "data/h3/res8/stshn/pred_test_ewm_30.npy": "6f557b5cde",
+   "data/h3/res8/stshn/pred_test_gbm.npy": "b2156962ed",
+   "data/h3/res8/stshn/pred_test_fixed_map.npy": "af564f7a93",
+   "data/h3/res8/stshn/pred_test_hist_rate.npy": "038aab84b4"
+  },
+  "generator": "articles/01_lima_boosting_eng/make_figures.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T10:34:10+00:00",
+  "out_paths": [
+   "figures/fig_F11_capture.png",
+   "figures/fig_F11_capture.svg"
+  ],
+  "subset": "full_test",
+  "metric_definition": "capture = sum(hits)/sum(events) over test days at top-k%; PAI = capture / k (pooled, crime_h3/evaluate.py rules)",
+  "aggregation": "pooled over 37 test days; EWM-30 band = per-day min/max"
+ },
+ {
+  "id": "F12",
+  "title": "Paired PAI@5% differences vs. EWM-30 with 95% CIs",
+  "input_paths": [
+   "data/h3/res8/stshn/X_counts.npy",
+   "data/h3/res8/stshn/days.parquet",
+   "data/h3/res8/cells.parquet",
+   "data/h3/res8/stshn/pred_test_ewm_30.npy",
+   "data/h3/res8/stshn/pred_test_ewm_7.npy",
+   "data/h3/res8/stshn/pred_test_fixed_map.npy",
+   "data/h3/res8/stshn/pred_test_upd_map.npy",
+   "data/h3/res8/stshn/pred_test_hist_rate.npy",
+   "data/h3/res8/stshn/pred_test_gbm.npy"
+  ],
+  "data_hash": {
+   "data/h3/res8/stshn/X_counts.npy": "a8a15998da",
+   "data/h3/res8/stshn/days.parquet": "7d69376878",
+   "data/h3/res8/cells.parquet": "87965c2807",
+   "data/h3/res8/stshn/pred_test_ewm_30.npy": "6f557b5cde",
+   "data/h3/res8/stshn/pred_test_ewm_7.npy": "eacaaaa52b",
+   "data/h3/res8/stshn/pred_test_fixed_map.npy": "af564f7a93",
+   "data/h3/res8/stshn/pred_test_upd_map.npy": "6847ec20fe",
+   "data/h3/res8/stshn/pred_test_hist_rate.npy": "038aab84b4",
+   "data/h3/res8/stshn/pred_test_gbm.npy": "b2156962ed"
+  },
+  "generator": "articles/01_lima_boosting_eng/make_figures.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T10:34:11+00:00",
+  "out_paths": [
+   "figures/fig_F12_forest.png",
+   "figures/fig_F12_forest.svg"
+  ],
+  "subset": "full_test",
+  "metric_definition": "paired Δ PAI@5% = (hits_a - hits_b)/events/0.05, day-block bootstrap 10k, seed 0",
+  "aggregation": "computed here with evaluate.py logic over frozen baseline predictions"
+ },
+ {
+  "id": "F13",
+  "title": "Original boosting results, English labels",
+  "input_paths": [
+   "articles/01_lima_boosting/figures/fig_F13_v2_matrix.svg"
+  ],
+  "data_hash": {
+   "articles/01_lima_boosting/figures/fig_F13_v2_matrix.svg": "db494a2036"
+  },
+  "generator": "articles/01_lima_boosting_eng/make_figures.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T10:40:26+00:00",
+  "out_paths": [
+   "figures/fig_F13_v2_matrix.png",
+   "figures/fig_F13_v2_matrix.svg"
+  ],
+  "subset": "original frozen figure; 3 variants and 3 seeds",
+  "metric_definition": "Original PAI, paired CIs, PR-AUC, training times and tree counts",
+  "aggregation": "Plotted marks preserved directly from the source SVG",
+  "note": "Current v2 metric files differ from those used for the source figure; only SVG labels are translated, without recomputing results."
+ },
+ {
+  "id": "F14",
+  "title": "EWM-30 error atlas (legacy): best and worst test days",
+  "input_paths": [
+   "data/h3/res8/stshn/X_counts.npy",
+   "data/h3/res8/stshn/days.parquet",
+   "data/h3/res8/cells.parquet",
+   "data/h3/res8/stshn/pred_test_ewm_30.npy"
+  ],
+  "data_hash": {
+   "data/h3/res8/stshn/X_counts.npy": "a8a15998da",
+   "data/h3/res8/stshn/days.parquet": "7d69376878",
+   "data/h3/res8/cells.parquet": "87965c2807",
+   "data/h3/res8/stshn/pred_test_ewm_30.npy": "6f557b5cde"
+  },
+  "generator": "articles/01_lima_boosting_eng/make_figures.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T10:34:12+00:00",
+  "out_paths": [
+   "figures/fig_F14_error_atlas.png",
+   "figures/fig_F14_error_atlas.svg"
+  ],
+  "subset": "full_test, EWM-30 baseline only (v2 pending)",
+  "selected_date_rule": "max / min per-day PAI@5% of EWM-30 on test, ties -> earliest",
+  "metric_definition": "daily PAI@5%; map overlays top-5% cells vs observed cell counts",
+  "aggregation": "single days; rule fixed before inspecting maps"
+ },
+ {
+  "id": "F15",
+  "title": "Article 2 preview: adjacency graph and hidden cells",
+  "input_paths": [
+   "data/h3/res8/stshn/X_counts.npy",
+   "data/h3/res8/stshn/days.parquet",
+   "data/h3/res8/cells.parquet",
+   "data/h3/res8/A_adj.npz"
+  ],
+  "data_hash": {
+   "data/h3/res8/stshn/X_counts.npy": "a8a15998da",
+   "data/h3/res8/stshn/days.parquet": "7d69376878",
+   "data/h3/res8/cells.parquet": "87965c2807",
+   "data/h3/res8/A_adj.npz": "aef14623bc"
+  },
+  "generator": "articles/01_lima_boosting_eng/make_figures.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T10:34:12+00:00",
+  "out_paths": [
+   "figures/fig_F15_teaser.png",
+   "figures/fig_F15_teaser.svg"
+  ],
+  "subset": "model grid",
+  "metric_definition": "A_adj adjacency (H3 neighbours); hidden = res-6 parents held out, seed 0, frac 0.2 (crime_h3/stshn/dataset.py logic)",
+  "aggregation": "schematic illustration of the setup"
+ },
+ {
+  "id": "F09",
+  "title": "no saved LightGBM boosters in v2 artifacts — SHAP needs model files",
+  "status": "pending",
+  "reason": "BLOCKED"
+ },
+ {
+  "id": "F10",
+  "title": "deferred — b3 residual is unstable (degenerate seed), its diff map would mislead; b2−b1 possible later",
+  "status": "pending",
+  "reason": "BLOCKED"
+ },
+ {
+  "id": "F16",
+  "title": "Animated history: daily incidents and the model window (extra asset, outside the original F01–F15 list)",
+  "input_paths": [
+   "data/h3/res8/stshn/X_counts.npy",
+   "data/h3/res8/stshn/days.parquet",
+   "data/h3/res8/cells.parquet",
+   "data/h3/res8/boundary.geojson"
+  ],
+  "generator": "articles/01_lima_boosting_eng/make_animation.py",
+  "code_commit": null,
+  "time_generated": "2026-11-15T10:42:07+00:00",
+  "out_paths": [
+   "figures/fig_F16_history_anim.gif",
+   "figures/fig_F16_history_anim.mp4",
+   "figures/fig_F16_history_poster.png"
+  ],
+  "subset": "full period from day 27 (complete 28-day windows), 2026",
+  "metric_definition": "per-cell registered event counts (any channel); fixed color scales at 99.9th percentile",
+  "aggregation": "panel a: daily counts; panel b: trailing 28-day sum (model input)",
+  "note": "animation: no per-frame renormalisation; mp4 has audio-less h264; poster = middle frame static fallback"
+ }
+]

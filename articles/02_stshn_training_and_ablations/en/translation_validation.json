@@ -1,0 +1,25 @@
+{
+  "language": "en",
+  "main_sections": 10,
+  "mermaid_diagrams": 16,
+  "article_images": 11,
+  "habr_images": 27,
+  "table_rows": 94,
+  "numeric_table_cells_match_russian": true,
+  "diagram_node_edge_counts_match_russian": true,
+  "numerical_figure_source_hashes_match_russian": true,
+  "cyrillic_in_publication_text": false,
+  "missing_local_links": [],
+  "habr_draft_url": "https://habr.com/ru/articles/1110554/",
+  "published": false,
+  "uploaded_english_images": 26,
+  "reused_text_free_hero": true,
+  "russian_revision_sync": "2026-11-22",
+  "synced_changes": [
+    "EWM-30 formula and notation",
+    "511 hidden cells versus static GBM",
+    "28-day window substitution and interpretation",
+    "Graph WaveNet results without bug narrative",
+    "summary and architecture-note cleanup"
+  ]
+}
