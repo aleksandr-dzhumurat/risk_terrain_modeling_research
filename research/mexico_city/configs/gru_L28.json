@@ -1,0 +1,9 @@
+{
+  "method": "gru",
+  "window": 28,
+  "width": 32,
+  "epochs": 5,
+  "batch_days": 2,
+  "seed": 0,
+  "device": "cpu"
+}

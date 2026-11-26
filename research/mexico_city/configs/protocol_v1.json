@@ -1,0 +1,13 @@
+{
+  "status": "draft",
+  "approval_note": null,
+  "gold_manifest_sha256": null,
+  "target_clock": "investigation_open_day",
+  "support": "h3_8",
+  "start": "2016-01-01",
+  "train_end": "2022-01-01",
+  "validation_end": "2023-01-01",
+  "end": "2025-01-01",
+  "window": 28,
+  "confirmatory_config_sha256": []
+}

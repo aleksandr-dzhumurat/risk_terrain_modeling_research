@@ -1,0 +1,4 @@
+{
+  "method": "ewm",
+  "window": 28
+}

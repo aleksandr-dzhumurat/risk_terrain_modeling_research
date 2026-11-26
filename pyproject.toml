@@ -6,9 +6,12 @@ dependencies = [
     "contextily>=1.7.1",
     "folium>=0.20.0",
     "h3>=4.5.0",
+    "httpx>=0.28,<1",
     "lightgbm>=4.7.0",
+    "markdown-it-py>=3,<5",
     "matplotlib>=3.11.2",
     "networkx>=3.7",
+    "pillow>=11",
     "polars>=2.1.0",
     "pyarrow>=23.0.0",
     "pyproj>=3.8.0",
@@ -24,4 +27,12 @@ dependencies = [
     "tensorboard>=2.21.0",
     "torch>=2.15.0",
     "torch-geometric>=2.8.1",
+]
+
+[project.optional-dependencies]
+observability = [
+    "langsmith>=0.4,<1",
+]
+postgres = [
+    "psycopg[binary]>=3.2,<4",
 ]

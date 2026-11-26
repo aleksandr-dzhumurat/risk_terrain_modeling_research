@@ -1,0 +1,44 @@
+{
+  "city": "belgrade",
+  "country": "serbia",
+  "timezone": "Europe/Belgrade",
+  "language": null,
+  "queries": [
+    {
+      "id": "shooting",
+      "query": "(Beograd OR Beogradu OR Beograda OR Београд OR Београду OR Београда OR Belgrade) (pucnjava OR пуцњава OR \"oružani napad\" OR \"оружани напад\")"
+    },
+    {
+      "id": "assault",
+      "query": "(Beograd OR Beogradu OR Beograda OR Београд OR Београду OR Београда OR Belgrade) (napad OR напад OR tuča OR туча OR prebijanje OR пребијање OR razbojništvo OR разбојништво OR pljačka OR пљачка)"
+    },
+    {
+      "id": "organised_crime",
+      "query": "(Beograd OR Beogradu OR Beograda OR Београд OR Београду OR Београда OR Belgrade) (iznuda OR изнуда OR reketiranje OR рекетирање OR \"organizovani kriminal\" OR \"организовани криминал\")"
+    },
+    {
+      "id": "riot_looting",
+      "query": "(Beograd OR Beogradu OR Beograda OR Београд OR Београду OR Београда OR Belgrade) (neredi OR нереди OR pljačkanje OR пљачкање OR \"sukob sa policijom\" OR \"сукоб са полицијом\")"
+    },
+    {
+      "id": "protest_blockade",
+      "query": "(Beograd OR Beogradu OR Beograda OR Београд OR Београду OR Београда OR Belgrade) (protest OR протест OR blokada OR блокада OR demonstracije OR демонстрације)"
+    },
+    {
+      "id": "transport_strike",
+      "query": "(Beograd OR Beogradu OR Beograda OR Београд OR Београду OR Београда OR Belgrade) (\"štrajk prevoznika\" OR \"штрајк превозника\" OR \"štrajk vozača\" OR \"штрајк возача\" OR \"obustava javnog prevoza\" OR \"обустава јавног превоза\")"
+    },
+    {
+      "id": "mass_event",
+      "query": "(Beograd OR Beogradu OR Beograda OR Београд OR Београду OR Београда OR Belgrade) (utakmica OR утакмица OR koncert OR концерт OR \"masovno okupljanje\" OR \"масовно окупљање\")"
+    },
+    {
+      "id": "homicide",
+      "query": "(Beograd OR Beogradu OR Beograda OR Београд OR Београду OR Београда OR Belgrade) (ubistvo OR убиство OR ubijen OR убијен OR ubijena OR убијена OR femicid OR фемицид)"
+    },
+    {
+      "id": "rape",
+      "query": "(Beograd OR Beogradu OR Beograda OR Београд OR Београду OR Београда OR Belgrade) (silovanje OR силовање OR silovana OR силована OR \"seksualno nasilje\" OR \"сексуално насиље\")"
+    }
+  ]
+}

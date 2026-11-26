@@ -1,0 +1,64 @@
+{
+  "city": "mexico_city",
+  "country": "mexico",
+  "language": "es",
+  "timezone": "America/Mexico_City",
+  "queries": [
+    {
+      "id": "shooting",
+      "query": "CDMX (balacera OR disparos OR \"ataque armado\")"
+    },
+    {
+      "id": "assault",
+      "query": "CDMX (agresión OR ataque OR riña OR pelea OR golpiza OR \"lesiones por golpes\" OR asalto OR \"robo con violencia\")"
+    },
+    {
+      "id": "robbery_street_transit",
+      "query": "CDMX (\"asalto a peatón\" OR \"asalto a pasajeros\" OR \"asalto en transporte público\" OR \"robo con violencia a transeúnte\")"
+    },
+    {
+      "id": "robbery_vehicle",
+      "query": "CDMX (\"robo de vehículo con violencia\" OR \"robo de auto a mano armada\" OR \"asalto a automovilista\")"
+    },
+    {
+      "id": "robbery_business",
+      "query": "CDMX (\"asalto a comercio\" OR \"asalto a tienda\" OR \"robo con violencia a negocio\")"
+    },
+    {
+      "id": "extortion",
+      "query": "CDMX (extorsión OR \"cobro de piso\")"
+    },
+    {
+      "id": "kidnapping",
+      "query": "CDMX (secuestro OR \"secuestro exprés\" OR \"privación ilegal de la libertad\")"
+    },
+    {
+      "id": "organised_crime",
+      "query": "CDMX (narcomenudeo OR \"enfrentamiento entre grupos\")"
+    },
+    {
+      "id": "riot_looting",
+      "query": "CDMX (saqueo OR disturbios OR \"enfrentamiento con policías\")"
+    },
+    {
+      "id": "protest_blockade",
+      "query": "CDMX (bloqueo OR marcha OR manifestación OR plantón)"
+    },
+    {
+      "id": "transport_strike",
+      "query": "CDMX (\"paro de transportistas\" OR \"paro de microbuses\")"
+    },
+    {
+      "id": "mass_event",
+      "query": "CDMX (partido OR concierto OR \"evento masivo\")"
+    },
+    {
+      "id": "homicide",
+      "query": "CDMX (homicidio OR asesinato OR feminicidio OR \"persona asesinada\")"
+    },
+    {
+      "id": "rape",
+      "query": "CDMX (\"violación sexual\" OR \"víctima de violación\" OR \"denuncia por violación\" OR \"agresión sexual\")"
+    }
+  ]
+}

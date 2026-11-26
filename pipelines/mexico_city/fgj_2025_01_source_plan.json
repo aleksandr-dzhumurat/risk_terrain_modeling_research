@@ -1,0 +1,27 @@
+{
+  "resources": [
+    {
+      "id": "35e87ce4-8e40-4de4-8dac-0b59645c13eb",
+      "role": "crime",
+      "representation": "cumulative",
+      "url": "https://archivo.datos.cdmx.gob.mx/FGJ/carpetas/carpetasFGJ_acumulado_2025_01.csv",
+      "ckan": {"base": "https://datos.cdmx.gob.mx"},
+      "catalog_url": "https://datos.cdmx.gob.mx/dataset/carpetas-de-investigacion-fgj-de-la-ciudad-de-mexico/resource/35e87ce4-8e40-4de4-8dac-0b59645c13eb",
+      "catalog_coverage_start": "2016-01-01",
+      "catalog_cutoff_inclusive": "2025-01-31",
+      "license": "CC-BY-4.0-ESP",
+      "encoding": "utf-8-sig",
+      "delimiter": ",",
+      "date_formats": {"open": "%Y-%m-%d", "event": "%Y-%m-%d"}
+    },
+    {
+      "id": "deb5c583-84e2-4e07-a706-1b3a0dbc99b0",
+      "role": "boundaries",
+      "url": "https://datos.cdmx.gob.mx/dataset/bae265a8-d1f6-4614-b399-4184bc93e027/resource/deb5c583-84e2-4e07-a706-1b3a0dbc99b0/download/deb5c583-84e2-4e07-a706-1b3a0dbc99b0.json",
+      "ckan": {"base": "https://datos.cdmx.gob.mx"},
+      "catalog_url": "https://datos.cdmx.gob.mx/dataset/alcaldias/resource/deb5c583-84e2-4e07-a706-1b3a0dbc99b0",
+      "source_state": "INEGI Marco Geoestadístico 2020",
+      "license": "CC-BY-4.0-ESP"
+    }
+  ]
+}

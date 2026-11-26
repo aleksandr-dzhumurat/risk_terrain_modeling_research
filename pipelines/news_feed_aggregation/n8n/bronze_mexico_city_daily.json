@@ -1,0 +1,248 @@
+{
+  "name": "Bronze · Mexico City · Daily 10:00 Belgrade",
+  "nodes": [
+    {
+      "id": "2a5261c4-b18e-534f-a7a1-d4a94e333b5b",
+      "name": "Daily 10 AM Belgrade",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 0 10 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "6eb669ee-b9c5-5130-a967-648b2a378f1f",
+      "name": "Manual run",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        220
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "ee8cde45-d451-551e-931c-5f49527c643f",
+      "name": "Prepare Mexico City",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        100
+      ],
+      "parameters": {
+        "jsCode": "const end = $now.setZone('America/Mexico_City').startOf('day');\nconst start = end.minus({days: 1});\nreturn [{json: {\n  city: 'mexico_city', started_at: $now.toUTC().toISO(),\n  start_date: start.toISODate(), end_date: end.toISODate(),\n  timezone: 'America/Mexico_City', schedule_timezone: 'Europe/Belgrade',\n  execution_id: String($execution.id),\n  run_id: 'n8n_' + $now.toUTC().toFormat(\"yyyyLLdd'T'HHmmssSSS'Z'\") + '_' + String($execution.id),\n  config_sha256: 'bd6a8b4f64a95fc8dd415744c704f003a5a30be5186c0edf1e19f82bdf32ae80', city_config: {\"name\": \"Ciudad de México, México\", \"country_code\": \"mx\", \"language\": \"es\", \"timezone\": \"America/Mexico_City\", \"bbox\": [-99.5, 19.0, -98.8, 19.8], \"queries_file\": \"queries_mexico_city.json\", \"silver_excluded_event_types\": [\"mass_event\"], \"default_boundary\": \"iztapalapa_osm_v1.geojson\", \"prompt_locale\": \"Mexico City; Spanish es-MX\", \"map\": {\"style\": \"mapbox/light-v11\", \"width\": 1280, \"height\": 900, \"legend_language\": \"en\", \"simplification_degrees\": 0.0001}, \"prompt_file\": \"prompts/mexico_city.txt\", \"center\": [-99.1332, 19.4326]},\n  queries: [{\"id\": \"shooting\", \"query\": \"CDMX (balacera OR disparos OR \\\"ataque armado\\\")\"}, {\"id\": \"assault\", \"query\": \"CDMX (agresión OR ataque OR riña OR pelea OR golpiza OR \\\"lesiones por golpes\\\" OR asalto OR \\\"robo con violencia\\\")\"}, {\"id\": \"robbery_street_transit\", \"query\": \"CDMX (\\\"asalto a peatón\\\" OR \\\"asalto a pasajeros\\\" OR \\\"asalto en transporte público\\\" OR \\\"robo con violencia a transeúnte\\\")\"}, {\"id\": \"robbery_vehicle\", \"query\": \"CDMX (\\\"robo de vehículo con violencia\\\" OR \\\"robo de auto a mano armada\\\" OR \\\"asalto a automovilista\\\")\"}, {\"id\": \"robbery_business\", \"query\": \"CDMX (\\\"asalto a comercio\\\" OR \\\"asalto a tienda\\\" OR \\\"robo con violencia a negocio\\\")\"}, {\"id\": \"extortion\", \"query\": \"CDMX (extorsión OR \\\"cobro de piso\\\")\"}, {\"id\": \"kidnapping\", \"query\": \"CDMX (secuestro OR \\\"secuestro exprés\\\" OR \\\"privación ilegal de la libertad\\\")\"}, {\"id\": \"organised_crime\", \"query\": \"CDMX (narcomenudeo OR \\\"enfrentamiento entre grupos\\\")\"}, {\"id\": \"riot_looting\", \"query\": \"CDMX (saqueo OR disturbios OR \\\"enfrentamiento con policías\\\")\"}, {\"id\": \"protest_blockade\", \"query\": \"CDMX (bloqueo OR marcha OR manifestación OR plantón)\"}, {\"id\": \"transport_strike\", \"query\": \"CDMX (\\\"paro de transportistas\\\" OR \\\"paro de microbuses\\\")\"}, {\"id\": \"mass_event\", \"query\": \"CDMX (partido OR concierto OR \\\"evento masivo\\\")\"}, {\"id\": \"homicide\", \"query\": \"CDMX (homicidio OR asesinato OR feminicidio OR \\\"persona asesinada\\\")\"}, {\"id\": \"rape\", \"query\": \"CDMX (\\\"violación sexual\\\" OR \\\"víctima de violación\\\" OR \\\"denuncia por violación\\\" OR \\\"agresión sexual\\\")\"}],\n  max_results: 20,\n  collection_key: 'mexico_city:' + start.toISODate() + ':' + end.toISODate() + ':bd6a8b4f64a95fc8dd415744c704f003a5a30be5186c0edf1e19f82bdf32ae80',\n}}];\n"
+      }
+    },
+    {
+      "id": "2ff3e51a-10cb-5f6c-ae5c-b1592192dc77",
+      "name": "Claim daily period",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        520,
+        100
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "with parameters as (select $1::jsonb as plan),\nclaimed as (\n insert into news_ops.collection_claims(city,collection_key,run_id,lease_until)\n select plan->>'city',plan->>'collection_key',plan->>'run_id',now()+interval '30 minutes'\n from parameters\n where not exists(select 1 from news_ops.runs r where r.city=plan->>'city' and r.layer='bronze'\n   and r.status='complete' and r.config->>'collection_key'=plan->>'collection_key')\n on conflict(city,collection_key) do update set run_id=excluded.run_id,lease_until=excluded.lease_until\n where news_ops.collection_claims.lease_until < now()\n returning city,collection_key,run_id\n)\nselect plan from parameters join claimed on claimed.run_id=plan->>'run_id';",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($json)] }}"
+        }
+      }
+    },
+    {
+      "id": "59e90ab1-6092-55d7-ae99-59d97ee06be8",
+      "name": "Search queries",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        100
+      ],
+      "parameters": {
+        "jsCode": "const plan = $input.first().json.plan;\nreturn plan.queries.map(q => ({json: {query_id: q.id, request: {\n  query: q.query, topic: 'news', start_date: plan.start_date, end_date: plan.end_date,\n  search_depth: 'basic', max_results: plan.max_results, include_answer: false,\n  include_raw_content: 'text', include_published_date: true, filter_by_published_date: true,\n  language: 'es', filter_by_language: true, include_usage: true, auto_parameters: false,\n}}}));\n"
+      }
+    },
+    {
+      "id": "78617dea-6a79-5855-8b25-39ddb2059b9a",
+      "name": "Tavily Search",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1040,
+        100
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.tavily.com/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.request) }}",
+        "options": {
+          "timeout": 90000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1000
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "52784411-2df2-580c-8906-0015c153712c",
+      "name": "Assemble Bronze",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        100
+      ],
+      "parameters": {
+        "jsCode": "const plan = $('Claim daily period').first().json.plan;\nconst queries = $('Search queries').all();\nconst responses = $input.all();\nconst finished = $now.toUTC().toISO();\nconst publications = [], outcomes = [], artifacts = [];\nfor (let index = 0; index < responses.length; index++) {\n  const query = queries[index].json;\n  const reply = responses[index].json;\n  const body = reply.body;\n  const code = Number(reply.statusCode || 0);\n  const success = code === 200 && body && Array.isArray(body.results) && !body.error && !body.detail\n    && body.results.every(r => r && typeof r.url === 'string' && /^https?:\\/\\//i.test(r.url));\n  const outcome = {query_id: query.query_id, status: success ? 'complete' : 'error',\n    http_status: code || null, n_results: success ? body.results.length : 0,\n    reported_credits: typeof body?.usage?.credits === 'number' ? body.usage.credits : null,\n    error: success ? null : (code ? 'tavily_http_or_response_error' : 'transport_error')};\n  outcomes.push(outcome);\n  artifacts.push({path: query.query_id + '/request.json', text: JSON.stringify(query.request)});\n  if (body !== undefined) artifacts.push({path: query.query_id + '/attempt_01.response.json', text: JSON.stringify(body)});\n  artifacts.push({path: query.query_id + '/outcome.json', text: JSON.stringify(outcome)});\n  if (!success) continue;\n  for (let rank = 0; rank < body.results.length; rank++) {\n    const result = body.results[rank];\n    // n8n's Code sandbox does not expose the browser URL global.\n    const hostname = result.url.replace(/^https?:\\/\\//i, '').split(/[/?#]/, 1)[0]\n      .split('@').pop().replace(/:\\d+$/, '');\n    const rawDate = typeof result.published_date === 'string' ? result.published_date : null;\n    // Missing date/timezone is NULL; do not invent a publication clock.\n    const dated = rawDate && /(?:Z|[+-]\\d{2}:?\\d{2}|GMT|UTC)\\s*$/i.test(rawDate) && !Number.isNaN(Date.parse(rawDate));\n    const name = typeof result.source_name === 'string' ? result.source_name : (typeof result.publisher === 'string' ? result.publisher : null);\n    publications.push({query_id: query.query_id, rank: rank + 1, source_url: result.url,\n      source_domain: hostname.toLowerCase().replace(/^www\\./, ''), source_name: name,\n      published_at_raw: rawDate, published_at: dated ? new Date(rawDate).toISOString() : null,\n      ingested_at: finished, ingested_at_basis: 'recorded', payload: result});\n  }\n}\nconst complete = outcomes.length === plan.queries.length && outcomes.every(q => q.status === 'complete');\nconst config = {...plan, endpoint: 'https://api.tavily.com/search', origin: 'n8n',\n  requested_window: {depth_days: 1, start_date: plan.start_date, end_date: plan.end_date,\n    timezone: plan.timezone, interval: '[start_date, end_date)'},\n  query_ids: plan.queries.map(q => q.id)};\nconst manifest = {layer: 'bronze', city: plan.city, run_id: plan.run_id,\n  status: complete ? 'complete' : 'partial', finished_at: finished, queries: outcomes,\n  n_unique_urls: new Set(publications.map(p => p.source_url)).size,\n  n_results: publications.length, n_queries: outcomes.length,\n  reported_success_credits: outcomes.reduce((sum,q) => sum + (q.reported_credits || 0), 0),\n  storage_format: 'n8n_json_v1', n8n_execution_id: plan.execution_id};\nartifacts.push({path: 'run.json', text: JSON.stringify(config)});\nartifacts.push({path: 'manifest.json', text: JSON.stringify(manifest)});\nreturn [{json: {city:plan.city, run_id:plan.run_id, collection_key:plan.collection_key,\n  city_config:plan.city_config, config, manifest, publications, artifacts}}];\n"
+      }
+    },
+    {
+      "id": "9716ea94-c777-5098-9388-724844eb41a7",
+      "name": "Publish Bronze to Neon",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        1560,
+        100
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select news_ops.publish_daily_bronze($1::jsonb) as result;",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($json)] }}"
+        }
+      }
+    },
+    {
+      "id": "c0fb9497-bb98-5a61-b3dd-b1b92fddb3f7",
+      "name": "Bronze workflow notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        260,
+        -300
+      ],
+      "parameters": {
+        "content": "## Mexico City · Bronze\nDaily 10:00 Europe/Belgrade (DST-aware).\nPrevious completed calendar day in America/Mexico_City.\n14 Tavily Search queries; max 20 results/query; no automatic retry.\nNeon claim/period dedup before paid calls; atomic publication of runs, publications and artifacts.\nRequires SQL migrations 001–004, Postgres credential and Header Auth: Authorization = Bearer <Tavily key>.\nCredentials are not included in this export. Publish only after configuring them.",
+        "height": 260,
+        "width": 700
+      }
+    }
+  ],
+  "connections": {
+    "Daily 10 AM Belgrade": {
+      "main": [
+        [
+          {
+            "node": "Prepare Mexico City",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual run": {
+      "main": [
+        [
+          {
+            "node": "Prepare Mexico City",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Mexico City": {
+      "main": [
+        [
+          {
+            "node": "Claim daily period",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim daily period": {
+      "main": [
+        [
+          {
+            "node": "Search queries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search queries": {
+      "main": [
+        [
+          {
+            "node": "Tavily Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tavily Search": {
+      "main": [
+        [
+          {
+            "node": "Assemble Bronze",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assemble Bronze": {
+      "main": [
+        [
+          {
+            "node": "Publish Bronze to Neon",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Belgrade",
+    "executionTimeout": 1500,
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all"
+  },
+  "active": false,
+  "pinData": {}
+}

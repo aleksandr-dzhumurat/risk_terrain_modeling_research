@@ -13,8 +13,9 @@ crime_data_order/
 ├── pipelines/
 │   ├── chicago/       # Public-data ETL, Socrata reloads, versioned Silver/Gold snapshots
 │   ├── lima/          # SIDPOL ETL, OSM context, and map generation
+│   ├── mexico_city/   # Offline-first FGJ ingest, audit, geography, and feature building
 │   └── trajectories/  # Porto/Beijing ETL, road graphs and matching, training, inference
-├── research/chicago/  # Experiment runner, datasets, models, evaluation, and launch configs
+├── research/          # Chicago and Mexico City experiment runners, models, and evaluation
 ├── crime_h3/          # Lima H3 panels and graphs, LightGBM, ST-GNN, and ST-SHN models
 ├── ops/               # VM setup, data and bundle deployment, and trajectory training queues
 ├── tools/             # Standalone utilities (PDF-to-Markdown conversion)
@@ -36,6 +37,7 @@ crime_data_order/
 | --- | --- |
 | `data/lima/` | SIDPOL and OSM `bronze/`, `silver/`, and `gold/` layers; H3 model artifacts in `h3/` |
 | `data/chicago/` | Crime, mobility, and POI snapshots; pinned Silver/Gold under `versions/`, experiment outputs under `results/` and `reports/` |
+| `data/mexico_city/` | CDMX FGJ snapshots, audited Silver/Gold and research versions, results and reports (created on first run) |
 | `data/trajectories/` | Porto and Beijing layers under `versions/`, chronological split manifests and ID lists under `holdout/`, plus runs, inference outputs, and pulled logs |
 
 Lima's `pipelines/lima/` prepares data and maps; `crime_h3/` handles feature building, training, and
@@ -54,6 +56,7 @@ Run these from the repository root. The former root wrappers are no longer suppo
 | Run Chicago experiments | `uv run -m research.chicago.main` (also `research.chicago.graph`, `research.chicago.geo`, and `research.chicago.street`) |
 | Build Lima data or generate a map | `uv run -m pipelines.lima.sidpol`, `uv run -m pipelines.lima.map` |
 | Run Lima H3 experiments | `uv run -m crime_h3.run` |
+| Audit, build, or benchmark Mexico City data | `uv run -m pipelines.mexico_city.etl`, `uv run -m research.mexico_city.main` (see the [CDMX offline runbook](pipelines/mexico_city/README.md); no real data downloaded) |
 | Build or model taxi trajectories | `uv run -m pipelines.trajectories.etl` (see the [trajectory package guide](pipelines/trajectories/README.md) and [migration and run history](docs/trajectory_migration.md)) |
 | Manage VM runs or deploy data | `uv run -m ops.setup_cloud`, `uv run -m ops.deploy_data`, `uv run -m ops.deploy_trajectories`, or the Makefile targets |
 | Convert a PDF to Markdown | `uv run tools/pdf_to_md.py` |

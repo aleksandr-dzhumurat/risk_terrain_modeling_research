@@ -1,0 +1,57 @@
+{
+  "mexico_city": {
+    "name": "Ciudad de México, México",
+    "country_code": "mx",
+    "language": "es",
+    "timezone": "America/Mexico_City",
+    "bbox": [
+      -99.5,
+      19.0,
+      -98.8,
+      19.8
+    ],
+    "queries_file": "queries_mexico_city.json",
+    "silver_excluded_event_types": ["mass_event"],
+    "default_boundary": "iztapalapa_osm_v1.geojson",
+    "prompt_locale": "Mexico City; Spanish es-MX",
+    "map": {
+      "style": "mapbox/light-v11",
+      "width": 1280,
+      "height": 900,
+      "legend_language": "en",
+      "simplification_degrees": 0.0001
+    },
+    "prompt_file": "prompts/mexico_city.txt",
+    "center": [
+      -99.1332,
+      19.4326
+    ]
+  },
+  "belgrade": {
+    "name": "Beograd, Srbija",
+    "country_code": "rs",
+    "language": "sr",
+    "timezone": "Europe/Belgrade",
+    "bbox": [
+      19.9,
+      44.3,
+      21.0,
+      45.1
+    ],
+    "queries_file": "queries_belgrade_serbia.json",
+    "default_boundary": null,
+    "prompt_locale": "Belgrade, Serbia; Serbian Latin and Cyrillic",
+    "map": {
+      "style": "mapbox/light-v11",
+      "width": 1280,
+      "height": 900,
+      "legend_language": "en",
+      "simplification_degrees": 0.0001
+    },
+    "prompt_file": "prompts/belgrade.txt",
+    "center": [
+      20.4489,
+      44.7866
+    ]
+  }
+}

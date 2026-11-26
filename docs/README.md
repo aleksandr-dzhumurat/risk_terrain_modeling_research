@@ -9,6 +9,8 @@
 |---|---|
 | [Chicago dataset](chicago_dataset_plan.md) | Crimes, mobility/OD, OSM, ETL и версии Silver/Gold |
 | [Chicago research](chicago_graph_research.md) | Архитектуры, протокол сравнений, статусы этапов и план H3 ↔ район ↔ OD |
+| [Toronto implementation plan](toronto_implementation_plan.md) | План TPS → Bronze/Silver/Gold, OSM, районного benchmark и проверки пригодности H3; реализация не начата |
+| [Mexico City implementation plan](mexico_city_implementation_plan.md) | План FGJ → Bronze/Silver/Gold, OSM, H3 benchmark и контроля по alcaldías; реализация не начата |
 | [Geo events](geo_events.md) | Точечный Gold, H3, привязки районов и границы интерпретации |
 | [Покрытие категорий H3](chicago_h3_category_coverage.md) | Train-only правила категориального скрининга |
 | [Lima research](lima_research.md) | SIDPOL/OSM, слои, ST-GNN/ST-SHN, диагностика и ограничения |
