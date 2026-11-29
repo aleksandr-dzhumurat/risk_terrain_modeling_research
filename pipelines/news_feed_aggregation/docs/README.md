@@ -78,6 +78,20 @@ uv run --extra observability -m pipelines.news_feed_aggregation.llm --city mexic
 при объединении разных конфигураций одного периода учитывайте пересечение публикаций.
 API-сбор и LLM не запускаются автоматически при изменении кода.
 
+Для локального сбора через Brave News Search добавьте `BRAVE_API_KEY` в
+корневой `.env` и передайте `--provider brave`. Тот же аргумент доступен
+в `backfill`. По умолчанию оба модуля используют Tavily.
+
+```bash
+uv run -m pipelines.news_feed_aggregation.collect --city mexico_city --provider brave --depth 1
+```
+
+Brave сохраняет результаты в том же формате Bronze и ведёт отдельный учёт
+собранных периодов. Окно `--depth/--date` передаётся как фильтр свежести
+Brave. Поле `page_age` может отражать дату изменения страницы, поэтому
+оно сохраняется в исходных данных, а `published_date` остаётся пустым.
+Для обогащения сниппетов полным текстом применяется Tavily Extract.
+
 ## Свежесть событий (prompt / validation v22)
 
 При извлечении и валидации исключаются события старше 12 календарных месяцев
@@ -235,6 +249,8 @@ uv run -m pipelines.news_feed_aggregation.backfill \
 
 Если хотя бы одной complete недели с текущей конфигурацией нет, `--manifest-only`
 завершится ошибкой и не начнёт сбор. `--dry-run` не создаёт manifest.
+Правая граница `--end-date` исключительная. Она может быть не позднее
+сегодняшней даты по часовому поясу города. Проверка действует и в `--dry-run`.
 
 `--all-bronze` выбирает доступные дедуплицированные complete runs, а не строго
 12 последних каталогов. Разные конфигурации поиска одного периода могут остаться
@@ -760,16 +776,16 @@ count_source)) / число токенов цитаты`. Порог `QUOTE_MIN_
 
 | Компонент | Текущая версия / источник |
 |---|---|
-| Промпт извлечения | `city_mentions_v22`; [Mexico City](prompts/mexico_city.txt), [Belgrade](prompts/belgrade.txt) |
-| Structured Outputs LLM | [extraction_schema.py](extraction_schema.py), `SCHEMA` |
-| Проверка геосущности | [geo_entities.py](geo_entities.py) |
-| Валидатор Silver | `city_validation_v22`; [validation.py](validation.py) |
-| Google Gold | `google_geocoding_gold_v8`; [geocode.py](geocode.py), [google_api.py](google_api.py) |
-| Geoapify Gold | `geoapify_geocoding_gold_v6`; [geoapify_api.py](geoapify_api.py) |
-| Правила имён/адресов | [place_quality.py](place_quality.py) |
-| Проверка alcaldía по полигонам | [geocode_districts.py](geocode_districts.py) |
-| Пакетные manifest | [silver_batch_manifest.py](silver_batch_manifest.py), [geocode_batch.py](geocode_batch.py) |
-| Городские параметры | [cities.json](cities.json): name, country_code, bbox, center, language, timezone |
+| Промпт извлечения | `city_mentions_v22`; [Mexico City](../prompts/mexico_city.txt), [Belgrade](../prompts/belgrade.txt) |
+| Structured Outputs LLM | [extraction_schema.py](../extraction_schema.py), `SCHEMA` |
+| Проверка геосущности | [geo_entities.py](../geo_entities.py) |
+| Валидатор Silver | `city_validation_v22`; [validation.py](../validation.py) |
+| Google Gold | `google_geocoding_gold_v8`; [geocode.py](../geocode.py), [google_api.py](../google_api.py) |
+| Geoapify Gold | `geoapify_geocoding_gold_v6`; [geoapify_api.py](../geoapify_api.py) |
+| Правила имён/адресов | [place_quality.py](../place_quality.py) |
+| Проверка alcaldía по полигонам | [geocode_districts.py](../geocode_districts.py) |
+| Пакетные manifest | [silver_batch_manifest.py](../silver_batch_manifest.py), [geocode_batch.py](../geocode_batch.py) |
+| Городские параметры | [cities.json](../cities.json): name, country_code, bbox, center, language, timezone |
 
 Gold содержит **упоминания из публикаций**, обогащённые геокодированием, а не уникальные
 подтверждённые происшествия. Несколько публикаций и дат могут ссылаться на один POI.
@@ -865,7 +881,7 @@ uv run -m pipelines.news_feed_aggregation.geocode_batch --city mexico_city --pro
 
 ### Structured-схема LLM → Silver
 
-Авторитетная JSON Schema — `SCHEMA` в [extraction_schema.py](extraction_schema.py).
+Авторитетная JSON Schema — `SCHEMA` в [extraction_schema.py](../extraction_schema.py).
 На уровнях корневого ответа, mention и geo_entity задано `additionalProperties: false`;
 все перечисленные поля обязательны для нового ответа LLM, nullable-поля передаются как
 `null`. Локальный валидатор отдельно поддерживает прежние ответы без `geo_entity`.
@@ -1092,7 +1108,7 @@ Google OVER_QUERY_LIMIT/OVER_DAILY_LIMIT/REQUEST_DENIED останавливаю
 ### Контракт Gold: строка, кандидат и геометрия
 
 На Gold нет отдельной полной provider JSON Schema, аналогичной LLM Structured Outputs:
-структуру формирует [geocode.py](geocode.py), проверки выполняются кодом и тестами.
+структуру формирует [geocode.py](../geocode.py), проверки выполняются кодом и тестами.
 Каждая строка `places.jsonl` содержит исходный mention (включая geo_entity, дату, quote,
 url), source_row_index/page_id/mention indices, geocoder/version и результат:
 
@@ -1260,14 +1276,14 @@ LLM-токенами и кредитами Tavily. Это не означает 
 
 Локальные доказательства:
 
-- [Реальный прогон v8 и сопоставление с v7](../../data/news_feed_aggregation/reports/geocode_batch_review/20261125T194906401465Z_adef18d0/report.md).
+- [Реальный прогон v8 и сопоставление с v7](../../../data/news_feed_aggregation/reports/geocode_batch_review/20261125T194906401465Z_adef18d0/report.md).
 
-- [Обзор v4](../../data/news_feed_aggregation/reports/geocode_batch_review/20261125T181433610625Z_416f7937/report.md).
-- [Регрессия Silver и аудит v5](../../data/news_feed_aggregation/reports/geocode_batch_review/20261125T184352300573Z_dc065b8e/report.md).
-- [Восстановление и аудит v6](../../data/news_feed_aggregation/reports/geocode_batch_review/20261125T190128675900Z_95a6218e/report.md).
-- [Аудит v7](../../data/news_feed_aggregation/reports/geocode_batch_review/20261125T190750444653Z_5942459e/report.md).
-- [Все 114 review: отчёт](../../data/news_feed_aggregation/reports/geocode_batch_review/20261125T190750444653Z_5942459e/needs_review_audit/report.md), [cases.csv](../../data/news_feed_aggregation/reports/geocode_batch_review/20261125T190750444653Z_5942459e/needs_review_audit/cases.csv).
-- [Диагностика классификатора v8 без API](../../data/news_feed_aggregation/reports/geocode_batch_review/20261125T190750444653Z_5942459e/classifier_v8_offline.json).
+- [Обзор v4](../../../data/news_feed_aggregation/reports/geocode_batch_review/20261125T181433610625Z_416f7937/report.md).
+- [Регрессия Silver и аудит v5](../../../data/news_feed_aggregation/reports/geocode_batch_review/20261125T184352300573Z_dc065b8e/report.md).
+- [Восстановление и аудит v6](../../../data/news_feed_aggregation/reports/geocode_batch_review/20261125T190128675900Z_95a6218e/report.md).
+- [Аудит v7](../../../data/news_feed_aggregation/reports/geocode_batch_review/20261125T190750444653Z_5942459e/report.md).
+- [Все 114 review: отчёт](../../../data/news_feed_aggregation/reports/geocode_batch_review/20261125T190750444653Z_5942459e/needs_review_audit/report.md), [cases.csv](../../../data/news_feed_aggregation/reports/geocode_batch_review/20261125T190750444653Z_5942459e/needs_review_audit/cases.csv).
+- [Диагностика классификатора v8 без API](../../../data/news_feed_aggregation/reports/geocode_batch_review/20261125T190750444653Z_5942459e/classifier_v8_offline.json).
 
 Артефакты data могут отсутствовать в Git; ссылки работают при наличии локальных snapshots.
 Условия хранения/отображения Google: [Geocoding policies](https://developers.google.com/maps/documentation/geocoding/policies),
@@ -1478,7 +1494,7 @@ uv run -m pipelines.news_feed_aggregation.generate_map --city belgrade --static 
 9 неподтверждённых дат, по 4 несовпадения date_evidence, места и доказательства типа
 события, по одному отсутствующему date_evidence и несовпадению quote.
 
-Подробности исходной проверки: [локальный отчёт](../../data/news_feed_aggregation/reports/langsmith_review/20261125/report.md).
+Подробности исходной проверки: [локальный отчёт](../../../data/news_feed_aggregation/reports/langsmith_review/20261125/report.md).
 Серия израсходовала 475 982 токена; сумма округлённых стоимостей в LangSmith —
 около $0.20, это не сверка со счётом Azure. **Это показатели до исправлений**:
 улучшение качества и экономию на реальном повторном прогоне ещё нужно измерить.
@@ -1730,7 +1746,7 @@ views для роли n8n при необходимости.
 publisher HTML содержит datePublished=2026-09-08T13:44:59.877Z, тогда как Tavily Extract
 вернул 25 ноября. Из 26 N+ записей с датой Extract у 24 время близко к fetched_at минус
 6 часов; это подозрение на fallback провайдера, не доказательство его реализации.
-[Подробный аудит](../../data/news_feed_aggregation/reports/publication_date_audit/20261125/report.md).
+[Подробный аудит](../../../data/news_feed_aggregation/reports/publication_date_audit/20261125/report.md).
 Политика выбора даты пока не изменена этим обновлением таксономии: конфликтные
 publication timestamps и относительные даты событий остаются отдельной задачей.
 # Publication date policy
@@ -1811,6 +1827,20 @@ payload, существующий `event_date date` допускает NULL. М�
 `other_not_relevant`. Старые ответы без поля читаются с `null`, причина не выдумывается.
 Новая версия промпта требует нового LLM-ответа; локальная перевалидация старого ответа
 не добавит отсутствующую причину.
+
+### Примеры `not_relevant` из Brave Silver
+
+Метки ниже взяты из прогона CDMX за 1–8 июня 2026 года
+(`20261127T080209584773Z_286fd7c2`).
+
+- `outside_city` — сообщение о задержаниях и пострадавших полицейских в
+  Уискилукане, штат Мехико. [Heraldo del Estado de México](https://hgrupoeditorial.com/disturbios-en-conalep-huixquilucan-dejan-detenidos-y-policias-lesionados)
+- `aggregate_statistics` — обзор вымогательства и его экономических последствий
+  в Мексике. [Sin Más](https://sinmas.org/post/el-cobro-de-piso-en-m%C3%A9xico-extorsi%C3%B3n-crisis-econ%C3%B3mica-y-afectaciones-a-la-canasta-b%C3%A1sica)
+- `non_event_content` — юридический справочник о встречающемся в поиске термине
+  «похищение с целью вымогательства». [Grimaldi & Briganti](https://grimaldibriganti.com/guias/secuestro-extorsivo)
+- `other_not_relevant` — анонс планируемого шествия и перекрытий в CDMX на 11 июня.
+  Это сохранённая метка модели для этой публикации. [El Universal](https://eluniversal.com.mx/nacion/alistan-mega-marcha-para-inauguracion-del-mundial-en-cdmx-este-11-de-junio-conoce-los-detalles-y-cierres-viales)
 
 ## Исправления по ревью LangSmith (validation v14)
 
@@ -1926,7 +1956,10 @@ del Mole. Принято 225 вместо 215, ранее принятых уп�
 
 
 
-## Интерактивная карта новостей San Andreas
+## Интерактивная карта City Crime Radar
+
+Сборку, проверку мобильной версии и публикацию на сервере см. в
+[инструкции по деплою City Crime Radar](deployment.md#5-повторить-релиз-адаптивной-карты-от-27-ноября-2026).
 
 Отдельный exporter webapp создаёт автономный HTML с локальной OSM-геометрией,
 панорамированием, масштабированием и карточкой при наведении/нажатии.
@@ -1941,7 +1974,10 @@ uv run open data/news_feed_aggregation/maps/mexico_city/20261126T155049629200Z_6
 ```
 
 Чтобы пересобрать карту с тем же Gold-манифестом и локальной OSM-подложкой,
-укажите новый каталог `--out`:
+укажите новый каталог `--out`. В чистом клоне входные файлы нужно подключить
+отдельно: `data/news_feed_aggregation/maps/inputs/` не хранится в Git.
+Для карты Мехико положите туда `mexico_city_districts.json` (границы районов)
+или укажите путь к нему через `--districts`:
 
 ```bash
 uv run -m pipelines.news_feed_aggregation.webapp.build_news_interactive \
@@ -1954,7 +1990,7 @@ uv run -m pipelines.news_feed_aggregation.webapp.build_news_interactive \
 Откройте `index.html` в каталоге `--out`. Сервер, интернет, токены и внешние
 JS-библиотеки при просмотре не нужны. По умолчанию карточки на английском:
 проверенные переводы и пересказы цитат лежат в
-`data/news_feed_aggregation/maps/inputs/news_descriptions_en.json` (ключ — исходная цитата; файл не хранится в Git). Для нового пакета
+`data/news_feed_aggregation/maps/inputs/news_descriptions_en.json` (ключ — исходная цитата). Для нового пакета
 неизвестные цитаты нужно перевести и добавить туда либо передать свой JSON через
 --translations. Exporter не вызывает LLM и останавливается при отсутствии перевода.
 Чтобы собрать HTML без перевода, добавьте `--source-quotes`: в карточках будут
@@ -1992,8 +2028,8 @@ Tamaulipas 1110/Infonavit и Puebla. Этот промпт не подключа
 
 Проверен Gold batch `20261126T090956476838Z_5bf5de06`; кейсы сопоставлены с
 LangSmith по `query_id` и `source_silver_run_id`. Подробные артефакты:
-[отчёт](../../data/news_feed_aggregation/reports/geocode_batch_review/20261126T090956476838Z_5bf5de06/report.md),
-[кейсы и кандидаты](../../data/news_feed_aggregation/reports/geocode_batch_review/20261126T090956476838Z_5bf5de06/crime_cases.json).
+[отчёт](../../../data/news_feed_aggregation/reports/geocode_batch_review/20261126T090956476838Z_5bf5de06/report.md),
+[кейсы и кандидаты](../../../data/news_feed_aggregation/reports/geocode_batch_review/20261126T090956476838Z_5bf5de06/crime_cases.json).
 
 В проверенных provider spans Google ответил `status=ok` и вернул кандидатов.
 `needs_review` / `ambiguous` выставлены последующим сопоставлением. Это не сбой
@@ -2078,7 +2114,7 @@ Puebla должен исчезнуть из локальных событий, I
 Проверка сохранённых stop-ответов v23 без API приняла 50 вместо 47 mentions,
 включая shooting/Ermita. Это проверка валидатора, не результат нового prompt v24
 и не оценка фактической точности. Отчёт:
-[v24_fix_offline_check.json](../../data/news_feed_aggregation/reports/geocode_batch_review/20261126T094821273571Z_66169a65/v24_fix_offline_check.json).
+[v24_fix_offline_check.json](../../../data/news_feed_aggregation/reports/geocode_batch_review/20261126T094821273571Z_66169a65/v24_fix_offline_check.json).
 Исходные snapshots не менялись.
 
 Для нового полного прогона: LLM с исходным --bronze-batch-manifest → готовая
@@ -2205,6 +2241,6 @@ needs_review с причиной osm_google_location_conflict. Нахожден�
 На закреплённом Silver из 52 mentions офлайн найдено 13 однозначных подсказок,
 все для mass_event; криминальные случаи остаются unresolved. Это проверка
 OSM-кандидатов, не улучшение ответа Google: платный Google-прогон не выполнялся.
-[Подсказки и причины отказа](../../data/news_feed_aggregation/reports/osm_prefilter/mexico_city/v1/offline_hints.json).
+[Подсказки и причины отказа](../../../data/news_feed_aggregation/reports/osm_prefilter/mexico_city/v1/offline_hints.json).
 Индексирование использует C++ KeyFilter(name) до Python callbacks; координаты
 неименованных дорожных узлов всё равно доступны для проверки общих узлов.

@@ -70,7 +70,8 @@ def parse_bronze_pages(folder, manifest, files, reference_date, read_results):
             text = text if isinstance(text, str) else ''
             kind = 'raw_content' if text == full and text.strip() else 'content'
             ref = {'file': rel, 'rank': row['rank']}
-            page = pages.setdefault(url, {'url': url, 'published_date_source': 'tavily_search', 'references': [], 'text': '', 'text_kind': 'content', 'reference_date': reference_date})
+            date_source = 'brave_search' if row.get('provider') == 'brave' else 'tavily_search'
+            page = pages.setdefault(url, {'url': url, 'published_date_source': date_source, 'references': [], 'text': '', 'text_kind': 'content', 'reference_date': reference_date})
             page['references'].append(ref)
             # Prefer full text over search fragments, then the longest representation.
             if (kind == 'raw_content', len(text)) > (page['text_kind'] == 'raw_content', len(page['text'])):
@@ -278,6 +279,7 @@ def extract_latest(client, bronze_root, silver_root, *, limit=None, force=False,
     for page_id, record in enrichment_records.items():
         write_json(out / f'{page_id}.enrichment.json', record)
     rows = []
+    stopped_on_provider_failure = False
     print(f'Bronze: {bronze}', flush=True)
     if force:
         print('FORCE: creating a new Silver run; LLM requests will be repeated.', flush=True)
@@ -392,8 +394,11 @@ def extract_latest(client, bronze_root, silver_root, *, limit=None, force=False,
             print(f'  validation: {row["validation_error"]}', flush=True)
         if row.get('error_message'):
             print(row['error_message'], flush=True)
-        # Stop on provider/network failure; avoid paying for repeated invalid configuration.
-        if row.get('reason') == 'LLMError' and row.get('provider_code') != 'content_filter':
+        if row.get('provider_code') == 'read_timeout':
+            print(f'  Skipping page {page_id} after LLM read timeout.', flush=True)
+        # Stop on provider failures that cannot be handled by skipping one article.
+        if row.get('reason') == 'LLMError' and row.get('provider_code') not in {'content_filter', 'read_timeout'}:
+            stopped_on_provider_failure = True
             break
     with (out / 'mentions.jsonl').open('x', encoding='utf-8') as f:
         for row in rows:
@@ -443,6 +448,6 @@ def extract_latest(client, bronze_root, silver_root, *, limit=None, force=False,
                                       'validation_version': VALIDATION_VERSION,
                                       'finished_at': datetime.now(UTC).isoformat()})
     print(f'Silver JSON: {out}')
-    if stop_on_provider_failure and rows and rows[-1].get('reason') == 'LLMError' and rows[-1].get('provider_code') != 'content_filter':
+    if stop_on_provider_failure and stopped_on_provider_failure:
         raise LLMError('Batch stopped after provider failure; partial Silver was saved.')
     return 0 if complete else 1

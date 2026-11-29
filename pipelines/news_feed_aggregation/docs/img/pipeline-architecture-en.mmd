@@ -1,0 +1,29 @@
+flowchart TD
+    CFG["City configuration"] --> SEARCH
+    SEARCH["Tavily Search"] --> B
+    CFG -.-> BRAVE["Brave News Search (alternative)"] -.-> B
+    B["Bronze: raw results and settings"] --> BB
+    BB["Bronze manifest: pinned weeks"] --> TEXT
+    TEXT["Prepare article text"] --> LLM
+    TEXT -.-> EXTRACT["Tavily Extract: enrich text"] -.-> LLM
+    LLM["Azure OpenAI LLM: strict JSON"] --> CHECK
+    CHECK["Validate quotes, types, dates and places"] --> S
+    S["Silver: mentions and rejection reasons"] --> SB
+    SB["Silver batch manifest"] --> GEO
+    GEO["Google / Geoapify: check candidates"] --> G
+    G["Gold: coordinates, precision and status"] --> GB
+    GB["Gold batch manifest"] --> MAP
+    OSM["Geofabrik: OpenStreetMap snapshot"] --> BASE["Cached basemap geometry"] --> MAP
+    OSM -.-> IDX["Optional OSM search index"] -.-> GEO
+    EN["English descriptions from source quotes"] --> MAP
+    MAP["Static and interactive maps"]
+    LLM -.-> OBS["LangSmith"]
+    GEO -.-> OBS
+    classDef tavily fill:#DDF5EA,stroke:#23836B,color:#123D32,stroke-width:2px
+    classDef azure fill:#E9DBFF,stroke:#7041AF,color:#38205F,stroke-width:2px
+    classDef geocoding fill:#FFE8CC,stroke:#B65C20,color:#633410,stroke-width:2px
+    classDef langsmith fill:#FCE0E0,stroke:#B73535,color:#681C1C,stroke-width:2px
+    class SEARCH,EXTRACT tavily
+    class LLM azure
+    class GEO geocoding
+    class OBS langsmith

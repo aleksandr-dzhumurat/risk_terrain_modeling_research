@@ -1,0 +1,22 @@
+flowchart LR
+    subgraph P["Prompt or model"]
+        direction LR
+        B["Pinned Bronze batch"] --> S["Extract in Silver"]
+    end
+    subgraph V["Validation rules"]
+        direction LR
+        R["Saved LLM responses and texts"] --> C["Validate in Silver"]
+    end
+    subgraph G["Geocoding rules"]
+        direction LR
+        SS["Pinned Silver batch"] --> GG["Geocode in Gold"]
+    end
+
+    classDef extract fill:#e9dbff,stroke:#7041af,color:#38205f
+    classDef validate fill:#ddf5ea,stroke:#23836b,color:#123d32
+    classDef geocode fill:#ffe8cc,stroke:#b65c20,color:#633410
+    class S extract
+    class C validate
+    class GG geocode
+
+    %% If Silver changes, rerun Gold and rebuild the map.

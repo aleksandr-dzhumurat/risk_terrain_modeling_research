@@ -1,0 +1,22 @@
+flowchart LR
+    subgraph P["Промпт или модель"]
+        direction LR
+        B["Закреплённый Bronze"] --> S["Извлечение в Silver"]
+    end
+    subgraph V["Правила валидации"]
+        direction LR
+        R["Ответы LLM и тексты"] --> C["Проверка в Silver"]
+    end
+    subgraph G["Правила геокодинга"]
+        direction LR
+        SS["Закреплённый Silver"] --> GG["Геокодинг в Gold"]
+    end
+
+    classDef extract fill:#e9dbff,stroke:#7041af,color:#38205f
+    classDef validate fill:#ddf5ea,stroke:#23836b,color:#123d32
+    classDef geocode fill:#ffe8cc,stroke:#b65c20,color:#633410
+    class S extract
+    class C validate
+    class GG geocode
+
+    %% Если Silver меняется, пересчитываем Gold и обновляем карту.

@@ -1,4 +1,4 @@
-"""Collect Tavily news searches into a new local Bronze run. No import-time I/O."""
+"""Collect news searches into a new local Bronze run. No import-time I/O."""
 
 from __future__ import annotations
 from .cities import CITIES
@@ -17,6 +17,8 @@ from zoneinfo import ZoneInfo
 
 import requests
 from dotenv import load_dotenv
+
+from . import brave_api
 
 ROOT = Path(__file__).resolve().parents[2]
 ENDPOINT = 'https://api.tavily.com/search'
@@ -52,9 +54,12 @@ def timestamp():
 def requested_window(depth, end_date, timezone, now):
     if type(depth) is not int or depth < 1:
         raise ValueError('--depth must be a positive number of days')
-    end = date.fromisoformat(end_date) if end_date else now.astimezone(ZoneInfo(timezone)).date()
+    today = now.astimezone(ZoneInfo(timezone)).date()
+    end = date.fromisoformat(end_date) if end_date else today
     if end_date and end.isoformat() != end_date:
         raise ValueError('--date must have format YYYY-MM-DD')
+    if end > today:
+        raise ValueError(f'Exclusive end date {end} is in the future in {timezone} (today is {today}).')
     start = end - timedelta(days=depth)
     return {'depth_days': depth, 'start_date': start.isoformat(), 'end_date': end.isoformat(),
             'timezone': timezone, 'interval': '[start_date, end_date)',
@@ -115,14 +120,17 @@ def read_config(path):
     return config, raw
 
 
-def fetch(session, payload, folder, *, attempts, timeout):
+def fetch(session, payload, folder, *, attempts, timeout, provider='tavily'):
     """Persist every HTTP attempt before validation. Never persist auth headers."""
     for attempt in range(1, attempts + 1):
         prefix = f'attempt_{attempt:02d}'
         record = {'attempt': attempt, 'started_at': timestamp()}
         response = None
         try:
-            response = session.post(ENDPOINT, json=payload, timeout=(10, timeout), allow_redirects=False)
+            if provider == 'brave':
+                response = session.get(brave_api.ENDPOINT, params=payload, timeout=(10, timeout), allow_redirects=False)
+            else:
+                response = session.post(ENDPOINT, json=payload, timeout=(10, timeout), allow_redirects=False)
         except requests.RequestException as exc:
             # Exception strings can contain request details; retain only the type.
             record.update(error_type=type(exc).__name__, finished_at=timestamp())
@@ -148,7 +156,7 @@ def fetch(session, payload, folder, *, attempts, timeout):
                         or any(not isinstance(r, dict) or not isinstance(r.get('url'), str)
                                or not r['url'].strip() for r in data['results'])):
                     return None, {'error': 'invalid_search_response'}
-                return data, None
+                return (brave_api.normalize_response(data) if provider == 'brave' else data), None
             if response.status_code not in (408, 429, 500, 502, 503, 504):
                 return None, {'error': 'http_error', 'status_code': response.status_code}
             if attempt == attempts:
@@ -166,6 +174,8 @@ def fetch(session, payload, folder, *, attempts, timeout):
 def collect(args):
     now = datetime.now(UTC)
     config, raw_config = read_config(args.config)
+    provider = getattr(args, 'provider', 'tavily')
+    endpoint = brave_api.ENDPOINT if provider == 'brave' else ENDPOINT
     window = requested_window(getattr(args, 'depth', 7), getattr(args, 'date', None), config['timezone'], now)
     if args.query_id:
         requested = set(args.query_id)
@@ -177,27 +187,33 @@ def collect(args):
     fingerprint = {'city': config['city'], 'start_date': window['start_date'],
                    'end_date': window['end_date'], 'config_sha256': hashlib.sha256(raw_config).hexdigest(),
                    'query_ids': sorted(q['id'] for q in queries), 'max_results': args.max_results}
+    # Keep existing Tavily snapshots reusable and give Brave its own collection identity.
+    if provider == 'brave':
+        fingerprint['provider'] = provider
     if skip_matching_collection(args.out, fingerprint):
         return 0
-    api_key = os.environ.get('TAVILY_API_KEY', '').strip()
-    if not api_key:
-        raise ValueError('TAVILY_API_KEY is missing or empty. Set it in the environment '
-                         'or in the repository .env file: TAVILY_API_KEY=your-key')
+    if provider == 'brave':
+        auth_headers = brave_api.auth_headers()
+    else:
+        api_key = os.environ.get('TAVILY_API_KEY', '').strip()
+        if not api_key:
+            raise ValueError('TAVILY_API_KEY is missing or empty. Set it in the environment '
+                             'or in the repository .env file: TAVILY_API_KEY=your-key')
+        auth_headers = {'Authorization': f'Bearer {api_key}'}
     now = datetime.now(UTC)
     run_id = now.strftime('%Y%m%dT%H%M%S%fZ') + '_' + uuid.uuid4().hex[:8]
     run = args.out / run_id
     run.mkdir(parents=True, exist_ok=False)
     (run / 'queries.config.json').write_bytes(raw_config)
     spec = dict(run_id=run_id, city=config['city'], started_at=now.isoformat(),
-                config_sha256=hashlib.sha256(raw_config).hexdigest(), endpoint=ENDPOINT,
+                config_sha256=hashlib.sha256(raw_config).hexdigest(), endpoint=endpoint, provider=provider,
                 requested_window=window, collection_fingerprint=fingerprint,
                 query_ids=[q['id'] for q in queries], max_results=args.max_results,
                 attempts=args.attempts, timeout_seconds=args.timeout)
     write_json(run / 'run.json', spec)
     outcomes, unique = [], {}
     with requests.Session() as session:
-        session.headers.update(Authorization=f'Bearer {api_key}',
-                               **{'User-Agent': 'crime-data-order/news-bronze/0.1'})
+        session.headers.update(auth_headers, **{'User-Agent': 'crime-data-order/news-bronze/0.1'})
         for query in queries:
             folder = run / query['id']
             folder.mkdir()
@@ -208,9 +224,14 @@ def collect(args):
                            include_usage=True, auto_parameters=False)
             if config.get('language'):
                 payload.update(language=config['language'], filter_by_language=True)
-            write_json(folder / 'request.json', {'endpoint': ENDPOINT, 'body': payload,
-                                                'created_at': timestamp()})
-            data, error = fetch(session, payload, folder, attempts=args.attempts, timeout=args.timeout)
+            if provider == 'brave':
+                payload = brave_api.search_params(query['query'], config, window, args.max_results)
+                request = {'method': 'GET', 'params': payload}
+            else:
+                request = {'body': payload}
+            write_json(folder / 'request.json', {'endpoint': endpoint, **request, 'created_at': timestamp()})
+            data, error = fetch(session, payload, folder, attempts=args.attempts, timeout=args.timeout,
+                                provider=provider)
             if error:
                 result = dict(query_id=query['id'], status='error', **error)
             else:
@@ -227,6 +248,8 @@ def collect(args):
                         # Preserve every result occurrence and its original provider fields.
                         row = {'run_id': run_id, 'query_id': query['id'], 'rank': rank,
                                'ingested_at': ingested_at, 'result': item}
+                        if provider == 'brave':
+                            row['provider'] = provider
                         f.write(json.dumps(row, ensure_ascii=False) + '\n')
                         url = item['url']
                         article = unique.setdefault(url, {'url': url, 'references': []})
@@ -243,7 +266,7 @@ def collect(args):
     complete = len(outcomes) == len(queries) and all(r['status'] == 'complete' for r in outcomes)
     write_json(run / 'manifest.json', dict(
         status='complete' if complete else 'partial', finished_at=timestamp(),
-        run_id=run_id, queries=outcomes, n_unique_urls=len(unique),
+        run_id=run_id, provider=provider, queries=outcomes, n_unique_urls=len(unique),
         not_attempted=[q['id'] for q in queries if q['id'] not in {r['query_id'] for r in outcomes}],
         reported_success_credits=sum(r.get('reported_credits') or 0 for r in outcomes),
         unknown_usage_queries=[r['query_id'] for r in outcomes if r.get('reported_credits') is None],
@@ -256,6 +279,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--city', choices=CITIES)
     parser.add_argument('--config', type=Path)
+    parser.add_argument('--provider', choices=('tavily', 'brave'), default='tavily')
     parser.add_argument('--depth', type=int, default=7, help='Number of days before --date (default: 7)')
     parser.add_argument('--date', help='Exclusive end date YYYY-MM-DD (default: today in city timezone)')
     parser.add_argument('--env-file', type=Path, default=ROOT / '.env',

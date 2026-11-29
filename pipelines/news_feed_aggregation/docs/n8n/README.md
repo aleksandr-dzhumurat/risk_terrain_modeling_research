@@ -30,7 +30,7 @@ artifacts under `data/news_feed_aggregation/silver/mexico_city/`.
 
 # GitHub Actions deployment
 
-The [Bronze workflow](../../../.github/workflows/bronze-n8n.yml) checks the
+The [Bronze workflow](../../../../.github/workflows/bronze-n8n.yml) checks the
 news-feed tests and verifies that the checked-in n8n export matches the generator.
 After changing the Bronze sources, regenerate the export from the repository root:
 

@@ -58,7 +58,7 @@ class LLMClient:
                 return self._request_once(method, route, **kwargs)
             except LLMError as exc:
                 retryable = (exc.status_code in RETRY_HTTP_STATUSES
-                             or exc.provider_code == 'transport_error')
+                             or exc.provider_code in {'transport_error', 'read_timeout'})
                 if (not retryable or exc.provider_code == 'content_filter'
                         or attempt == MAX_REQUEST_ATTEMPTS):
                     raise
@@ -72,6 +72,8 @@ class LLMClient:
         try:
             response = self.session.request(method, self.base + route, timeout=(10, self.timeout),
                                             allow_redirects=False, **kwargs)
+        except requests.ReadTimeout:
+            raise LLMError('LLM transport failed (ReadTimeout)', provider_code='read_timeout') from None
         except requests.RequestException as exc:
             raise LLMError(f'LLM transport failed ({type(exc).__name__})',
                            provider_code='transport_error') from None

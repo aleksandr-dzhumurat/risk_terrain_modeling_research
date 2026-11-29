@@ -10,7 +10,7 @@
 uv sync --extra observability
 ```
 
-В корневой `.env` (пример без секретов — [.env.example](.env.example)):
+В корневой `.env` (пример без секретов — [.env.example](../.env.example)):
 
 ```dotenv
 LANGSMITH_TRACING=true
