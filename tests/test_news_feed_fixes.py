@@ -69,6 +69,26 @@ class FixTests(unittest.TestCase):
             self.assertFalse(record['cache_hit']);self.assertTrue(cached['cache_hit'])
             session.return_value.__enter__.return_value.post.assert_called_once()
 
+    def test_silver_only_enriches_nonempty_search_snippets(self):
+        pages = [
+            {'url': 'https://example.org/snippet', 'text_kind': 'content', 'text': 'News snippet',
+             'published_date': '2026-11-25T00:00:00Z'},
+            {'url': 'https://example.org/body', 'text_kind': 'raw_content', 'text': 'Full article body'},
+            {'url': 'https://example.org/empty', 'text_kind': 'content', 'text': ' '},
+        ]
+        for page in pages:
+            page.update(references=[], reference_date='2026-11-25T00:00:00Z')
+        client = Mock(model='fixture')
+        client.chat.return_value = answer()
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()), \
+                patch('pipelines.news_feed_aggregation.extract.enrich_page',
+                      return_value=(pages[0], {'status': 'ok'})) as enrich:
+            root = Path(tmp)
+            extract_latest(client, root, root / 'silver', enrich_pages=True,
+                           bronze_snapshot=(root / 'bronze', {}, pages))
+        enrich.assert_called_once()
+        self.assertEqual(enrich.call_args.args[0]['url'], pages[0]['url'])
+
     def test_schema_is_sent_without_paid_retry(self):
         with patch.dict('os.environ',{'OPENAI_API_KEY':'fixture'},clear=True):
             client=LLMClient()

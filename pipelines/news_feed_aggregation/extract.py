@@ -238,7 +238,7 @@ def extract_latest(client, bronze_root, silver_root, *, limit=None, force=False,
         cache_root = Path(__file__).resolve().parents[2] / 'data/news_feed_aggregation/enrichment' / city
         prepared = []
         for page in pages:
-            if page['text_kind'] == 'content' or not page.get('published_date'):
+            if page['text_kind'] == 'content' and page['text'].strip():
                 with obs.span('tavily.extract', run_type='tool', metadata={'city':city,'page_id':digest(page['url'].encode())}) as extract_trace:
                     page, record = enrich_page(page, cache_root, offline=True) if revalidate_only else enrich_page(page, cache_root)
                     extract_trace.outputs = {'status':record['status'],'cache_hit':record.get('cache_hit',False),

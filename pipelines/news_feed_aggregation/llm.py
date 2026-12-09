@@ -190,7 +190,7 @@ def main(argv=None):
                               help='Process the latest complete Bronze run from Postgres using its stored publications')
     parser.add_argument('--out', type=Path)
     parser.add_argument('--revalidate-only', action='store_true', help='Revalidate cached responses only; no Tavily or LLM requests')
-    parser.add_argument('--no-enrich-pages', action='store_true', help='Use existing Bronze text without Tavily Extract')
+    parser.add_argument('--no-enrich-pages', action='store_true', help='Skip the default Tavily Extract step for snippet-only articles')
     parser.add_argument('--response-mode', choices=['json_schema','json_object'], default='json_schema')
     parser.add_argument('--limit', type=int, help='Maximum unique URLs to process')
     parser.add_argument('--force', action='store_true',

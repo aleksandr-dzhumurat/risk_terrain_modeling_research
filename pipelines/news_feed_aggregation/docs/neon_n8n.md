@@ -30,6 +30,31 @@ FK lineage требует наличие источника. Gold source_row_ind
 Перед импортом учитывайте условия хранения ответов Google; БД не меняет их.
 Удаления/TTL для Google-контента пока нет. Не загружайте такие данные в бессрочный архив.
 
+## Экспорт из Neon для локального геокодирования
+
+```bash
+uv run --extra postgres -m pipelines.news_feed_aggregation.export_neon --city mexico_city
+```
+
+Экспорт читает `NEWS_DATABASE_URL` из `.env` и не меняет БД. Он сохраняет все
+завершённые Bronze-запуски выбранного города в отдельный каталог под
+`data/news_feed_aggregation/neon_exports/`. Исходные артефакты проверяются по SHA-256;
+если n8n не сохранил `results.jsonl`, файл восстанавливается из `bronze.publications`.
+Итоговый Bronze batch manifest фиксирует файлы и их контрольные суммы.
+
+Выполните напечатанную команду `llm --bronze-batch-manifest ...`: перед обращением
+к LLM она запрашивает Tavily Extract только для статей с поисковым сниппетом без
+`raw_content`. Для этого требуется `TAVILY_API_KEY`. Затем
+передайте полученный **Silver batch manifest** в геокодер:
+
+```bash
+uv run --extra observability -m pipelines.news_feed_aggregation.geocode_batch \
+  --city mexico_city --provider geoapify --silver-batch-manifest /path/to/silver/manifest.json
+```
+
+Геокодер запускается локально, но делает запросы к Geoapify. Bronze-публикации
+нельзя передать ему напрямую: он принимает проверенные упоминания событий из Silver.
+
 ## Таблицы
 
 | Таблица | Содержимое |

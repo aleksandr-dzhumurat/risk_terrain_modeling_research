@@ -702,7 +702,7 @@ uv run --extra observability -m pipelines.news_feed_aggregation.llm --force
 `--limit` фиксируется в manifest: complete относится только к выбранной подвыборке.
 
 Совпадающие URL обрабатываются один раз с сохранением всех Bronze-ссылок. Приоритет
-у `raw_content`, иначе используется поисковый `content` с явной отметкой. Tavily Extract включён по умолчанию в CLI Silver для snippet-only страниц и страниц без даты; отключение — `--no-enrich-pages`. Тексты длиннее 60 000 символов разбиваются на фрагменты по 24 000 с перекрытием 1500; исходный текст не обрезается.
+у `raw_content`, иначе используется поисковый `content` с явной отметкой. Tavily Extract включён по умолчанию в CLI Silver только для страниц с поисковым сниппетом без `raw_content`; отключение — `--no-enrich-pages`. Тексты длиннее 60 000 символов разбиваются на фрагменты по 24 000 с перекрытием 1500; исходный текст не обрезается.
 LLM извлекает события/даты/места/цитаты, JSON проверяется; место и цитата должны быть
 подстроками источника, цитата ≤50 слов. Это механическая проверка, не доказательство
 истинности события. Геокодирование, подтверждение и уровни в этом шаге не назначаются.
@@ -1508,12 +1508,9 @@ uv run --extra observability -m pipelines.news_feed_aggregation.llm --city mexic
 ```
 
 Bronze повторять не нужно. Поисковые запросы не изменены. По умолчанию перед LLM
-CLI вызывает Tavily Extract для snippet-only страниц и страниц без published_date.
-Это отдельные платные вызовы, не повтор Tavily Search. Для отказа от них:
-
-```bash
-uv run --extra observability -m pipelines.news_feed_aggregation.llm --city mexico_city --all-bronze --no-enrich-pages
-```
+CLI вызывает Tavily Extract только для страниц с поисковым сниппетом без `raw_content`.
+Отсутствие `published_date` само по себе не запускает Extract. Это отдельные платные
+вызовы, не повтор Tavily Search.
 
 Extract запрашивает полный markdown и published_date, сохраняет исходный ответ,
 usage, URL, время, версию и hash входа в `data/news_feed_aggregation/enrichment/<city>/`.
