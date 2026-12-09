@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "city": "mexico_city",
+  "source_batch_id": "20261208T145938301093Z_046c1325",
+  "source_manifest_sha256": "ee551e4ebb7948fe53f76f6871522607d3478bcc1b80bfda60fdbee5582748fd",
+  "source_bronze_batch_manifest": "data/news_feed_aggregation/neon_exports/mexico_city/20261208T132324795479Z_73064409/manifest.json",
+  "source_bronze_batch_sha256": "6bead40c2d59ccf02264ed1ad0b0697f26f6237b7a490f032e2618ca6190ceb3",
+  "source_bronze_batch_provider": "neon",
+  "text_policy": "full_text_only",
+  "label_provenance": "historical_model_and_validator_outputs_not_human_ground_truth",
+  "n_pages": 201,
+  "n_extraction": 166,
+  "n_validation": 166,
+  "n_excluded": 35,
+  "extraction_source_text_kinds": {
+    "raw_content": 61,
+    "tavily_extract": 105
+  },
+  "extraction_statuses": {
+    "extracted": 62,
+    "not_relevant": 95,
+    "insufficient_evidence": 9
+  },
+  "validation_statuses": {
+    "valid": 161,
+    "partial": 3,
+    "rejected": 2
+  },
+  "exclusion_reasons": {
+    "content_filter": 5,
+    "snippet_only": 30
+  }
+}
